@@ -121,6 +121,9 @@ th{border-bottom:2px solid var(--ink)}
 .warn{background:#fff6e5;border:1px solid var(--saffron);border-radius:4px;padding:.6rem .8rem;margin-top:.6rem;font-size:.92rem}
 .full{grid-column:1/-1}
 textarea{resize:vertical}
+.photo{display:flex;gap:.9rem;align-items:center;margin-bottom:.6rem}
+.photo img,.photo .ph{width:96px;height:120px;object-fit:cover;border:1px solid var(--rule);background:#fff;flex:none}
+.photo .ph{display:grid;place-items:center;text-align:center;color:var(--muted);font-size:.85rem}
 #toast{position:fixed;left:50%;bottom:calc(1rem + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--white);padding:.65rem 1rem;border-radius:3px;max-width:92%;z-index:20;box-shadow:0 2px 8px rgba(0,0,0,.3)}
 #toast.err{background:var(--stamp)}
 @media(prefers-reduced-motion:no-preference){.panel{transition:border-color .15s}}
@@ -271,6 +274,7 @@ textarea{resize:vertical}
           <input id="st-q" type="search" placeholder="नाव, PEN किंवा जनरल रजि. नं. शोधा" style="margin-top:.6rem">
           <div class="chips" id="st-chips">
             <button data-f="all" class="on" type="button">सर्व</button>
+            <button data-f="reg" type="button">ज.नं. बाकी</button>
             <button data-f="lc" type="button">LC माहिती अपूर्ण</button>
             <button data-f="adm" type="button">प्रवेश माहिती बाकी</button>
             <select id="st-class" aria-label="वर्ग"><option value="">सर्व वर्ग</option></select>
@@ -686,7 +690,7 @@ const SECS = [
 ];
 const FIELDS = [
   { s:'id', k:'pen', l:'PEN क्रमांक', x:20 },
-  { s:'id', k:'generalRegNo', l:'जनरल रजि. क्रमांक', r:1, m:'numeric', x:8 },
+  { s:'id', k:'generalRegNo', l:'जनरल रजि. क्रमांक', m:'numeric', x:8 },
   { s:'id', k:'aadhaar', l:'विद्यार्थी आधार क्रमांक', m:'numeric', x:14 },
   { s:'id', k:'admissionDate', l:'दाखल तारीख', t:'date' },
   { s:'id', k:'admClass', l:'प्रवेश दिलेला वर्ग', t:'select', o:CLASSES },
@@ -739,7 +743,7 @@ const miss = (s, keys) => keys.filter(k => !String(s[k] ?? '').trim());
 const nm = s => [s.firstName, s.fatherName, s.surname].filter(Boolean).join(' ');
 const fmtD = iso => iso ? iso.split('-').reverse().join('-') : '';
 
-let students = {}, stLoaded = false, stFilter = 'all', editingId = null, sfMode = 'adm';
+let students = {}, stLoaded = false, stFilter = 'all', editingId = null, sfMode = 'adm', sfPhoto = null, sfPhotoDirty = false;
 
 function fieldHTML(f) {
   const id = 'f-' + f.k; let inp;
@@ -748,13 +752,42 @@ function fieldHTML(f) {
   else inp = '<input id="' + id + '" type="' + (f.t || 'text') + '"' + (f.m ? ' inputmode="' + f.m + '"' : '') + (f.x ? ' maxlength="' + f.x + '"' : '') + '>';
   return '<div' + (f.w ? ' class="full"' : '') + '><label for="' + id + '">' + esc(f.l) + (f.r ? ' *' : '') + '</label>' + inp + '</div>';
 }
+const ID_EXTRA = '<div class="photo"><img id="sf-photo" class="hide" alt="विद्यार्थ्याचा फोटो"><div id="sf-photo-ph" class="ph">फोटो<br>नाही</div>' +
+  '<div><label for="sf-photo-in">विद्यार्थ्याचा फोटो</label><input id="sf-photo-in" type="file" accept="image/*">' +
+  '<button class="btn alt sm" id="sf-photo-del" type="button" style="margin-top:.4rem">फोटो काढून टाका</button></div></div>' +
+  '<p class="hint">प्रवेशाच्या वेळी PEN व जनरल रजि. क्रमांक नसेल तर रिकामे ठेवा. रजिस्टरमध्ये नोंद केल्यावर नंतर भरा. ' +
+  '<button class="link" id="sf-nextreg" type="button" style="margin:0">पुढचा क्रमांक सुचवा</button></p>';
 function buildForm() {
-  $('sf-secs').innerHTML = SECS.map(s => '<div class="panel" data-sec="' + s.id + '"><h3>' + esc(s.t) + '</h3><div class="grid">' +
-    FIELDS.filter(f => f.s === s.id).map(fieldHTML).join('') + '</div></div>').join('');
+  $('sf-secs').innerHTML = SECS.map(s => '<div class="panel" data-sec="' + s.id + '"><h3>' + esc(s.t) + '</h3>' + (s.id === 'id' ? ID_EXTRA : '') +
+    '<div class="grid">' + FIELDS.filter(f => f.s === s.id).map(fieldHTML).join('') + '</div></div>').join('');
   $('sf-secs').addEventListener('input', e => {
     if (e.target.id !== 'f-dob') return;
     const [a, b] = dobWords(e.target.value); $('f-dobWords').value = a; $('f-dobWordsEn').value = b;
   });
+  $('sf-nextreg').onclick = () => {
+    const mx = Math.max(0, ...Object.values(students).map(s => parseInt(s.generalRegNo) || 0));
+    $('f-generalRegNo').value = String(mx + 1);
+    toast('यादीतील सर्वात मोठा क्रमांक + १ भरला. रजिस्टरशी जुळतो का तपासा.');
+  };
+  $('sf-photo-in').onchange = e => {
+    const f = e.target.files[0]; if (!f) return;
+    const r = new FileReader();
+    r.onload = () => {
+      const im = new Image();
+      im.onload = () => {
+        const s = Math.min(1, 360 / Math.max(im.width, im.height)), c = document.createElement('canvas');
+        c.width = Math.round(im.width * s); c.height = Math.round(im.height * s);
+        c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+        sfPhoto = c.toDataURL('image/jpeg', 0.8); sfPhotoDirty = true; showPhoto(sfPhoto);
+      };
+      im.src = r.result;
+    };
+    r.readAsDataURL(f);
+  };
+  $('sf-photo-del').onclick = () => { sfPhoto = null; sfPhotoDirty = true; $('sf-photo-in').value = ''; showPhoto(null); };
+}
+function showPhoto(u) {
+  const i = $('sf-photo'); i.classList.toggle('hide', !u); $('sf-photo-ph').classList.toggle('hide', !!u); if (u) i.src = u;
 }
 buildForm();
 
@@ -763,6 +796,11 @@ function openForm(mode, id) {
   const s = id ? students[id] : {}, p = (school && school.profile) || {};
   const def = id ? {} : { nationality: 'भारतीय', birthState: p.state || 'महाराष्ट्र', birthTaluka: p.taluka || '', birthDistrict: p.district || '' };
   FIELDS.forEach(f => { $('f-' + f.k).value = s[f.k] ?? def[f.k] ?? ''; });
+  sfPhoto = null; sfPhotoDirty = false; showPhoto(null); $('sf-photo-in').value = '';
+  if (id && s.hasPhoto) getDoc(doc(db, 'schools', me.schoolId, 'photos', id)).then(d => {
+    if (editingId === id && !sfPhotoDirty && d.exists() && d.data().data) { sfPhoto = d.data().data; showPhoto(sfPhoto); }
+  }).catch(() => {});
+  document.querySelector('label[for="f-generalRegNo"]').textContent = 'जनरल रजि. क्रमांक' + (mode === 'reg' ? ' *' : '');
   $('sf-title').textContent = mode === 'adm' ? 'नवीन प्रवेश फॉर्म' : mode === 'reg' ? 'रजिस्टर एंट्री (जुना विद्यार्थी)' : nm(s) || 'विद्यार्थी माहिती';
   document.querySelector('[data-sec="par"]').classList.toggle('hide', mode === 'reg');
   $('sf-del').classList.toggle('hide', !(id && me.role === 'admin'));
@@ -795,6 +833,7 @@ function renderStudents() {
   let rows = all.filter(s => {
     if (q && !(nm(s) + ' ' + (s.surname || '') + ' ' + (s.pen || '') + ' ' + (s.generalRegNo || '')).toLowerCase().includes(q)) return false;
     if (sel.value && s.currentClass !== sel.value) return false;
+    if (stFilter === 'reg') return !s.generalRegNo;
     if (stFilter === 'lc') return miss(s, LC_MR).length > 0;
     if (stFilter === 'adm') return miss(s, ADM).length > 0;
     return true;
@@ -804,7 +843,7 @@ function renderStudents() {
     const a = miss(s, LC_MR).length, b = miss(s, LC_EN).length, c = miss(s, ADM).length;
     const tag = (n, t) => '<span class="tag ' + (n ? 'off' : 'ok') + '">' + t + (n ? ' ⚠' : ' ✓') + '</span>';
     return '<button class="srow" type="button" data-id="' + s.id + '"><div><b>' + esc(nm(s)) + ' ' + esc(s.surname) + '</b>' +
-      '<div class="meta"><span>ज.नं. ' + esc(s.generalRegNo) + '</span>' + (s.pen ? '<span>PEN ' + esc(s.pen) + '</span>' : '<span>PEN बाकी</span>') +
+      '<div class="meta">' + (s.generalRegNo ? '<span>ज.नं. ' + esc(s.generalRegNo) + '</span>' : '<span>ज.नं. बाकी</span>') + (s.pen ? '<span>PEN ' + esc(s.pen) + '</span>' : '<span>PEN बाकी</span>') +
       (s.currentClass ? '<span>' + esc(s.currentClass) + '</span>' : '') + '</div></div>' +
       '<div class="tags">' + tag(a, 'LC म') + tag(b, 'LC E') + tag(c, 'प्रवेश') + '</div></button>';
   }).join('') : '<p class="hint">' + (all.length ? 'या शोधासाठी विद्यार्थी नाही.' : 'अजून विद्यार्थी नाहीत. वर "+ प्रवेश फॉर्म" किंवा "+ रजिस्टर एंट्री" दाबा.') + '</p>';
@@ -816,22 +855,25 @@ function collect() {
 }
 async function saveStudent() {
   const v = collect();
-  for (const k of ['generalRegNo', 'surname', 'firstName', 'fatherName', 'dob']) if (!v[k]) return toast(FL[k] + ' भरा.', true);
+  for (const k of ['surname', 'firstName', 'fatherName', 'dob'].concat(sfMode === 'reg' ? ['generalRegNo'] : [])) if (!v[k]) return toast(FL[k] + ' भरा.', true);
   if (v.pen && !/^[A-Za-z0-9]{6,20}$/.test(v.pen)) return toast('PEN क्रमांक बरोबर नाही.', true);
   if (v.aadhaar && v.aadhaar.length !== 12) return toast('विद्यार्थ्याचा आधार १२ अंकी असावा.', true);
   if (v.parentAadhaar && v.parentAadhaar.length !== 12) return toast('पालकाचा आधार १२ अंकी असावा.', true);
   if (v.mobile && !/^\d{10}$/.test(v.mobile)) return toast('मोबाईल नंबर १० अंकी असावा.', true);
   if (new Date(v.dob) > new Date()) return toast('जन्म तारीख भविष्यातील असू शकत नाही.', true);
   const others = Object.values(students).filter(s => s.id !== editingId);
-  const byPen = v.pen && others.find(s => s.pen === v.pen), byReg = others.find(s => s.generalRegNo === v.generalRegNo);
+  const nk = s => [s.surname, s.firstName, s.fatherName].map(x => (x || '').replace(/\s+/g, '').toLowerCase()).join('|') + '|' + (s.dob || '');
+  const byPen = v.pen && others.find(s => s.pen === v.pen);
+  const byReg = v.generalRegNo && others.find(s => s.generalRegNo === v.generalRegNo);
+  const byName = others.find(s => nk(s) === nk(v));
   let id = editingId, merge = false;
   if (editingId) {
     if (byPen) return toast('हा PEN दुसऱ्या विद्यार्थ्याकडे आहे: ' + nm(byPen), true);
     if (byReg) return toast('हा जनरल रजि. नं. दुसऱ्या विद्यार्थ्याकडे आहे: ' + nm(byReg), true);
   } else {
-    const m = byPen || byReg;
+    const m = byPen || byReg || byName;
     if (m) {
-      if (!confirm('हा विद्यार्थी आधीच यादीत आहे: ' + nm(m) + ' (ज.नं. ' + m.generalRegNo + ').\nनवीन माहिती त्यात एकत्र करायची?\n(रिकामी माहिती जुनी माहिती पुसणार नाही.)')) return;
+      if (!confirm('हा विद्यार्थी आधीच यादीत आहे: ' + nm(m) + (m.generalRegNo ? ' (ज.नं. ' + m.generalRegNo + ')' : '') + '.\nनवीन माहिती त्यात एकत्र करायची?\n(रिकामी माहिती जुनी माहिती पुसणार नाही.)')) return;
       id = m.id; merge = true;
     } else id = doc(collection(db, 'schools', me.schoolId, 'students')).id;
   }
@@ -841,8 +883,10 @@ async function saveStudent() {
   if (sfMode === 'reg') data.hasRegister = true;
   data.updatedAt = serverTimestamp(); data.updatedBy = me.uid;
   if (!editingId && !merge) { data.createdAt = serverTimestamp(); data.createdBy = me.uid; }
+  if (sfPhotoDirty) data.hasPhoto = !!sfPhoto;
   const ref = doc(db, 'schools', me.schoolId, 'students', id);
   await setDoc(ref, data, { merge: true });
+  if (sfPhotoDirty) await setDoc(doc(db, 'schools', me.schoolId, 'photos', id), { data: sfPhoto || '', updatedAt: serverTimestamp() });
   students[id] = { id, ...(await getDoc(ref)).data() };
   toast(merge ? 'माहिती एकत्र केली.' : 'विद्यार्थी जतन केला.');
   backToList();
@@ -856,6 +900,7 @@ $('sf-del').onclick = e => busy(e.target, async () => {
   const s = students[editingId];
   if (!s || !confirm(nm(s) + ' ' + (s.surname || '') + ' हा विद्यार्थी कायमचा हटवायचा?')) return;
   await deleteDoc(doc(db, 'schools', me.schoolId, 'students', editingId));
+  await deleteDoc(doc(db, 'schools', me.schoolId, 'photos', editingId)).catch(() => {});
   delete students[editingId]; toast('विद्यार्थी हटवला.'); backToList();
 });
 $('st-q').oninput = renderStudents;
@@ -868,7 +913,7 @@ $('st-chips').onclick = e => {
 };
 $('st-rows').onclick = e => { const b = e.target.closest('.srow'); if (b) openForm('edit', b.dataset.id); };
 function resetStudents() {
-  students = {}; stLoaded = false; editingId = null; stFilter = 'all';
+  students = {}; stLoaded = false; editingId = null; stFilter = 'all'; sfPhoto = null; sfPhotoDirty = false; showPhoto(null);
   $('st-rows').innerHTML = ''; $('st-count').textContent = ''; $('d-stu').textContent = '0';
   $('st-form').classList.add('hide'); $('st-list').classList.remove('hide');
   document.querySelectorAll('#st-chips button').forEach(x => x.classList.toggle('on', x.dataset.f === 'all'));
