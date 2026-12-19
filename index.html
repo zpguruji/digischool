@@ -49,9 +49,6 @@ button,input,select,textarea{font:inherit;color:inherit}
 .card{width:100%;max-width:420px}
 .card h1{font-family:var(--body);font-weight:700;font-size:1.9rem;line-height:1.25;margin:0}
 .card .sub{color:var(--muted);margin:.25rem 0 0}
-.seg{display:grid;grid-template-columns:1fr 1fr;background:#e7edf6;border-radius:999px;padding:4px;margin:1.3rem 0 .6rem}
-.seg button{border:0;background:transparent;padding:.6rem;border-radius:999px;font-weight:600;color:var(--muted);cursor:pointer}
-.seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(18,28,61,.2)}
 .field input{height:50px;border-radius:12px;border:1.5px solid #d3dbea;padding:0 .95rem;background:#fff}
 .field input:focus{border-color:var(--accent);outline:3px solid rgba(31,111,139,.2);outline-offset:0}
 .pw{position:relative}
@@ -62,9 +59,12 @@ button,input,select,textarea{font:inherit;color:inherit}
 .cta:disabled{opacity:.6;cursor:wait}
 .cta.alt{background:transparent;border:1.5px solid #c5d0e3;color:var(--ink);margin-top:.6rem}
 .center{text-align:center}
+.switch{margin:1.4rem 0 0;padding-top:1rem;border-top:1px solid #e1e7f1;text-align:center;color:var(--muted)}
+.switch .link{margin:0;font-weight:700}
+.card .sub{margin-bottom:1.1rem}
 @media(max-width:860px){
   #auth,#force{grid-template-columns:1fr}
-  .brandpane{padding:1.2rem 1.25rem 1.4rem;border-radius:0 0 28px 28px;gap:.7rem}
+  .brandpane{padding:1.2rem 1.25rem 1.5rem;border-radius:0 0 28px 28px;gap:1rem;justify-content:flex-start}
   .scene,.points,.pitch p{display:none}
   .pitch h2{font-size:1.25rem;margin:0}
   .formpane{padding:1.4rem 1.1rem 2rem;align-items:start}
@@ -168,11 +168,6 @@ th{border-bottom:2px solid var(--ink)}
   <div class="formpane"><div class="card">
     <h1 id="a-title">पुन्हा स्वागत</h1>
     <p class="sub" id="a-sub">तुमच्या खात्यात Login करा.</p>
-    <div class="seg">
-      <button id="t-login" class="on" type="button">Login</button>
-      <button id="t-reg" type="button">Registration</button>
-    </div>
-
     <div id="p-login">
       <div class="field"><label for="l-email">ई-मेल</label>
         <input id="l-email" type="email" autocomplete="username" inputmode="email"></div>
@@ -181,6 +176,7 @@ th{border-bottom:2px solid var(--ink)}
         <button type="button" class="eye" data-eye>दाखवा</button></div></div>
       <button class="cta" id="b-login" type="button">Login करा</button>
       <div class="center"><button class="link" id="b-forgot" type="button">पासवर्ड विसरलात?</button></div>
+      <p class="switch">नवीन शाळा? <button class="link" id="go-reg" type="button">शाळा नोंदवा</button></p>
     </div>
 
     <div id="p-reg" class="hide">
@@ -194,6 +190,7 @@ th{border-bottom:2px solid var(--ink)}
         <div class="pw"><input id="r-pw2" type="password" autocomplete="new-password"><button type="button" class="eye" data-eye>दाखवा</button></div></div>
       <p class="hint">किमान ८ अक्षरे, त्यात अक्षर व अंक दोन्ही हवेत.</p>
       <button class="cta" id="b-reg" type="button">शाळा नोंदवा</button>
+      <p class="switch">आधीच खाते आहे? <button class="link" id="go-login" type="button">Login करा</button></p>
     </div>
   </div></div>
 </section>
@@ -372,7 +369,6 @@ const PWMSG = 'पासवर्ड किमान ८ अक्षरां�
 
 /* ---------- auth tabs ---------- */
 function authTab(reg) {
-  $('t-login').classList.toggle('on', !reg); $('t-reg').classList.toggle('on', reg);
   $('p-login').classList.toggle('hide', reg); $('p-reg').classList.toggle('hide', !reg);
   $('a-title').textContent = reg ? 'तुमची शाळा नोंदवा' : 'पुन्हा स्वागत';
   $('a-sub').textContent = reg ? 'मुख्याध्यापक एकदा नोंदणी करतात.' : 'तुमच्या खात्यात Login करा.';
@@ -391,8 +387,8 @@ function resetUI() {
   $('pf-logo-prev').classList.add('hide'); logoData = '';
   authTab(false);
 }
-$('t-login').onclick = () => authTab(false);
-$('t-reg').onclick = () => authTab(true);
+$('go-login').onclick = () => authTab(false);
+$('go-reg').onclick = () => authTab(true);
 
 /* ---------- login ---------- */
 $('b-login').onclick = e => busy(e.target, async () => {
