@@ -5,18 +5,30 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Digischool</title>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#1c2b45">
+<meta name="theme-color" content="#0F2042">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700&family=Tiro+Devanagari+Marathi&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700;800&family=Tiro+Devanagari+Marathi&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ink:#1c2b45; --ink-light:#2d4368; --paper:#f8fafc; --bg:#eef2f6; --rule:#dbe4ee;
-  --accent:#1f6f8b; --accent-hover:#185870;
-  --stamp:#b3392f; --ok:#2e7d4f; --muted:#64748b; --white:#fff;
+  /* Royal Blue + Emerald + Warm Gold Palette */
+  --ink:#0F2042;
+  --royal:#1E3A8A;
+  --royal-bright:#2563EB;
+  --emerald:#059669;
+  --emerald-soft:#ECFDF5;
+  --gold:#D97706;
+  --paper:#F8FAFC;
+  --bg:#EEF2F7;
+  --rule:#E2E8F0;
+  --stamp:#DC2626;
+  --ok:#059669;
+  --muted:#64748B;
+  --white:#FFFFFF;
   --head:'Tiro Devanagari Marathi','Noto Serif Devanagari',serif;
   --body:'Mukta','Noto Sans Devanagari',system-ui,sans-serif;
-  --shadow:0 20px 45px rgba(15, 23, 42, 0.25);
+  --shadow-lg:0 25px 60px -12px rgba(10, 22, 50, 0.45);
+  --shadow-card:0 4px 16px rgba(15, 32, 66, 0.06);
 }
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%}
@@ -24,174 +36,256 @@ body{
   font-family:var(--body); color:var(--ink); background:var(--bg);
   font-size:15.5px; line-height:1.5;
   padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+  -webkit-font-smoothing:antialiased;
 }
 .hide{display:none!important}
 h1,h2,h3{font-family:var(--head); font-weight:400; margin:0 0 .5rem}
 button,input,select,textarea{font:inherit; color:inherit}
-:focus-visible{outline:3px solid rgba(31,111,139,0.4); outline-offset:2px}
+:focus-visible{outline:3px solid rgba(37,99,235,0.35); outline-offset:2px}
 
-/* splash */
+/* ---------- SPLASH ---------- */
 #splash{
   display:grid; place-items:center; min-height:100vh;
-  background:linear-gradient(135deg, #0f172a 0%, #1c2b45 55%, #1f6f8b 100%);
-  color:#fff; font-family:var(--head); font-size:1.5rem; gap:1rem;
-  align-content:center;
+  background:radial-gradient(circle at 20% 20%, #1E3A8A 0%, #0F2042 50%, #061024 100%);
+  color:#fff; font-family:var(--body); font-size:1.3rem; font-weight:600;
+  align-content:center; letter-spacing:0.3px;
 }
 .spinner{
-  width:42px; height:42px; border:4px solid rgba(255,255,255,0.2);
-  border-top-color:#38bdf8; border-radius:50%;
-  animation:spin 0.8s linear infinite; margin:0 auto 1rem;
+  width:46px; height:46px; border:4px solid rgba(255,255,255,0.16);
+  border-top-color:#34D399; border-right-color:#38BDF8; border-radius:50%;
+  animation:spin 0.85s linear infinite; margin:0 auto 1rem;
 }
 @keyframes spin{to{transform:rotate(360deg)}}
 
-/* ---------- MODERN AUTH & FORCE WINDOW ---------- */
+/* ---------- ULTRA-MODERN AUTH & FORCE ---------- */
 #auth, #force{
   min-height:100vh; display:flex; align-items:center; justify-content:center;
-  padding:1.25rem;
+  padding:1.25rem; position:relative; overflow:hidden;
   background:
-    radial-gradient(circle at 15% 20%, rgba(56,189,248,0.18), transparent 40%),
-    radial-gradient(circle at 85% 80%, rgba(31,111,139,0.35), transparent 45%),
-    linear-gradient(135deg, #0f172a 0%, #1c2b45 55%, #154c63 100%);
+    radial-gradient(ellipse 65% 55% at 12% 18%, rgba(37, 99, 235, 0.42), transparent 60%),
+    radial-gradient(ellipse 55% 50% at 88% 82%, rgba(5, 150, 105, 0.35), transparent 60%),
+    radial-gradient(ellipse 40% 35% at 75% 15%, rgba(217, 119, 6, 0.16), transparent 60%),
+    linear-gradient(145deg, #071126 0%, #0F2042 52%, #0B2545 100%);
 }
+/* Subtle decorative glow orbs */
+#auth::before, #auth::after{
+  content:""; position:absolute; border-radius:50%; filter:blur(70px);
+  pointer-events:none; opacity:0.45;
+}
+#auth::before{
+  width:320px; height:320px; background:#2563EB; top:-90px; left:-80px;
+}
+#auth::after{
+  width:280px; height:280px; background:#059669; bottom:-80px; right:-70px;
+}
+
 .auth-card{
-  width:100%; max-width:450px; background:var(--white);
-  border-radius:20px; box-shadow:var(--shadow);
-  padding:2rem 1.75rem 1.75rem; position:relative; overflow:hidden;
-  animation:cardIn 0.35s ease-out;
+  width:100%; max-width:456px; position:relative; z-index:2;
+  background:rgba(255,255,255,0.97);
+  backdrop-filter:blur(16px);
+  border-radius:24px;
+  border:1px solid rgba(255,255,255,0.65);
+  box-shadow:var(--shadow-lg), 0 0 0 1px rgba(15,32,66,0.06);
+  padding:2.1rem 1.85rem 1.85rem;
+  overflow:hidden;
+  animation:cardPop 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
-@keyframes cardIn{
-  from{opacity:0; transform:translateY(14px) scale(0.98)}
+@keyframes cardPop{
+  from{opacity:0; transform:translateY(18px) scale(0.97)}
   to{opacity:1; transform:translateY(0) scale(1)}
 }
+/* Top Royal-Emerald-Gold Accent Strip */
 .auth-card::before{
-  content:""; position:absolute; top:0; left:0; right:0; height:5px;
-  background:linear-gradient(90deg, #1c2b45, #1f6f8b, #38bdf8);
+  content:""; position:absolute; top:0; left:0; right:0; height:6px;
+  background:linear-gradient(90deg, #1E3A8A 0%, #2563EB 45%, #059669 80%, #F59E0B 100%);
 }
 
 .auth-brand{text-align:center; margin-bottom:1.35rem}
 .auth-logo-wrap{
-  width:68px; height:68px; margin:0 auto 0.75rem;
-  border-radius:16px; background:linear-gradient(135deg, #1c2b45, #1f6f8b);
+  width:74px; height:74px; margin:0 auto 0.8rem;
+  border-radius:20px;
+  background:linear-gradient(135deg, #0F2042 0%, #1E3A8A 55%, #059669 100%);
   display:grid; place-items:center;
-  box-shadow:0 8px 20px rgba(31,111,139,0.3); overflow:hidden;
+  box-shadow:0 12px 26px rgba(30, 58, 138, 0.32), inset 0 1px 0 rgba(255,255,255,0.3);
+  overflow:hidden;
+  padding:2px;
 }
-.auth-logo-wrap img{width:100%; height:100%; object-fit:cover; display:block}
+.auth-logo-wrap img{
+  width:100%; height:100%; object-fit:cover; border-radius:18px; display:block;
+}
 .auth-brand h1{
-  font-family:var(--body); font-weight:700; font-size:1.75rem;
-  letter-spacing:-0.3px; color:var(--ink); margin:0; line-height:1.2;
+  font-family:var(--body); font-weight:800; font-size:1.85rem;
+  letter-spacing:-0.4px; margin:0; line-height:1.18;
+  background:linear-gradient(135deg, #0F2042 0%, #1E3A8A 60%, #059669 100%);
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+  background-clip:text;
 }
 .auth-brand .sub{
-  color:var(--muted); font-size:0.92rem; margin:0.2rem 0 0; font-weight:500;
+  color:var(--muted); font-size:0.93rem; margin:0.22rem 0 0; font-weight:500;
+}
+.badge-pill{
+  display:inline-flex; align-items:center; gap:0.35rem;
+  background:#EFF6FF; color:#1E40AF; border:1px solid #BFDBFE;
+  border-radius:999px; padding:0.18rem 0.7rem; font-size:0.78rem;
+  font-weight:700; margin-top:0.5rem;
+}
+.badge-pill .dot{
+  width:7px; height:7px; border-radius:50%; background:#059669;
+  box-shadow:0 0 0 3px rgba(5,150,105,0.2);
 }
 
 /* Segmented Tabs */
 .tabs{
-  display:flex; background:#f1f5f9; border-radius:12px; padding:4px;
-  margin-bottom:1.35rem; gap:4px;
+  display:flex; background:#F1F5F9; border:1px solid #E2E8F0;
+  border-radius:14px; padding:4px; margin-bottom:1.35rem; gap:4px;
 }
 .tabs button{
-  flex:1; padding:0.55rem 0.5rem; border:0; border-radius:9px;
-  background:transparent; cursor:pointer; font-weight:600; font-size:0.95rem;
-  color:var(--muted); transition:all 0.2s ease;
+  flex:1; padding:0.6rem 0.5rem; border:0; border-radius:10px;
+  background:transparent; cursor:pointer; font-weight:700; font-size:0.95rem;
+  color:#64748B; transition:all 0.22s ease;
 }
+.tabs button:hover:not(.on){color:var(--ink)}
 .tabs button.on{
-  background:var(--white); color:var(--ink);
-  box-shadow:0 2px 8px rgba(15,23,42,0.1);
+  background:linear-gradient(135deg, #0F2042 0%, #1E3A8A 100%);
+  color:#FFFFFF;
+  box-shadow:0 4px 12px rgba(30, 58, 138, 0.28);
 }
 
 /* Form Fields */
-.field{margin-bottom:0.85rem}
+.field{margin-bottom:0.9rem}
 .field-row{display:grid; grid-template-columns:1fr 1fr; gap:0.75rem}
-@media(max-width:440px){.field-row{grid-template-columns:1fr; gap:0}}
+@media(max-width:450px){.field-row{grid-template-columns:1fr; gap:0}}
 .auth-card label{
-  display:block; font-weight:600; font-size:0.88rem; color:#334155;
-  margin:0 0 0.25rem;
+  display:block; font-weight:600; font-size:0.88rem; color:#1E293B;
+  margin:0 0 0.28rem;
 }
 .input-wrap{position:relative; display:flex; align-items:center}
 .input-wrap .ico{
-  position:absolute; left:12px; width:18px; height:18px;
-  color:#94a3b8; pointer-events:none;
+  position:absolute; left:13px; width:18px; height:18px;
+  color:#64748B; pointer-events:none; transition:color 0.2s;
 }
 .auth-card input{
-  width:100%; padding:0.65rem 0.85rem 0.65rem 2.45rem;
-  border:1.5px solid #cbd5e1; border-radius:10px;
-  background:#f8fafc; font-size:0.95rem; color:var(--ink);
+  width:100%; padding:0.7rem 0.85rem 0.7rem 2.55rem;
+  border:1.5px solid #CBD5E1; border-radius:12px;
+  background:#F8FAFC; font-size:0.96rem; color:var(--ink);
   transition:border-color 0.2s, background 0.2s, box-shadow 0.2s;
 }
-.auth-card input::placeholder{color:#94a3b8}
+.auth-card input::placeholder{color:#94A3B8}
 .auth-card input:focus{
-  background:var(--white); border-color:var(--accent);
-  box-shadow:0 0 0 3px rgba(31,111,139,0.15); outline:none;
+  background:#FFFFFF; border-color:#2563EB;
+  box-shadow:0 0 0 4px rgba(37, 99, 235, 0.14); outline:none;
 }
+.input-wrap:focus-within .ico{color:#2563EB}
+
 .pw-toggle{
   position:absolute; right:8px; background:none; border:0;
-  color:#64748b; cursor:pointer; padding:4px 6px; border-radius:6px;
-  display:grid; place-items:center;
+  color:#64748B; cursor:pointer; padding:5px 6px; border-radius:8px;
+  display:grid; place-items:center; transition:all 0.15s;
 }
-.pw-toggle:hover{color:var(--ink); background:#e2e8f0}
+.pw-toggle:hover{color:#1E3A8A; background:#EFF6FF}
 
+/* Primary Action Button */
 .auth-btn{
-  width:100%; padding:0.75rem 1rem; border:0; border-radius:10px;
-  background:linear-gradient(135deg, #1c2b45 0%, #1f6f8b 100%);
-  color:var(--white); font-weight:700; font-size:1rem;
+  width:100%; padding:0.8rem 1rem; border:0; border-radius:12px;
+  background:linear-gradient(135deg, #1E3A8A 0%, #2563EB 55%, #059669 100%);
+  background-size:160% 100%; background-position:0% 50%;
+  color:#FFFFFF; font-weight:700; font-size:1.03rem; letter-spacing:0.2px;
   cursor:pointer; margin-top:0.5rem;
-  box-shadow:0 6px 16px rgba(28,43,69,0.28);
-  transition:transform 0.15s, box-shadow 0.15s, opacity 0.15s;
+  box-shadow:0 8px 20px rgba(30, 58, 138, 0.3);
+  transition:transform 0.15s, box-shadow 0.2s, background-position 0.35s, opacity 0.15s;
 }
-.auth-btn:hover{transform:translateY(-1px); box-shadow:0 8px 20px rgba(28,43,69,0.35)}
+.auth-btn:hover{
+  background-position:100% 50%;
+  transform:translateY(-1.5px);
+  box-shadow:0 12px 24px rgba(5, 150, 105, 0.32);
+}
 .auth-btn:active{transform:translateY(0)}
-.auth-btn:disabled{opacity:0.6; cursor:wait; transform:none}
+.auth-btn:disabled{opacity:0.65; cursor:wait; transform:none}
 .auth-btn.alt{
-  background:#f1f5f9; color:var(--ink); box-shadow:none;
-  border:1.5px solid #cbd5e1; margin-top:0.6rem;
+  background:#F8FAFC; color:var(--ink); box-shadow:none;
+  border:1.5px solid #CBD5E1; margin-top:0.65rem;
 }
-.auth-btn.alt:hover{background:#e2e8f0}
+.auth-btn.alt:hover{background:#F1F5F9; border-color:#94A3B8; box-shadow:none}
 
-.auth-footer-link{text-align:center; margin-top:0.9rem}
+.auth-footer-link{text-align:center; margin-top:1rem}
 .link{
-  background:none; border:0; color:var(--accent); font-weight:600;
-  font-size:0.9rem; cursor:pointer; padding:0.2rem 0.4rem;
-  text-decoration:none;
+  background:none; border:0; color:#1E40AF; font-weight:600;
+  font-size:0.9rem; cursor:pointer; padding:0.2rem 0.5rem;
+  text-decoration:none; border-radius:6px; transition:background 0.15s;
 }
-.link:hover{text-decoration:underline}
+.link:hover{background:#EFF6FF; text-decoration:underline}
+
 .info-box{
-  background:#f0f9ff; border:1px solid #bae6fd; color:#0c4a6e;
-  border-radius:10px; padding:0.55rem 0.75rem; font-size:0.84rem;
-  margin-bottom:0.9rem; line-height:1.4;
+  display:flex; gap:0.55rem; align-items:flex-start;
+  background:#ECFDF5; border:1px solid #A7F3D0; color:#065F46;
+  border-radius:12px; padding:0.65rem 0.8rem; font-size:0.85rem;
+  margin-bottom:0.95rem; line-height:1.42;
 }
-.hint{font-size:0.85rem; color:var(--muted); margin:.25rem 0 0}
+.info-box svg{flex-shrink:0; margin-top:2px; color:#059669}
+.hint{font-size:0.84rem; color:var(--muted); margin:.25rem 0 0}
+
+.auth-copy{
+  text-align:center; margin-top:1.15rem; padding-top:0.9rem;
+  border-top:1px solid #E2E8F0; font-size:0.8rem; color:#64748B;
+}
 
 /* ---------- APP STYLES ---------- */
 label{display:block; font-weight:600; margin:.55rem 0 .15rem}
-input,select,textarea{width:100%; padding:.55rem .6rem; border:1px solid #8aa0b5; border-radius:6px; background:var(--white)}
-input:disabled{background:#eef2f5; color:var(--muted)}
-.btn{display:inline-block; padding:.6rem 1.1rem; border:0; border-radius:6px; background:var(--ink); color:var(--white); font-weight:600; cursor:pointer; margin-top:.9rem}
-.btn.alt{background:transparent; color:var(--ink); border:1px solid var(--ink)}
+input,select,textarea{width:100%; padding:.58rem .68rem; border:1.5px solid #CBD5E1; border-radius:8px; background:var(--white)}
+input:disabled{background:#F1F5F9; color:var(--muted)}
+.btn{display:inline-block; padding:.6rem 1.15rem; border:0; border-radius:8px; background:linear-gradient(135deg,#0F2042,#1E3A8A); color:var(--white); font-weight:600; cursor:pointer; margin-top:.9rem; transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.alt{background:transparent; color:var(--royal); border:1.5px solid var(--royal)}
 .btn.sm{padding:.3rem .65rem; margin:0; font-size:.9rem}
-.btn:disabled{opacity:.55; cursor:wait}
+.btn:disabled{opacity:.55; cursor:wait; transform:none}
 
-header.top{background:var(--ink); color:var(--white); display:flex; align-items:center; gap:.75rem; padding:.6rem 1rem; position:sticky; top:0; z-index:5}
-header.top .brand{font-family:var(--head); font-size:1.35rem}
-header.top .who{margin-left:auto; font-size:.9rem; text-align:right; line-height:1.25}
-header.top button{background:transparent; border:1px solid #8aa0b5; color:var(--white); padding:.3rem .7rem; border-radius:6px; cursor:pointer}
-nav.tabsbar{display:flex; gap:0; overflow-x:auto; background:var(--white); border-bottom:2px solid var(--ink); padding:0 .5rem}
-nav.tabsbar button{border:0; background:transparent; padding:.7rem .9rem; cursor:pointer; white-space:nowrap; font-weight:600; color:var(--muted); border-bottom:4px solid transparent; margin-bottom:-2px}
-nav.tabsbar button.on{color:var(--ink); border-bottom-color:var(--stamp)}
-main{max-width:860px; margin:0 auto; padding:1rem}
-.panel{background:var(--white); border:1px solid var(--rule); border-radius:10px; padding:1rem 1.1rem; margin-bottom:1rem; box-shadow:0 2px 6px rgba(15,23,42,0.04)}
+header.top{
+  background:linear-gradient(90deg, #0F2042 0%, #1E3A8A 100%);
+  color:var(--white); display:flex; align-items:center; gap:.75rem;
+  padding:.65rem 1rem; position:sticky; top:0; z-index:5;
+  box-shadow:0 4px 12px rgba(15,32,66,0.18);
+}
+header.top .brand{font-family:var(--body); font-weight:800; font-size:1.3rem; letter-spacing:-0.2px}
+header.top .who{margin-left:auto; font-size:.88rem; text-align:right; line-height:1.25}
+header.top button{
+  background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.3);
+  color:var(--white); padding:.35rem .8rem; border-radius:8px; cursor:pointer; font-weight:600;
+}
+header.top button:hover{background:rgba(255,255,255,0.22)}
+nav.tabsbar{
+  display:flex; gap:0; overflow-x:auto; background:var(--white);
+  border-bottom:1px solid var(--rule); padding:0 .5rem;
+  box-shadow:0 2px 6px rgba(15,32,66,0.04);
+}
+nav.tabsbar button{
+  border:0; background:transparent; padding:.75rem 1rem; cursor:pointer;
+  white-space:nowrap; font-weight:600; color:var(--muted);
+  border-bottom:3px solid transparent; transition:color .15s;
+}
+nav.tabsbar button.on{color:var(--royal); border-bottom-color:var(--emerald)}
+main{max-width:860px; margin:0 auto; padding:1.1rem 1rem}
+.panel{
+  background:var(--white); border:1px solid var(--rule); border-radius:14px;
+  padding:1.15rem 1.25rem; margin-bottom:1rem; box-shadow:var(--shadow-card);
+}
 .grid{display:grid; grid-template-columns:1fr 1fr; gap:0 1rem}
 @media(max-width:600px){.grid{grid-template-columns:1fr}}
 table{width:100%; border-collapse:collapse; font-size:.95rem}
-th,td{text-align:left; padding:.45rem .5rem; border-bottom:1px solid var(--rule); vertical-align:middle}
-th{border-bottom:2px solid var(--ink)}
-.tag{font-size:.8rem; padding:.05rem .45rem; border:1px solid currentColor; border-radius:4px}
-.tag.ok{color:var(--ok)} .tag.off{color:var(--stamp)} .tag.n{color:var(--accent)}
-.stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:.75rem}
-.stat{border-left:4px solid var(--accent); background:var(--paper); padding:.6rem .8rem; border-radius:6px}
-.stat b{display:block; font-family:var(--head); font-size:1.5rem; font-weight:400}
-.logo-prev{max-height:80px; max-width:160px; display:block; margin:.4rem 0; border:1px solid var(--rule); background:var(--white)}
-.cred{background:var(--white); border:2px dashed var(--accent); padding:.7rem; margin-top:.8rem; word-break:break-all; border-radius:6px}
-#toast{position:fixed; left:50%; bottom:calc(1rem + env(safe-area-inset-bottom)); transform:translateX(-50%); background:var(--ink); color:var(--white); padding:.7rem 1.15rem; border-radius:10px; max-width:92%; z-index:20; box-shadow:0 8px 24px rgba(0,0,0,.3); font-weight:500}
+th,td{text-align:left; padding:.5rem .55rem; border-bottom:1px solid var(--rule); vertical-align:middle}
+th{border-bottom:2px solid var(--ink); color:var(--ink)}
+.tag{font-size:.8rem; padding:.1rem .5rem; border:1px solid currentColor; border-radius:6px; font-weight:600}
+.tag.ok{color:var(--ok); background:var(--emerald-soft)} .tag.off{color:var(--stamp); background:#FEF2F2} .tag.n{color:var(--royal); background:#EFF6FF}
+.stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:.85rem}
+.stat{border-left:4px solid var(--emerald); background:var(--paper); padding:.7rem .9rem; border-radius:10px}
+.stat b{display:block; font-family:var(--body); font-size:1.55rem; font-weight:700; color:var(--royal)}
+.logo-prev{max-height:80px; max-width:160px; display:block; margin:.4rem 0; border:1px solid var(--rule); border-radius:8px; background:var(--white)}
+.cred{background:#F0FDF4; border:2px dashed var(--emerald); padding:.8rem; margin-top:.85rem; word-break:break-all; border-radius:10px}
+#toast{
+  position:fixed; left:50%; bottom:calc(1rem + env(safe-area-inset-bottom));
+  transform:translateX(-50%); background:#0F2042; color:var(--white);
+  padding:.72rem 1.2rem; border-radius:12px; max-width:92%; z-index:20;
+  box-shadow:0 12px 28px rgba(15,32,66,.35); font-weight:600;
+}
 #toast.err{background:var(--stamp)}
 </style>
 </head>
@@ -204,19 +298,20 @@ th{border-bottom:2px solid var(--ink)}
   </div>
 </div>
 
-<!-- Modern Login / Registration -->
+<!-- Ultra-Modern Login / Registration -->
 <section id="auth" class="hide">
   <div class="auth-card">
     <div class="auth-brand">
       <div class="auth-logo-wrap">
         <img src="icon-192.png" alt="Digischool" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
-        <svg style="display:none" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <svg style="display:none" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
           <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
         </svg>
       </div>
       <h1>Digischool</h1>
       <p class="sub">प्रवेश अर्ज, LC व निर्गम उतारा पोर्टल</p>
+      <div class="badge-pill"><span class="dot"></span> सुरक्षित डिजिटल शालेय प्रणाली</div>
     </div>
 
     <div class="tabs" role="tablist">
@@ -245,7 +340,7 @@ th{border-bottom:2px solid var(--ink)}
         </div>
       </div>
 
-      <button class="auth-btn" id="b-login" type="button">Login करा</button>
+      <button class="auth-btn" id="b-login" type="button">Login करा →</button>
       <div class="auth-footer-link">
         <button class="link" id="b-forgot" type="button">पासवर्ड विसरलात?</button>
       </div>
@@ -254,7 +349,8 @@ th{border-bottom:2px solid var(--ink)}
     <!-- Registration Panel -->
     <div id="p-reg" class="hide">
       <div class="info-box">
-        मुख्याध्यापक शाळेची नोंदणी करतात. शिक्षकांना नंतर ॲपमधील <b>कर्मचारी</b> टॅबमधून जोडता येते.
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+        <span>मुख्याध्यापक शाळेची नोंदणी करतात. शिक्षकांना नंतर ॲपमधील <b>कर्मचारी</b> टॅबमधून जोडता येते.</span>
       </div>
 
       <div class="field">
@@ -313,9 +409,11 @@ th{border-bottom:2px solid var(--ink)}
         </div>
       </div>
 
-      <p class="hint" style="margin:-0.25rem 0 0.7rem">किमान ८ अक्षरे, त्यात अक्षर व अंक दोन्ही हवेत.</p>
-      <button class="auth-btn" id="b-reg" type="button">शाळा नोंदवा</button>
+      <p class="hint" style="margin:-0.25rem 0 0.75rem">किमान ८ अक्षरे, त्यात अक्षर व अंक दोन्ही हवेत.</p>
+      <button class="auth-btn" id="b-reg" type="button">शाळा नोंदवा ✓</button>
     </div>
+
+    <div class="auth-copy">Digischool PWA • सुरक्षित Cloud सिंक</div>
   </div>
 </section>
 
@@ -324,7 +422,7 @@ th{border-bottom:2px solid var(--ink)}
   <div class="auth-card">
     <div class="auth-brand">
       <div class="auth-logo-wrap">
-        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
           <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
         </svg>
@@ -520,7 +618,7 @@ document.querySelectorAll('.pw-toggle').forEach(btn => {
     const inp = $(btn.dataset.pw);
     const isPw = inp.type === 'password';
     inp.type = isPw ? 'text' : 'password';
-    btn.style.color = isPw ? 'var(--accent)' : '#64748b';
+    btn.style.color = isPw ? '#2563EB' : '#64748B';
   };
 });
 
