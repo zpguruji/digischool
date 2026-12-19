@@ -5,490 +5,222 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Digischool</title>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0F2042">
-<link rel="icon" href="icon-192.png">
+<meta name="theme-color" content="#1c2b45">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700;800&family=Tiro+Devanagari+Marathi&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&family=Outfit:wght@600;700&family=Tiro+Devanagari+Marathi&display=swap" rel="stylesheet">
 <style>
 :root{
-  /* Royal Blue + Emerald + Warm Gold Palette */
-  --ink:#0F2042;
-  --royal:#1E3A8A;
-  --royal-bright:#2563EB;
-  --emerald:#059669;
-  --emerald-soft:#ECFDF5;
-  --gold:#D97706;
-  --paper:#F8FAFC;
-  --bg:#EEF2F7;
-  --rule:#E2E8F0;
-  --stamp:#DC2626;
-  --ok:#059669;
-  --muted:#64748B;
-  --white:#FFFFFF;
+  --ink:#1c2b45; --paper:#f3f6f9; --bg:#e4eaf0; --rule:#c5d3e0; --accent:#1f6f8b;
+  --stamp:#b3392f; --ok:#2e7d4f; --muted:#5b6b82; --white:#fff;
   --head:'Tiro Devanagari Marathi','Noto Serif Devanagari',serif;
   --body:'Mukta','Noto Sans Devanagari',system-ui,sans-serif;
-  --shadow-lg:0 25px 60px -12px rgba(10, 22, 50, 0.45);
-  --shadow-card:0 4px 16px rgba(15, 32, 66, 0.06);
 }
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%}
-body{
-  font-family:var(--body); color:var(--ink); background:var(--bg);
-  font-size:15.5px; line-height:1.5;
-  padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
-  -webkit-font-smoothing:antialiased;
-}
+body{font-family:var(--body);color:var(--ink);background:var(--bg);font-size:16px;line-height:1.5;
+  padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
 .hide{display:none!important}
-h1,h2,h3{font-family:var(--head); font-weight:400; margin:0 0 .5rem}
-button,input,select,textarea{font:inherit; color:inherit}
-:focus-visible{outline:3px solid rgba(37,99,235,0.35); outline-offset:2px}
+h1,h2,h3{font-family:var(--head);font-weight:400;margin:0 0 .5rem}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 
-/* ---------- SPLASH ---------- */
-#splash{
-  display:grid; place-items:center; min-height:100vh;
-  background:radial-gradient(circle at 20% 20%, #1E3A8A 0%, #0F2042 50%, #061024 100%);
-  color:#fff; font-family:var(--body); font-size:1.3rem; font-weight:600;
-  align-content:center; letter-spacing:0.3px;
-}
-.spinner{
-  width:46px; height:46px; border:4px solid rgba(255,255,255,0.16);
-  border-top-color:#34D399; border-right-color:#38BDF8; border-radius:50%;
-  animation:spin 0.85s linear infinite; margin:0 auto 1rem;
-}
-@keyframes spin{to{transform:rotate(360deg)}}
+/* splash */
+#splash{display:grid;place-items:center;min-height:100vh;font-family:var(--head);font-size:1.4rem;color:var(--muted)}
 
-/* ---------- ULTRA-MODERN AUTH & FORCE ---------- */
-#auth, #force{
-  min-height:100vh; display:flex; align-items:center; justify-content:center;
-  padding:1.25rem; position:relative; overflow:hidden;
-  background:
-    radial-gradient(ellipse 65% 55% at 12% 18%, rgba(37, 99, 235, 0.42), transparent 60%),
-    radial-gradient(ellipse 55% 50% at 88% 82%, rgba(5, 150, 105, 0.35), transparent 60%),
-    radial-gradient(ellipse 40% 35% at 75% 15%, rgba(217, 119, 6, 0.16), transparent 60%),
-    linear-gradient(145deg, #071126 0%, #0F2042 52%, #0B2545 100%);
+/* auth: split screen */
+:root{--saffron:#f5a524;--deep:#121c3d;--teal:#2dd4bf}
+#auth,#force{min-height:100vh;display:grid;grid-template-columns:1.05fr 1fr}
+.brandpane{position:relative;overflow:hidden;background:var(--deep);color:#fff;padding:2.2rem 3rem;
+  display:flex;flex-direction:column;justify-content:space-between;gap:1.2rem}
+.brandpane::before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;
+  right:-220px;top:-200px;border:60px solid rgba(45,212,191,.07);pointer-events:none}
+.logo-row{display:flex;align-items:center;gap:.7rem;position:relative}
+.wordmark{font-family:'Outfit',var(--body);font-size:1.7rem;font-weight:600;letter-spacing:.01em}
+.wordmark i{font-style:normal;color:var(--saffron)}
+.pitch{position:relative}
+.pitch h2{font-family:var(--body);font-weight:700;font-size:clamp(1.6rem,2.8vw,2.4rem);line-height:1.3;margin:0 0 .6rem}
+.pitch p{color:#b8c3e6;margin:0;max-width:34ch}
+.scene{width:100%;max-width:500px;margin:0 auto;display:block}
+.points{list-style:none;margin:0;padding:0;display:grid;gap:.45rem;color:#d5ddf5;font-size:.95rem;position:relative}
+.points li{display:flex;gap:.6rem;align-items:center}
+.points li::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--teal);flex:none}
+.formpane{display:grid;place-items:center;padding:2rem 1.25rem;background:#fbfcfe}
+.card{width:100%;max-width:420px}
+.card h1{font-family:var(--body);font-weight:700;font-size:1.9rem;line-height:1.25;margin:0}
+.card .sub{color:var(--muted);margin:.25rem 0 0}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:#e7edf6;border-radius:999px;padding:4px;margin:1.3rem 0 .6rem}
+.seg button{border:0;background:transparent;padding:.6rem;border-radius:999px;font-weight:600;color:var(--muted);cursor:pointer}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(18,28,61,.2)}
+.field input{height:50px;border-radius:12px;border:1.5px solid #d3dbea;padding:0 .95rem;background:#fff}
+.field input:focus{border-color:var(--accent);outline:3px solid rgba(31,111,139,.2);outline-offset:0}
+.pw{position:relative}
+.pw input{padding-right:4.6rem}
+.eye{position:absolute;right:.4rem;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--accent);font-weight:600;cursor:pointer;padding:.4rem .6rem}
+.cta{width:100%;height:52px;border:0;border-radius:12px;background:var(--saffron);color:#1a1405;font-weight:700;font-size:1.05rem;margin-top:1.2rem;cursor:pointer}
+.cta:hover{background:#ffb637}
+.cta:disabled{opacity:.6;cursor:wait}
+.cta.alt{background:transparent;border:1.5px solid #c5d0e3;color:var(--ink);margin-top:.6rem}
+.center{text-align:center}
+@media(max-width:860px){
+  #auth,#force{grid-template-columns:1fr}
+  .brandpane{padding:1.2rem 1.25rem 1.4rem;border-radius:0 0 28px 28px;gap:.7rem}
+  .scene,.points,.pitch p{display:none}
+  .pitch h2{font-size:1.25rem;margin:0}
+  .formpane{padding:1.4rem 1.1rem 2rem;align-items:start}
 }
-/* Subtle decorative glow orbs */
-#auth::before, #auth::after{
-  content:""; position:absolute; border-radius:50%; filter:blur(70px);
-  pointer-events:none; opacity:0.45;
+@media(prefers-reduced-motion:no-preference){
+  .fl1{animation:fl 7s ease-in-out infinite}.fl2{animation:fl 8s ease-in-out -2s infinite}.fl3{animation:fl 9s ease-in-out -4s infinite}
+  @keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
 }
-#auth::before{
-  width:320px; height:320px; background:#2563EB; top:-90px; left:-80px;
-}
-#auth::after{
-  width:280px; height:280px; background:#059669; bottom:-80px; right:-70px;
-}
+label{display:block;font-weight:600;margin:.55rem 0 .15rem}
+input,select,textarea{width:100%;padding:.55rem .6rem;border:1px solid #8aa0b5;border-radius:3px;background:var(--white)}
+input:disabled{background:#eef2f5;color:var(--muted)}
+.btn{display:inline-block;padding:.6rem 1.1rem;border:0;border-radius:3px;background:var(--ink);color:var(--white);font-weight:600;cursor:pointer;margin-top:.9rem}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.btn.sm{padding:.3rem .65rem;margin:0;font-size:.9rem}
+.btn:disabled{opacity:.55;cursor:wait}
+.link{background:none;border:0;color:var(--accent);text-decoration:underline;cursor:pointer;padding:0;margin-top:.7rem}
+.hint{font-size:.9rem;color:var(--muted);margin:.25rem 0 0}
 
-.auth-card{
-  width:100%; max-width:456px; position:relative; z-index:2;
-  background:rgba(255,255,255,0.97);
-  backdrop-filter:blur(16px);
-  border-radius:24px;
-  border:1px solid rgba(255,255,255,0.65);
-  box-shadow:var(--shadow-lg), 0 0 0 1px rgba(15,32,66,0.06);
-  padding:2.1rem 1.85rem 1.85rem;
-  overflow:hidden;
-  animation:cardPop 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-}
-@keyframes cardPop{
-  from{opacity:0; transform:translateY(18px) scale(0.97)}
-  to{opacity:1; transform:translateY(0) scale(1)}
-}
-/* Top Royal-Emerald-Gold Accent Strip */
-.auth-card::before{
-  content:""; position:absolute; top:0; left:0; right:0; height:6px;
-  background:linear-gradient(90deg, #1E3A8A 0%, #2563EB 45%, #059669 80%, #F59E0B 100%);
-}
-
-.auth-brand{text-align:center; margin-bottom:1.4rem}
-.auth-logo-wrap{
-  width:74px; height:74px; margin:0 auto 0.8rem;
-  border-radius:20px;
-  background:linear-gradient(135deg, #0F2042 0%, #1E3A8A 55%, #059669 100%);
-  display:grid; place-items:center;
-  box-shadow:0 12px 26px rgba(30, 58, 138, 0.32), inset 0 1px 0 rgba(255,255,255,0.3);
-  overflow:hidden;
-  padding:2px;
-}
-.auth-logo-wrap img{
-  width:100%; height:100%; object-fit:cover; border-radius:18px; display:block;
-}
-.auth-brand h1{
-  font-family:var(--body); font-weight:800; font-size:1.85rem;
-  letter-spacing:-0.4px; margin:0; line-height:1.18;
-  background:linear-gradient(135deg, #0F2042 0%, #1E3A8A 60%, #059669 100%);
-  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
-  background-clip:text;
-}
-.auth-brand .sub{
-  color:var(--muted); font-size:0.93rem; margin:0.22rem 0 0; font-weight:500;
-}
-.badge-pill{
-  display:inline-flex; align-items:center; gap:0.35rem;
-  background:#EFF6FF; color:#1E40AF; border:1px solid #BFDBFE;
-  border-radius:999px; padding:0.18rem 0.7rem; font-size:0.78rem;
-  font-weight:700; margin-top:0.5rem;
-}
-.badge-pill .dot{
-  width:7px; height:7px; border-radius:50%; background:#059669;
-  box-shadow:0 0 0 3px rgba(5,150,105,0.2);
-}
-
-/* Form Section Header (replaces toggle tabs) */
-.form-heading{
-  display:flex; align-items:center; justify-content:space-between;
-  margin-bottom:1rem; padding-bottom:0.65rem;
-  border-bottom:1px solid #E2E8F0;
-}
-.form-heading h2{
-  font-family:var(--body); font-weight:700; font-size:1.18rem;
-  color:var(--ink); margin:0;
-}
-.form-heading span{
-  font-size:0.82rem; font-weight:600; color:var(--emerald);
-  background:var(--emerald-soft); padding:0.18rem 0.6rem; border-radius:999px;
-}
-
-/* Form Fields */
-.field{margin-bottom:0.9rem}
-.field-row{display:grid; grid-template-columns:1fr 1fr; gap:0.75rem}
-@media(max-width:450px){.field-row{grid-template-columns:1fr; gap:0}}
-.auth-card label{
-  display:block; font-weight:600; font-size:0.88rem; color:#1E293B;
-  margin:0 0 0.28rem;
-}
-.input-wrap{position:relative; display:flex; align-items:center}
-.input-wrap .ico{
-  position:absolute; left:13px; width:18px; height:18px;
-  color:#64748B; pointer-events:none; transition:color 0.2s;
-}
-.auth-card input{
-  width:100%; padding:0.7rem 0.85rem 0.7rem 2.55rem;
-  border:1.5px solid #CBD5E1; border-radius:12px;
-  background:#F8FAFC; font-size:0.96rem; color:var(--ink);
-  transition:border-color 0.2s, background 0.2s, box-shadow 0.2s;
-}
-.auth-card input::placeholder{color:#94A3B8}
-.auth-card input:focus{
-  background:#FFFFFF; border-color:#2563EB;
-  box-shadow:0 0 0 4px rgba(37, 99, 235, 0.14); outline:none;
-}
-.input-wrap:focus-within .ico{color:#2563EB}
-
-.pw-toggle{
-  position:absolute; right:8px; background:none; border:0;
-  color:#64748B; cursor:pointer; padding:5px 6px; border-radius:8px;
-  display:grid; place-items:center; transition:all 0.15s;
-}
-.pw-toggle:hover{color:#1E3A8A; background:#EFF6FF}
-
-/* Primary Action Button */
-.auth-btn{
-  width:100%; padding:0.8rem 1rem; border:0; border-radius:12px;
-  background:linear-gradient(135deg, #1E3A8A 0%, #2563EB 55%, #059669 100%);
-  background-size:160% 100%; background-position:0% 50%;
-  color:#FFFFFF; font-weight:700; font-size:1.03rem; letter-spacing:0.2px;
-  cursor:pointer; margin-top:0.5rem;
-  box-shadow:0 8px 20px rgba(30, 58, 138, 0.3);
-  transition:transform 0.15s, box-shadow 0.2s, background-position 0.35s, opacity 0.15s;
-}
-.auth-btn:hover{
-  background-position:100% 50%;
-  transform:translateY(-1.5px);
-  box-shadow:0 12px 24px rgba(5, 150, 105, 0.32);
-}
-.auth-btn:active{transform:translateY(0)}
-.auth-btn:disabled{opacity:0.65; cursor:wait; transform:none}
-.auth-btn.alt{
-  background:#F8FAFC; color:var(--ink); box-shadow:none;
-  border:1.5px solid #CBD5E1; margin-top:0.65rem;
-}
-.auth-btn.alt:hover{background:#F1F5F9; border-color:#94A3B8; box-shadow:none}
-
-.auth-footer-link{text-align:center; margin-top:0.85rem}
-.link{
-  background:none; border:0; color:#1E40AF; font-weight:600;
-  font-size:0.9rem; cursor:pointer; padding:0.2rem 0.45rem;
-  text-decoration:none; border-radius:6px; transition:background 0.15s;
-}
-.link:hover{background:#EFF6FF; text-decoration:underline}
-
-/* Footer Text-Link Switch Box */
-.auth-switch{
-  text-align:center; margin-top:1.1rem; padding:0.75rem 0.9rem;
-  background:#F8FAFC; border:1px solid #E2E8F0; border-radius:12px;
-  font-size:0.92rem; color:#475569;
-}
-.auth-switch .link{
-  font-weight:700; color:#059669; padding:0.15rem 0.35rem;
-}
-.auth-switch .link:hover{
-  background:#ECFDF5; color:#047857;
-}
-
-.info-box{
-  display:flex; gap:0.55rem; align-items:flex-start;
-  background:#ECFDF5; border:1px solid #A7F3D0; color:#065F46;
-  border-radius:12px; padding:0.65rem 0.8rem; font-size:0.85rem;
-  margin-bottom:0.95rem; line-height:1.42;
-}
-.info-box svg{flex-shrink:0; margin-top:2px; color:#059669}
-.hint{font-size:0.84rem; color:var(--muted); margin:.25rem 0 0}
-
-.auth-copy{
-  text-align:center; margin-top:1.1rem; padding-top:0.85rem;
-  border-top:1px solid #E2E8F0; font-size:0.8rem; color:#64748B;
-}
-
-/* ---------- APP STYLES ---------- */
-label{display:block; font-weight:600; margin:.55rem 0 .15rem}
-input,select,textarea{width:100%; padding:.58rem .68rem; border:1.5px solid #CBD5E1; border-radius:8px; background:var(--white)}
-input:disabled{background:#F1F5F9; color:var(--muted)}
-.btn{display:inline-block; padding:.6rem 1.15rem; border:0; border-radius:8px; background:linear-gradient(135deg,#0F2042,#1E3A8A); color:var(--white); font-weight:600; cursor:pointer; margin-top:.9rem; transition:transform .15s}
-.btn:hover{transform:translateY(-1px)}
-.btn.alt{background:transparent; color:var(--royal); border:1.5px solid var(--royal)}
-.btn.sm{padding:.3rem .65rem; margin:0; font-size:.9rem}
-.btn:disabled{opacity:.55; cursor:wait; transform:none}
-
-header.top{
-  background:linear-gradient(90deg, #0F2042 0%, #1E3A8A 100%);
-  color:var(--white); display:flex; align-items:center; gap:.75rem;
-  padding:.65rem 1rem; position:sticky; top:0; z-index:5;
-  box-shadow:0 4px 12px rgba(15,32,66,0.18);
-}
-header.top .brand{font-family:var(--body); font-weight:800; font-size:1.3rem; letter-spacing:-0.2px}
-header.top .who{margin-left:auto; font-size:.88rem; text-align:right; line-height:1.25}
-header.top button{
-  background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.3);
-  color:var(--white); padding:.35rem .8rem; border-radius:8px; cursor:pointer; font-weight:600;
-}
-header.top button:hover{background:rgba(255,255,255,0.22)}
-nav.tabsbar{
-  display:flex; gap:0; overflow-x:auto; background:var(--white);
-  border-bottom:1px solid var(--rule); padding:0 .5rem;
-  box-shadow:0 2px 6px rgba(15,32,66,0.04);
-}
-nav.tabsbar button{
-  border:0; background:transparent; padding:.75rem 1rem; cursor:pointer;
-  white-space:nowrap; font-weight:600; color:var(--muted);
-  border-bottom:3px solid transparent; transition:color .15s;
-}
-nav.tabsbar button.on{color:var(--royal); border-bottom-color:var(--emerald)}
-main{max-width:860px; margin:0 auto; padding:1.1rem 1rem}
-.panel{
-  background:var(--white); border:1px solid var(--rule); border-radius:14px;
-  padding:1.15rem 1.25rem; margin-bottom:1rem; box-shadow:var(--shadow-card);
-}
-.grid{display:grid; grid-template-columns:1fr 1fr; gap:0 1rem}
+/* app */
+header.top{background:var(--ink);color:var(--white);display:flex;align-items:center;gap:.75rem;padding:.6rem 1rem;position:sticky;top:0;z-index:5}
+header.top .brand{display:flex;align-items:center;gap:.5rem;font-family:'Outfit',var(--body);font-size:1.3rem;font-weight:600}
+header.top .brand i{font-style:normal;color:var(--saffron)}
+header.top .who{margin-left:auto;font-size:.9rem;text-align:right;line-height:1.25}
+header.top button{background:transparent;border:1px solid #8aa0b5;color:var(--white);padding:.3rem .7rem;border-radius:3px;cursor:pointer}
+nav.tabsbar{display:flex;gap:0;overflow-x:auto;background:var(--paper);border-bottom:2px solid var(--ink);padding:0 .5rem}
+nav.tabsbar button{border:0;background:transparent;padding:.7rem .9rem;cursor:pointer;white-space:nowrap;font-weight:600;color:var(--muted);border-bottom:4px solid transparent;margin-bottom:-2px}
+nav.tabsbar button.on{color:var(--ink);border-bottom-color:var(--stamp)}
+main{max-width:860px;margin:0 auto;padding:1rem}
+.panel{background:var(--paper);border:1px solid var(--rule);border-radius:4px;padding:1rem 1.1rem;margin-bottom:1rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 1rem}
 @media(max-width:600px){.grid{grid-template-columns:1fr}}
-table{width:100%; border-collapse:collapse; font-size:.95rem}
-th,td{text-align:left; padding:.5rem .55rem; border-bottom:1px solid var(--rule); vertical-align:middle}
-th{border-bottom:2px solid var(--ink); color:var(--ink)}
-.tag{font-size:.8rem; padding:.1rem .5rem; border:1px solid currentColor; border-radius:6px; font-weight:600}
-.tag.ok{color:var(--ok); background:var(--emerald-soft)} .tag.off{color:var(--stamp); background:#FEF2F2} .tag.n{color:var(--royal); background:#EFF6FF}
-.stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:.85rem}
-.stat{border-left:4px solid var(--emerald); background:var(--paper); padding:.7rem .9rem; border-radius:10px}
-.stat b{display:block; font-family:var(--body); font-size:1.55rem; font-weight:700; color:var(--royal)}
-.logo-prev{max-height:80px; max-width:160px; display:block; margin:.4rem 0; border:1px solid var(--rule); border-radius:8px; background:var(--white)}
-.cred{background:#F0FDF4; border:2px dashed var(--emerald); padding:.8rem; margin-top:.85rem; word-break:break-all; border-radius:10px}
-#toast{
-  position:fixed; left:50%; bottom:calc(1rem + env(safe-area-inset-bottom));
-  transform:translateX(-50%); background:#0F2042; color:var(--white);
-  padding:.72rem 1.2rem; border-radius:12px; max-width:92%; z-index:20;
-  box-shadow:0 12px 28px rgba(15,32,66,.35); font-weight:600;
-}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{text-align:left;padding:.45rem .5rem;border-bottom:1px solid var(--rule);vertical-align:middle}
+th{border-bottom:2px solid var(--ink)}
+.tag{font-size:.8rem;padding:.05rem .45rem;border:1px solid currentColor;border-radius:2px}
+.tag.ok{color:var(--ok)} .tag.off{color:var(--stamp)} .tag.n{color:var(--accent)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.75rem}
+.stat{border-left:4px solid var(--accent);background:var(--white);padding:.6rem .8rem}
+.stat b{display:block;font-family:var(--head);font-size:1.5rem;font-weight:400}
+.logo-prev{max-height:80px;max-width:160px;display:block;margin:.4rem 0;border:1px solid var(--rule);background:var(--white)}
+.cred{background:var(--white);border:2px dashed var(--accent);padding:.7rem;margin-top:.8rem;word-break:break-all}
+#toast{position:fixed;left:50%;bottom:calc(1rem + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--white);padding:.65rem 1rem;border-radius:3px;max-width:92%;z-index:20;box-shadow:0 2px 8px rgba(0,0,0,.3)}
 #toast.err{background:var(--stamp)}
+@media(prefers-reduced-motion:no-preference){.panel{transition:border-color .15s}}
 </style>
 </head>
 <body>
 
-<div id="splash">
-  <div style="text-align:center">
-    <div class="spinner"></div>
-    Digischool सुरू होत आहे…
-  </div>
-</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logo" viewBox="0 0 64 64">
+<rect width="64" height="64" rx="16" fill="#2b3f9e"/><rect x=".5" y=".5" width="63" height="63" rx="15.5" fill="none" stroke="#fff" stroke-opacity=".18"/>
+<path d="M12 27 Q22 22 32 28 V50 Q22 44 12 49 Z" fill="#fff"/><path d="M52 27 Q42 22 32 28 V50 Q42 44 52 49 Z" fill="#cfe0ff"/>
+<path d="M32 28 V50" stroke="#2b3f9e" stroke-width="2"/><circle cx="32" cy="15" r="4.5" fill="#f5a524"/>
+<rect x="18" y="12" width="5" height="5" rx="1.2" fill="#2dd4bf"/><rect x="41" y="9" width="5" height="5" rx="1.2" fill="#2dd4bf" opacity=".7"/>
+<rect x="46" y="17" width="3.5" height="3.5" rx="1" fill="#f5a524" opacity=".8"/></symbol></svg>
 
-<!-- Ultra-Modern Login / Registration (with Footer Text-Link Switch) -->
+<div id="splash">Digischool सुरू होत आहे…</div>
+
+<!-- Login / Registration -->
 <section id="auth" class="hide">
-  <div class="auth-card">
-    <div class="auth-brand">
-      <div class="auth-logo-wrap">
-        <img src="icon-192.png" alt="Digischool" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
-        <svg style="display:none" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
-          <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
-        </svg>
-      </div>
-      <h1>Digischool</h1>
-      <p class="sub">प्रवेश अर्ज, LC व निर्गम उतारा पोर्टल</p>
-      <div class="badge-pill"><span class="dot"></span> सुरक्षित डिजिटल शालेय प्रणाली</div>
+  <div class="brandpane">
+    <div class="logo-row"><svg class="logo" width="46" height="46" aria-hidden="true"><use href="#logo"/></svg><span class="wordmark">Digi<i>school</i></span></div>
+    <div class="pitch">
+      <h2>शाळेची कागदपत्रे, काही मिनिटांत तयार.</h2>
+      <p>प्रवेश अर्ज, LC आणि निर्गम उतारा एकाच ठिकाणी, सुरक्षित.</p>
     </div>
-
-    <!-- Login Panel -->
-    <div id="p-login">
-      <div class="form-heading">
-        <h2>खात्यात Login करा</h2>
-        <span>Admin / Staff</span>
-      </div>
-
-      <div class="field">
-        <label for="l-email">ई-मेल पत्ता</label>
-        <div class="input-wrap">
-          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-          <input id="l-email" type="email" autocomplete="username" inputmode="email" placeholder="example@school.com">
-        </div>
-      </div>
-
-      <div class="field">
-        <label for="l-pw">पासवर्ड</label>
-        <div class="input-wrap">
-          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-          <input id="l-pw" type="password" autocomplete="current-password" placeholder="तुमचा पासवर्ड टाका">
-          <button type="button" class="pw-toggle" data-pw="l-pw" aria-label="पासवर्ड दाखवा">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
-          </button>
-        </div>
-      </div>
-
-      <button class="auth-btn" id="b-login" type="button">Login करा →</button>
-      <div class="auth-footer-link">
-        <button class="link" id="b-forgot" type="button">पासवर्ड विसरलात?</button>
-      </div>
-
-      <div class="auth-switch">
-        नवीन शाळा आहे का?
-        <button class="link" id="go-reg" type="button">Registration करा</button>
-      </div>
-    </div>
-
-    <!-- Registration Panel -->
-    <div id="p-reg" class="hide">
-      <div class="form-heading">
-        <h2>नवीन शाळा नोंदणी</h2>
-        <span>मुख्याध्यापक</span>
-      </div>
-
-      <div class="info-box">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
-        <span>मुख्याध्यापक शाळेची नोंदणी करतात. शिक्षकांना नंतर ॲपमधील <b>कर्मचारी</b> टॅबमधून जोडता येते.</span>
-      </div>
-
-      <div class="field">
-        <label for="r-school">शाळेचे नाव</label>
-        <div class="input-wrap">
-          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-4h6v4"/></svg>
-          <input id="r-school" autocomplete="organization" placeholder="उदा. जि. प. प्रा. शाळा ...">
-        </div>
-      </div>
-
-      <div class="field-row">
-        <div class="field">
-          <label for="r-udise">UDISE क्रमांक</label>
-          <div class="input-wrap">
-            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"/></svg>
-            <input id="r-udise" inputmode="numeric" maxlength="11" placeholder="११ अंकी क्रमांक">
-          </div>
-        </div>
-        <div class="field">
-          <label for="r-name">मुख्याध्यापकाचे नाव</label>
-          <div class="input-wrap">
-            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 1 0-16 0"/></svg>
-            <input id="r-name" autocomplete="name" placeholder="पूर्ण नाव">
-          </div>
-        </div>
-      </div>
-
-      <div class="field">
-        <label for="r-email">ई-मेल पत्ता</label>
-        <div class="input-wrap">
-          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-          <input id="r-email" type="email" autocomplete="email" inputmode="email" placeholder="example@school.com">
-        </div>
-      </div>
-
-      <div class="field-row">
-        <div class="field">
-          <label for="r-pw">पासवर्ड</label>
-          <div class="input-wrap">
-            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-            <input id="r-pw" type="password" autocomplete="new-password" placeholder="किमान ८ अक्षरे">
-            <button type="button" class="pw-toggle" data-pw="r-pw" aria-label="पासवर्ड दाखवा">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
-            </button>
-          </div>
-        </div>
-        <div class="field">
-          <label for="r-pw2">पासवर्ड पुन्हा</label>
-          <div class="input-wrap">
-            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-            <input id="r-pw2" type="password" autocomplete="new-password" placeholder="पुन्हा टाका">
-            <button type="button" class="pw-toggle" data-pw="r-pw2" aria-label="पासवर्ड दाखवा">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <p class="hint" style="margin:-0.25rem 0 0.75rem">किमान ८ अक्षरे, त्यात अक्षर व अंक दोन्ही हवेत.</p>
-      <button class="auth-btn" id="b-reg" type="button">शाळा नोंदवा ✓</button>
-
-      <div class="auth-switch">
-        आधीच खाते आहे का?
-        <button class="link" id="go-login" type="button">Login करा</button>
-      </div>
-    </div>
-
-    <div class="auth-copy">Digischool PWA • सुरक्षित Cloud सिंक</div>
+    <svg class="scene" viewBox="0 0 520 320" role="img" aria-label="शाळेची इमारत व कागदपत्रे">
+      <ellipse cx="260" cy="296" rx="225" ry="14" fill="#0b1229"/>
+      <circle cx="58" cy="56" r="5" fill="#f5a524"/><circle cx="470" cy="34" r="4" fill="#2dd4bf"/><circle cx="96" cy="250" r="3.5" fill="#2dd4bf"/><circle cx="440" cy="288" r="4" fill="#f5a524"/>
+      <rect x="150" y="150" width="220" height="146" rx="6" fill="#26398a"/>
+      <polygon points="128,152 260,82 392,152" fill="#f5a524"/>
+      <circle cx="260" cy="128" r="14" fill="#121c3d"/><circle cx="260" cy="128" r="5" fill="#fff"/>
+      <line x1="260" y1="82" x2="260" y2="36" stroke="#fff" stroke-width="2"/>
+      <rect x="262" y="36" width="36" height="8" fill="#f5a524"/><rect x="262" y="44" width="36" height="8" fill="#fff"/><rect x="262" y="52" width="36" height="8" fill="#2fa55b"/>
+      <path d="M236 296 V232 a24 24 0 0 1 48 0 V296 Z" fill="#121c3d"/>
+      <rect x="170" y="176" width="42" height="42" rx="5" fill="#cfe8ff"/><rect x="308" y="176" width="42" height="42" rx="5" fill="#cfe8ff"/>
+      <rect x="170" y="238" width="42" height="42" rx="5" fill="#cfe8ff"/><rect x="308" y="238" width="42" height="42" rx="5" fill="#cfe8ff"/>
+      <g class="fl1"><g transform="rotate(-6 70 160)">
+        <rect x="14" y="118" width="116" height="84" rx="12" fill="#fff"/>
+        <text x="30" y="150" font-family="Outfit,Mukta,sans-serif" font-size="22" font-weight="700" fill="#2b3f9e">LC</text>
+        <rect x="30" y="164" width="72" height="6" rx="3" fill="#d3dbea"/><rect x="30" y="178" width="50" height="6" rx="3" fill="#d3dbea"/>
+        <circle cx="108" cy="136" r="10" fill="#2dd4bf"/><path d="M103 136 l4 4 l7 -8" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </g></g>
+      <g class="fl2"><g transform="rotate(5 446 112)">
+        <rect x="386" y="70" width="122" height="84" rx="12" fill="#fff"/>
+        <text x="400" y="102" font-family="Mukta,sans-serif" font-size="17" font-weight="700" fill="#2b3f9e">प्रवेश अर्ज</text>
+        <rect x="400" y="116" width="78" height="6" rx="3" fill="#d3dbea"/><rect x="400" y="130" width="54" height="6" rx="3" fill="#d3dbea"/>
+      </g></g>
+      <g class="fl3"><g transform="rotate(-4 450 232)">
+        <rect x="392" y="190" width="116" height="84" rx="12" fill="#fff"/>
+        <text x="406" y="222" font-family="Mukta,sans-serif" font-size="17" font-weight="700" fill="#2b3f9e">निर्गम उतारा</text>
+        <rect x="406" y="236" width="74" height="6" rx="3" fill="#d3dbea"/><rect x="406" y="250" width="50" height="6" rx="3" fill="#d3dbea"/>
+      </g></g>
+    </svg>
+    <ul class="points">
+      <li>एकदा नोंद, सर्व कागदपत्रे आपोआप</li>
+      <li>मराठी व English LC</li>
+      <li>तुमच्या शाळेचा डेटा फक्त तुमच्यासाठी</li>
+    </ul>
   </div>
+
+  <div class="formpane"><div class="card">
+    <h1 id="a-title">पुन्हा स्वागत</h1>
+    <p class="sub" id="a-sub">तुमच्या खात्यात Login करा.</p>
+    <div class="seg">
+      <button id="t-login" class="on" type="button">Login</button>
+      <button id="t-reg" type="button">Registration</button>
+    </div>
+
+    <div id="p-login">
+      <div class="field"><label for="l-email">ई-मेल</label>
+        <input id="l-email" type="email" autocomplete="username" inputmode="email"></div>
+      <div class="field"><label for="l-pw">पासवर्ड</label>
+        <div class="pw"><input id="l-pw" type="password" autocomplete="current-password">
+        <button type="button" class="eye" data-eye>दाखवा</button></div></div>
+      <button class="cta" id="b-login" type="button">Login करा</button>
+      <div class="center"><button class="link" id="b-forgot" type="button">पासवर्ड विसरलात?</button></div>
+    </div>
+
+    <div id="p-reg" class="hide">
+      <div class="field"><label for="r-school">शाळेचे नाव</label><input id="r-school" autocomplete="organization"></div>
+      <div class="field"><label for="r-udise">UDISE क्रमांक</label><input id="r-udise" inputmode="numeric" maxlength="11"></div>
+      <div class="field"><label for="r-name">तुमचे नाव (मुख्याध्यापक)</label><input id="r-name" autocomplete="name"></div>
+      <div class="field"><label for="r-email">ई-मेल</label><input id="r-email" type="email" autocomplete="email" inputmode="email"></div>
+      <div class="field"><label for="r-pw">पासवर्ड</label>
+        <div class="pw"><input id="r-pw" type="password" autocomplete="new-password"><button type="button" class="eye" data-eye>दाखवा</button></div></div>
+      <div class="field"><label for="r-pw2">पासवर्ड पुन्हा</label>
+        <div class="pw"><input id="r-pw2" type="password" autocomplete="new-password"><button type="button" class="eye" data-eye>दाखवा</button></div></div>
+      <p class="hint">किमान ८ अक्षरे, त्यात अक्षर व अंक दोन्ही हवेत.</p>
+      <button class="cta" id="b-reg" type="button">शाळा नोंदवा</button>
+    </div>
+  </div></div>
 </section>
 
-<!-- Modern Forced password change -->
+<!-- Forced password change -->
 <section id="force" class="hide">
-  <div class="auth-card">
-    <div class="auth-brand">
-      <div class="auth-logo-wrap">
-        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-        </svg>
-      </div>
-      <h1>नवीन पासवर्ड ठेवा</h1>
-      <p class="sub">सुरक्षेसाठी तात्पुरता पासवर्ड बदलणे आवश्यक आहे.</p>
-    </div>
-
-    <div class="field">
-      <label for="f-pw">नवीन पासवर्ड</label>
-      <div class="input-wrap">
-        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-        <input id="f-pw" type="password" autocomplete="new-password" placeholder="किमान ८ अक्षरे">
-        <button type="button" class="pw-toggle" data-pw="f-pw" aria-label="पासवर्ड दाखवा">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
-        </button>
-      </div>
-    </div>
-
-    <div class="field">
-      <label for="f-pw2">नवीन पासवर्ड पुन्हा</label>
-      <div class="input-wrap">
-        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-        <input id="f-pw2" type="password" autocomplete="new-password" placeholder="पुन्हा टाका">
-        <button type="button" class="pw-toggle" data-pw="f-pw2" aria-label="पासवर्ड दाखवा">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
-        </button>
-      </div>
-    </div>
-
-    <p class="hint" style="margin-bottom:0.85rem">किमान ८ अक्षरे, त्यात अक्षर व अंक दोन्ही हवेत.</p>
-    <button class="auth-btn" id="b-force" type="button">पासवर्ड बदला</button>
-    <button class="auth-btn alt" id="b-force-out" type="button">Logout</button>
+  <div class="brandpane">
+    <div class="logo-row"><svg class="logo" width="46" height="46" aria-hidden="true"><use href="#logo"/></svg><span class="wordmark">Digi<i>school</i></span></div>
+    <div class="pitch"><h2>तुमचा पासवर्ड फक्त तुम्हालाच माहीत असावा.</h2><p>तात्पुरता पासवर्ड बदलून सुरुवात करा.</p></div>
+    <ul class="points"><li>किमान ८ अक्षरे</li><li>अक्षर आणि अंक दोन्ही</li></ul>
   </div>
+  <div class="formpane"><div class="card">
+    <h1>नवीन पासवर्ड ठेवा</h1>
+    <p class="sub">सुरक्षेसाठी हे एकदा आवश्यक आहे.</p>
+    <div class="field" style="margin-top:1rem"><label for="f-pw">नवीन पासवर्ड</label>
+      <div class="pw"><input id="f-pw" type="password" autocomplete="new-password"><button type="button" class="eye" data-eye>दाखवा</button></div></div>
+    <div class="field"><label for="f-pw2">नवीन पासवर्ड पुन्हा</label>
+      <div class="pw"><input id="f-pw2" type="password" autocomplete="new-password"><button type="button" class="eye" data-eye>दाखवा</button></div></div>
+    <button class="cta" id="b-force" type="button">पासवर्ड बदला</button>
+    <button class="cta alt" id="b-force-out" type="button">Logout</button>
+  </div></div>
 </section>
 
 <!-- App -->
 <section id="app" class="hide">
   <header class="top">
-    <span class="brand">Digischool</span>
+    <span class="brand"><svg class="logo" width="30" height="30" aria-hidden="true"><use href="#logo"/></svg>Digi<i>school</i></span>
     <span class="who"><span id="h-name"></span><br><small id="h-school"></small></span>
     <button id="b-logout" type="button">Logout</button>
   </header>
@@ -638,24 +370,29 @@ async function busy(btn, fn) {
 const pwOk = p => p.length >= 8 && /[A-Za-z]/.test(p) && /\d/.test(p);
 const PWMSG = 'पासवर्ड किमान ८ अक्षरांचा असावा व त्यात अक्षर आणि अंक दोन्ही हवेत.';
 
-/* ---------- password show/hide toggle ---------- */
-document.querySelectorAll('.pw-toggle').forEach(btn => {
-  btn.onclick = () => {
-    const inp = $(btn.dataset.pw);
-    const isPw = inp.type === 'password';
-    inp.type = isPw ? 'text' : 'password';
-    btn.style.color = isPw ? '#2563EB' : '#64748B';
-  };
-});
-
-/* ---------- auth footer text-link switch ---------- */
+/* ---------- auth tabs ---------- */
 function authTab(reg) {
-  $('p-login').classList.toggle('hide', reg);
-  $('p-reg').classList.toggle('hide', !reg);
-  window.scrollTo(0, 0);
+  $('t-login').classList.toggle('on', !reg); $('t-reg').classList.toggle('on', reg);
+  $('p-login').classList.toggle('hide', reg); $('p-reg').classList.toggle('hide', !reg);
+  $('a-title').textContent = reg ? 'तुमची शाळा नोंदवा' : 'पुन्हा स्वागत';
+  $('a-sub').textContent = reg ? 'मुख्याध्यापक एकदा नोंदणी करतात.' : 'तुमच्या खात्यात Login करा.';
 }
-$('go-reg').onclick = () => authTab(true);
-$('go-login').onclick = () => authTab(false);
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-eye]'); if (!b) return;
+  const i = b.parentElement.querySelector('input'), on = i.type === 'password';
+  i.type = on ? 'text' : 'password'; b.textContent = on ? 'लपवा' : 'दाखवा';
+});
+// Logout नंतर सर्व फील्ड व स्क्रीन स्वच्छ करा
+function resetUI() {
+  document.querySelectorAll('input').forEach(i => { i.value = i.type === 'file' ? '' : i.defaultValue; });
+  document.querySelectorAll('.pw input').forEach(i => { i.type = 'password'; });
+  document.querySelectorAll('.eye').forEach(b => { b.textContent = 'दाखवा'; });
+  $('s-cred').classList.add('hide'); $('s-list').innerHTML = '';
+  $('pf-logo-prev').classList.add('hide'); logoData = '';
+  authTab(false);
+}
+$('t-login').onclick = () => authTab(false);
+$('t-reg').onclick = () => authTab(true);
 
 /* ---------- login ---------- */
 $('b-login').onclick = e => busy(e.target, async () => {
@@ -700,7 +437,7 @@ $('b-reg').onclick = e => busy(e.target, async () => {
 /* ---------- session ---------- */
 onAuthStateChanged(auth, async u => {
   if (registering) return;
-  if (!u) { me = school = null; show('auth'); return; }
+  if (!u) { me = school = null; resetUI(); show('auth'); return; }
   try { await loadSession(u); }
   catch (e) { console.error(e); toast(emsg(e), true); await signOut(auth); }
 });
