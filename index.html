@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Digischool</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1c2b45">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&family=Tiro+Devanagari+Marathi&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1c2b45; --paper:#f3f6f9; --bg:#e4eaf0; --rule:#c5d3e0; --accent:#1f6f8b;
+  --stamp:#b3392f; --ok:#2e7d4f; --muted:#5b6b82; --white:#fff;
+  --head:'Tiro Devanagari Marathi','Noto Serif Devanagari',serif;
+  --body:'Mukta','Noto Sans Devanagari',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font-family:var(--body);color:var(--ink);background:var(--bg);font-size:16px;line-height:1.5;
+  padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.hide{display:none!important}
+h1,h2,h3{font-family:var(--head);font-weight:400;margin:0 0 .5rem}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* splash */
+#splash{display:grid;place-items:center;min-height:100vh;font-family:var(--head);font-size:1.4rem;color:var(--muted)}
+
+/* auth: ledger page */
+#auth,#force{min-height:100vh;display:grid;place-items:center;padding:1rem}
+.ledger{width:100%;max-width:440px;background:
+  linear-gradient(90deg,transparent 46px,var(--stamp) 46px,var(--stamp) 48px,transparent 48px),
+  repeating-linear-gradient(to bottom,var(--paper) 0,var(--paper) 31px,var(--rule) 31px,var(--rule) 32px);
+  border:1px solid var(--rule);border-radius:4px;box-shadow:0 2px 0 var(--rule);padding:1.5rem 1.25rem 1.5rem 68px}
+.ledger h1{font-size:2rem;line-height:1.2}
+.ledger .sub{color:var(--muted);margin:0 0 1rem}
+.tabs{display:flex;gap:.25rem;margin-bottom:1rem}
+.tabs button{flex:1;padding:.5rem;border:1px solid var(--ink);background:transparent;cursor:pointer;font-weight:600}
+.tabs button.on{background:var(--ink);color:var(--white)}
+label{display:block;font-weight:600;margin:.55rem 0 .15rem}
+input,select,textarea{width:100%;padding:.55rem .6rem;border:1px solid #8aa0b5;border-radius:3px;background:var(--white)}
+input:disabled{background:#eef2f5;color:var(--muted)}
+.btn{display:inline-block;padding:.6rem 1.1rem;border:0;border-radius:3px;background:var(--ink);color:var(--white);font-weight:600;cursor:pointer;margin-top:.9rem}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.btn.sm{padding:.3rem .65rem;margin:0;font-size:.9rem}
+.btn:disabled{opacity:.55;cursor:wait}
+.link{background:none;border:0;color:var(--accent);text-decoration:underline;cursor:pointer;padding:0;margin-top:.7rem}
+.hint{font-size:.9rem;color:var(--muted);margin:.25rem 0 0}
+
+/* app */
+header.top{background:var(--ink);color:var(--white);display:flex;align-items:center;gap:.75rem;padding:.6rem 1rem;position:sticky;top:0;z-index:5}
+header.top .brand{font-family:var(--head);font-size:1.35rem}
+header.top .who{margin-left:auto;font-size:.9rem;text-align:right;line-height:1.25}
+header.top button{background:transparent;border:1px solid #8aa0b5;color:var(--white);padding:.3rem .7rem;border-radius:3px;cursor:pointer}
+nav.tabsbar{display:flex;gap:0;overflow-x:auto;background:var(--paper);border-bottom:2px solid var(--ink);padding:0 .5rem}
+nav.tabsbar button{border:0;background:transparent;padding:.7rem .9rem;cursor:pointer;white-space:nowrap;font-weight:600;color:var(--muted);border-bottom:4px solid transparent;margin-bottom:-2px}
+nav.tabsbar button.on{color:var(--ink);border-bottom-color:var(--stamp)}
+main{max-width:860px;margin:0 auto;padding:1rem}
+.panel{background:var(--paper);border:1px solid var(--rule);border-radius:4px;padding:1rem 1.1rem;margin-bottom:1rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 1rem}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.ledger{padding-left:60px}}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{text-align:left;padding:.45rem .5rem;border-bottom:1px solid var(--rule);vertical-align:middle}
+th{border-bottom:2px solid var(--ink)}
+.tag{font-size:.8rem;padding:.05rem .45rem;border:1px solid currentColor;border-radius:2px}
+.tag.ok{color:var(--ok)} .tag.off{color:var(--stamp)} .tag.n{color:var(--accent)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.75rem}
+.stat{border-left:4px solid var(--accent);background:var(--white);padding:.6rem .8rem}
+.stat b{display:block;font-family:var(--head);font-size:1.5rem;font-weight:400}
+.logo-prev{max-height:80px;max-width:160px;display:block;margin:.4rem 0;border:1px solid var(--rule);background:var(--white)}
+.cred{background:var(--white);border:2px dashed var(--accent);padding:.7rem;margin-top:.8rem;word-break:break-all}
+#toast{position:fixed;left:50%;bottom:calc(1rem + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--white);padding:.65rem 1rem;border-radius:3px;max-width:92%;z-index:20;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+#toast.err{background:var(--stamp)}
+@media(prefers-reduced-motion:no-preference){.panel{transition:border-color .15s}}
+</style>
+</head>
+<body>
+
+<div id="splash">Digischool सुरू होत आहे…</div>
+
+<!-- Login / Registration -->
+<section id="auth" class="hide">
+  <div class="ledger">
+    <h1>Digischool</h1>
+    <p class="sub">प्रवेश अर्ज, LC व निर्गम उतारा</p>
+    <div class="tabs">
+      <button id="t-login" class="on" type="button">Login</button>
+      <button id="t-reg" type="button">Registration</button>
+    </div>
+
+    <div id="p-login">
+      <label for="l-email">ई-मेल</label>
+      <input id="l-email" type="email" autocomplete="username" inputmode="email">
+      <label for="l-pw">पासवर्ड</label>
+      <input id="l-pw" type="password" autocomplete="current-password">
+      <button class="btn" id="b-login" type="button">Login करा</button><br>
+      <button class="link" id="b-forgot" type="button">पासवर्ड विसरलात?</button>
+    </div>
+
+    <div id="p-reg" class="hide">
+      <p class="hint">मुख्याध्यापक शाळेची नोंदणी करतात. शिक्षकांना नंतर आतून जोडता येते.</p>
+      <label for="r-school">शाळेचे नाव</label><input id="r-school" autocomplete="organization">
+      <label for="r-udise">UDISE क्रमांक</label><input id="r-udise" inputmode="numeric" maxlength="11">
+      <label for="r-name">तुमचे नाव (मुख्याध्यापक)</label><input id="r-name" autocomplete="name">
+      <label for="r-email">ई-मेल</label><input id="r-email" type="email" autocomplete="email" inputmode="email">
+      <label for="r-pw">पासवर्ड</label><input id="r-pw" type="password" autocomplete="new-password">
+      <label for="r-pw2">पासवर्ड पुन्हा</label><input id="r-pw2" type="password" autocomplete="new-password">
+      <p class="hint">किमान ८ अक्षरे, त्यात अक्षर व अंक दोन्ही हवेत.</p>
+      <button class="btn" id="b-reg" type="button">शाळा नोंदवा</button>
+    </div>
+  </div>
+</section>
+
+<!-- Forced password change -->
+<section id="force" class="hide">
+  <div class="ledger">
+    <h1>नवीन पासवर्ड ठेवा</h1>
+    <p class="sub">सुरक्षेसाठी तात्पुरता पासवर्ड बदलणे आवश्यक आहे.</p>
+    <label for="f-pw">नवीन पासवर्ड</label><input id="f-pw" type="password" autocomplete="new-password">
+    <label for="f-pw2">नवीन पासवर्ड पुन्हा</label><input id="f-pw2" type="password" autocomplete="new-password">
+    <p class="hint">किमान ८ अक्षरे, त्यात अक्षर व अंक दोन्ही हवेत.</p>
+    <button class="btn" id="b-force" type="button">पासवर्ड बदला</button>
+    <button class="btn alt" id="b-force-out" type="button">Logout</button>
+  </div>
+</section>
+
+<!-- App -->
+<section id="app" class="hide">
+  <header class="top">
+    <span class="brand">Digischool</span>
+    <span class="who"><span id="h-name"></span><br><small id="h-school"></small></span>
+    <button id="b-logout" type="button">Logout</button>
+  </header>
+  <nav class="tabsbar" id="nav">
+    <button data-tab="dash" class="on">डॅशबोर्ड</button>
+    <button data-tab="students">विद्यार्थी</button>
+    <button data-tab="profile">शाळा प्रोफाइल</button>
+    <button data-tab="staff" id="n-staff">कर्मचारी</button>
+    <button data-tab="pw">पासवर्ड</button>
+  </nav>
+  <main>
+    <div id="tab-dash">
+      <div class="panel">
+        <h2 id="d-hello"></h2>
+        <div class="stats">
+          <div class="stat"><b id="d-role">-</b>तुमची भूमिका</div>
+          <div class="stat"><b>0</b>विद्यार्थी</div>
+          <div class="stat"><b>0</b>दिलेले LC</div>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>पुढील टप्पे</h3>
+        <p class="hint">टप्पा २: विद्यार्थी Master (प्रवेश फॉर्म + रजिस्टर एंट्री, PEN क्रमांक). टप्पा ३: प्रवेश अर्ज, LC मराठी व English. टप्पा ४: निर्गम उतारा रजिस्टर.</p>
+      </div>
+    </div>
+
+    <div id="tab-students" class="hide">
+      <div class="panel"><h2>विद्यार्थी</h2><p class="hint">टप्पा २ मध्ये येथे प्रवेश फॉर्म व रजिस्टर एंट्री येईल.</p></div>
+    </div>
+
+    <div id="tab-profile" class="hide">
+      <div class="panel">
+        <h2>शाळा प्रोफाइल</h2>
+        <p class="hint" id="pf-note"></p>
+        <div class="grid">
+          <div><label for="pf-name">शाळेचे नाव</label><input id="pf-name"></div>
+          <div><label for="pf-udise">UDISE क्रमांक</label><input id="pf-udise" inputmode="numeric" maxlength="11"></div>
+          <div><label for="pf-phone">फोन नंबर</label><input id="pf-phone" inputmode="tel"></div>
+          <div><label for="pf-email">शाळेचा ई-मेल</label><input id="pf-email" type="email"></div>
+          <div><label for="pf-village">गाव</label><input id="pf-village"></div>
+          <div><label for="pf-taluka">तालुका</label><input id="pf-taluka"></div>
+          <div><label for="pf-dist">जिल्हा</label><input id="pf-dist"></div>
+          <div><label for="pf-state">राज्य</label><input id="pf-state" value="महाराष्ट्र"></div>
+          <div><label for="pf-head">मुख्याध्यापक</label><input id="pf-head"></div>
+          <div><label for="pf-medium">माध्यम</label><input id="pf-medium" value="मराठी"></div>
+          <div><label for="pf-rte">RTE मान्यता क्र.</label><input id="pf-rte"></div>
+          <div><label for="pf-recog">शाळा मान्यता क्र.</label><input id="pf-recog"></div>
+        </div>
+        <label for="pf-logo">शाळेचा लोगो</label>
+        <input id="pf-logo" type="file" accept="image/*">
+        <img id="pf-logo-prev" class="logo-prev hide" alt="लोगो">
+        <button class="btn" id="b-profile" type="button">प्रोफाइल जतन करा</button>
+      </div>
+    </div>
+
+    <div id="tab-staff" class="hide">
+      <div class="panel">
+        <h2>कर्मचारी जोडा</h2>
+        <div class="grid">
+          <div><label for="s-name">शिक्षकाचे नाव</label><input id="s-name"></div>
+          <div><label for="s-email">ई-मेल</label><input id="s-email" type="email" inputmode="email"></div>
+        </div>
+        <label for="s-pw">तात्पुरता पासवर्ड</label>
+        <input id="s-pw" type="text" autocomplete="off">
+        <p class="hint">शिक्षक पहिल्या Login ला हा पासवर्ड बदलतील.</p>
+        <button class="btn alt" id="b-gen" type="button">पासवर्ड तयार करा</button>
+        <button class="btn" id="b-addstaff" type="button">कर्मचारी जोडा</button>
+        <div id="s-cred" class="cred hide"></div>
+      </div>
+      <div class="panel">
+        <h2>कर्मचारी यादी</h2>
+        <div style="overflow-x:auto"><table>
+          <thead><tr><th>नाव</th><th>ई-मेल</th><th>भूमिका</th><th>स्थिती</th><th></th></tr></thead>
+          <tbody id="s-list"></tbody>
+        </table></div>
+      </div>
+    </div>
+
+    <div id="tab-pw" class="hide">
+      <div class="panel" style="max-width:460px">
+        <h2>पासवर्ड बदला</h2>
+        <label for="c-old">सध्याचा पासवर्ड</label><input id="c-old" type="password" autocomplete="current-password">
+        <label for="c-new">नवीन पासवर्ड</label><input id="c-new" type="password" autocomplete="new-password">
+        <label for="c-new2">नवीन पासवर्ड पुन्हा</label><input id="c-new2" type="password" autocomplete="new-password">
+        <button class="btn" id="b-chpw" type="button">पासवर्ड बदला</button>
+      </div>
+    </div>
+  </main>
+</section>
+
+<div id="toast" class="hide" role="status"></div>
+
+<script type="module">
+import { initializeApp, deleteApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword,
+  signOut, updatePassword, sendPasswordResetEmail, reauthenticateWithCredential, EmailAuthProvider
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager, doc, getDoc, setDoc,
+  updateDoc, writeBatch, collection, query, where, getDocs, serverTimestamp
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAaF8lSSBd2yjE1P8_9swW2zaJ35mQY3d0",
+  authDomain: "digischool-828f4.firebaseapp.com",
+  projectId: "digischool-828f4",
+  storageBucket: "digischool-828f4.firebasestorage.app",
+  messagingSenderId: "1059987218127",
+  appId: "1:1059987218127:web:68c0265a42fc95ad3d61ba"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = initializeFirestore(app, {
+  localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() })
+});
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let me = null, school = null, registering = false, toastT;
+
+const ERR = {
+  'auth/invalid-credential':'ई-मेल किंवा पासवर्ड चुकीचा आहे.',
+  'auth/wrong-password':'ई-मेल किंवा पासवर्ड चुकीचा आहे.',
+  'auth/user-not-found':'ई-मेल किंवा पासवर्ड चुकीचा आहे.',
+  'auth/invalid-email':'ई-मेल पत्ता बरोबर नाही.',
+  'auth/email-already-in-use':'हा ई-मेल आधीच वापरात आहे.',
+  'auth/weak-password':'पासवर्ड कमकुवत आहे. किमान ८ अक्षरे ठेवा.',
+  'auth/too-many-requests':'खूप प्रयत्न झाले. थोड्या वेळाने पुन्हा करा.',
+  'auth/network-request-failed':'इंटरनेट जोडणी तपासा.',
+  'auth/requires-recent-login':'सुरक्षेसाठी पुन्हा Login करा आणि प्रयत्न करा.',
+  'auth/operation-not-allowed':'Firebase मध्ये Email/Password Login चालू करा.',
+  'auth/unauthorized-domain':'हा domain Firebase च्या Authorized domains मध्ये जोडा.',
+  'permission-denied':'परवानगी नाही. Firestore Rules तपासा.'
+};
+const emsg = e => ERR[e.code] || ('त्रुटी: ' + (e.code || e.message));
+
+function toast(m, err) {
+  const t = $('toast'); t.textContent = m; t.className = err ? 'err' : '';
+  clearTimeout(toastT); toastT = setTimeout(() => t.classList.add('hide'), err ? 6000 : 3000);
+}
+function show(v) { ['splash','auth','force','app'].forEach(x => $(x).classList.toggle('hide', x !== v)); window.scrollTo(0, 0); }
+async function busy(btn, fn) {
+  btn.disabled = true;
+  try { await fn(); } catch (e) { console.error(e); toast(emsg(e), true); }
+  finally { btn.disabled = false; }
+}
+const pwOk = p => p.length >= 8 && /[A-Za-z]/.test(p) && /\d/.test(p);
+const PWMSG = 'पासवर्ड किमान ८ अक्षरांचा असावा व त्यात अक्षर आणि अंक दोन्ही हवेत.';
+
+/* ---------- auth tabs ---------- */
+function authTab(reg) {
+  $('t-login').classList.toggle('on', !reg); $('t-reg').classList.toggle('on', reg);
+  $('p-login').classList.toggle('hide', reg); $('p-reg').classList.toggle('hide', !reg);
+}
+$('t-login').onclick = () => authTab(false);
+$('t-reg').onclick = () => authTab(true);
+
+/* ---------- login ---------- */
+$('b-login').onclick = e => busy(e.target, async () => {
+  const em = $('l-email').value.trim(), pw = $('l-pw').value;
+  if (!em || !pw) return toast('ई-मेल व पासवर्ड भरा.', true);
+  await signInWithEmailAndPassword(auth, em, pw);
+});
+$('l-pw').addEventListener('keydown', e => { if (e.key === 'Enter') $('b-login').click(); });
+$('b-forgot').onclick = e => busy(e.target, async () => {
+  const em = $('l-email').value.trim();
+  if (!em) return toast('आधी ई-मेल भरा, मग "पासवर्ड विसरलात?" दाबा.', true);
+  await sendPasswordResetEmail(auth, em);
+  toast('पासवर्ड बदलण्याची लिंक ई-मेलवर पाठवली आहे.');
+});
+
+/* ---------- registration ---------- */
+$('b-reg').onclick = e => busy(e.target, async () => {
+  const v = id => $(id).value.trim();
+  const school_ = v('r-school'), udise = v('r-udise'), name = v('r-name'), em = v('r-email');
+  const pw = $('r-pw').value, pw2 = $('r-pw2').value;
+  if (!school_ || !name || !em) return toast('सर्व माहिती भरा.', true);
+  if (udise && !/^\d{11}$/.test(udise)) return toast('UDISE क्रमांक ११ अंकी असावा.', true);
+  if (!pwOk(pw)) return toast(PWMSG, true);
+  if (pw !== pw2) return toast('दोन्ही पासवर्ड जुळत नाहीत.', true);
+  registering = true;
+  try {
+    const cred = await createUserWithEmailAndPassword(auth, em, pw);
+    const uid = cred.user.uid, b = writeBatch(db);
+    b.set(doc(db, 'schools', uid), {
+      profile: { name: school_, udise, head: name, email: em, state: 'महाराष्ट्र', medium: 'मराठी' },
+      createdAt: serverTimestamp()
+    });
+    b.set(doc(db, 'users', uid), {
+      schoolId: uid, role: 'admin', name, email: em, active: true,
+      mustChangePassword: false, createdAt: serverTimestamp()
+    });
+    await b.commit();
+  } finally { registering = false; }
+  await loadSession(auth.currentUser);
+});
+
+/* ---------- session ---------- */
+onAuthStateChanged(auth, async u => {
+  if (registering) return;
+  if (!u) { me = school = null; show('auth'); return; }
+  try { await loadSession(u); }
+  catch (e) { console.error(e); toast(emsg(e), true); await signOut(auth); }
+});
+
+async function loadSession(u) {
+  const s = await getDoc(doc(db, 'users', u.uid));
+  if (!s.exists() || s.data().active === false) {
+    toast('हे खाते सक्रिय नाही. मुख्याध्यापकांशी संपर्क करा.', true);
+    await signOut(auth); return;
+  }
+  me = { uid: u.uid, ...s.data() };
+  if (me.mustChangePassword) { show('force'); return; }
+  const sc = await getDoc(doc(db, 'schools', me.schoolId));
+  school = sc.exists() ? sc.data() : { profile: {} };
+  enterApp();
+}
+
+/* ---------- forced password change ---------- */
+$('b-force').onclick = e => busy(e.target, async () => {
+  const p = $('f-pw').value, p2 = $('f-pw2').value;
+  if (!pwOk(p)) return toast(PWMSG, true);
+  if (p !== p2) return toast('दोन्ही पासवर्ड जुळत नाहीत.', true);
+  await updatePassword(auth.currentUser, p);
+  await updateDoc(doc(db, 'users', me.uid), { mustChangePassword: false });
+  me.mustChangePassword = false;
+  $('f-pw').value = $('f-pw2').value = '';
+  toast('पासवर्ड बदलला.');
+  await loadSession(auth.currentUser);
+});
+$('b-force-out').onclick = () => signOut(auth);
+$('b-logout').onclick = () => signOut(auth);
+
+/* ---------- app shell ---------- */
+function enterApp() {
+  const p = school.profile || {};
+  $('h-name').textContent = me.name || me.email;
+  $('h-school').textContent = p.name || '';
+  $('d-hello').textContent = 'नमस्कार, ' + (me.name || '');
+  $('d-role').textContent = me.role === 'admin' ? 'Admin' : 'Staff';
+  $('n-staff').classList.toggle('hide', me.role !== 'admin');
+  fillProfile();
+  tab('dash');
+  show('app');
+}
+function tab(t) {
+  document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === t));
+  ['dash','students','profile','staff','pw'].forEach(x => $('tab-' + x).classList.toggle('hide', x !== t));
+  if (t === 'staff') loadStaff();
+}
+$('nav').onclick = e => { const b = e.target.closest('button[data-tab]'); if (b) tab(b.dataset.tab); };
+
+/* ---------- school profile ---------- */
+const PF = { name:'pf-name', udise:'pf-udise', phone:'pf-phone', email:'pf-email', village:'pf-village',
+  taluka:'pf-taluka', district:'pf-dist', state:'pf-state', head:'pf-head', medium:'pf-medium',
+  rte:'pf-rte', recog:'pf-recog' };
+let logoData = '';
+function fillProfile() {
+  const p = school.profile || {}, admin = me.role === 'admin';
+  for (const k in PF) { const el = $(PF[k]); el.value = p[k] ?? el.value; el.disabled = !admin; }
+  logoData = p.logo || '';
+  $('pf-logo').disabled = !admin; $('b-profile').classList.toggle('hide', !admin);
+  $('pf-note').textContent = admin ? 'ही माहिती सर्व रिपोर्टमध्ये आपोआप येईल.' : 'फक्त मुख्याध्यापक (Admin) बदल करू शकतात.';
+  const img = $('pf-logo-prev'); img.classList.toggle('hide', !logoData); if (logoData) img.src = logoData;
+}
+$('pf-logo').onchange = e => {
+  const f = e.target.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    const im = new Image();
+    im.onload = () => {
+      const s = Math.min(1, 300 / Math.max(im.width, im.height)), c = document.createElement('canvas');
+      c.width = Math.round(im.width * s); c.height = Math.round(im.height * s);
+      c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+      logoData = c.toDataURL('image/png');
+      $('pf-logo-prev').src = logoData; $('pf-logo-prev').classList.remove('hide');
+    };
+    im.src = r.result;
+  };
+  r.readAsDataURL(f);
+};
+$('b-profile').onclick = e => busy(e.target, async () => {
+  const p = {};
+  for (const k in PF) p[k] = $(PF[k]).value.trim();
+  if (!p.name) return toast('शाळेचे नाव भरा.', true);
+  if (p.udise && !/^\d{11}$/.test(p.udise)) return toast('UDISE क्रमांक ११ अंकी असावा.', true);
+  p.logo = logoData;
+  await updateDoc(doc(db, 'schools', me.schoolId), { profile: p });
+  school.profile = p; $('h-school').textContent = p.name;
+  toast('प्रोफाइल जतन केले.');
+});
+
+/* ---------- staff (admin) ---------- */
+function genPw() {
+  const L = 'abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ', D = '23456789';
+  const pick = (s, n) => Array.from(crypto.getRandomValues(new Uint32Array(n)), x => s[x % s.length]).join('');
+  return pick(L, 5) + pick(D, 3);
+}
+$('b-gen').onclick = () => { $('s-pw').value = genPw(); };
+
+$('b-addstaff').onclick = e => busy(e.target, async () => {
+  const name = $('s-name').value.trim(), em = $('s-email').value.trim(), pw = $('s-pw').value;
+  if (!name || !em) return toast('नाव व ई-मेल भरा.', true);
+  if (!pwOk(pw)) return toast(PWMSG, true);
+  const sec = initializeApp(firebaseConfig, 'sec' + Date.now());
+  try {
+    const sAuth = getAuth(sec);
+    const cred = await createUserWithEmailAndPassword(sAuth, em, pw);
+    await setDoc(doc(db, 'users', cred.user.uid), {
+      schoolId: me.schoolId, role: 'staff', name, email: em, active: true,
+      mustChangePassword: true, createdAt: serverTimestamp()
+    });
+    await signOut(sAuth);
+  } finally { await deleteApp(sec); }
+  const box = $('s-cred');
+  box.innerHTML = 'खाते तयार झाले. हे शिक्षकाला कळवा:<br><b>ई-मेल:</b> ' + esc(em) +
+    '<br><b>तात्पुरता पासवर्ड:</b> ' + esc(pw) + '<br><button class="btn sm" id="b-wa" type="button" style="margin-top:.5rem">WhatsApp वर पाठवा</button>';
+  box.classList.remove('hide');
+  $('b-wa').onclick = () => window.open('https://wa.me/?text=' + encodeURIComponent(
+    'Digischool Login\nई-मेल: ' + em + '\nतात्पुरता पासवर्ड: ' + pw + '\nपहिल्या Login ला पासवर्ड बदला.'), '_blank');
+  $('s-name').value = $('s-email').value = $('s-pw').value = '';
+  loadStaff();
+});
+
+async function loadStaff() {
+  const body = $('s-list');
+  body.innerHTML = '<tr><td colspan="5">लोड होत आहे…</td></tr>';
+  try {
+    const snap = await getDocs(query(collection(db, 'users'), where('schoolId', '==', me.schoolId)));
+    const rows = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+      .sort((a, b) => (a.role === b.role ? 0 : a.role === 'admin' ? -1 : 1));
+    body.innerHTML = rows.map(u => {
+      const off = u.active === false, staff = u.role === 'staff';
+      return '<tr><td>' + esc(u.name) + '</td><td>' + esc(u.email) + '</td>' +
+        '<td><span class="tag n">' + (staff ? 'Staff' : 'Admin') + '</span></td>' +
+        '<td><span class="tag ' + (off ? 'off">निष्क्रिय' : 'ok">सक्रिय') + '</span>' +
+        (u.mustChangePassword ? ' <span class="tag n">पासवर्ड बदल बाकी</span>' : '') + '</td><td>' +
+        (staff ? '<button class="btn sm alt" data-act="toggle" data-id="' + u.id + '" data-off="' + (off ? 1 : 0) + '">' +
+          (off ? 'सक्रिय करा' : 'निष्क्रिय करा') + '</button> ' +
+          '<button class="btn sm alt" data-act="reset" data-em="' + esc(u.email) + '">पासवर्ड Reset मेल</button>' : '') +
+        '</td></tr>';
+    }).join('');
+  } catch (e) { body.innerHTML = ''; toast(emsg(e), true); }
+}
+$('s-list').onclick = e => {
+  const b = e.target.closest('button[data-act]'); if (!b) return;
+  busy(b, async () => {
+    if (b.dataset.act === 'toggle') {
+      await updateDoc(doc(db, 'users', b.dataset.id), { active: b.dataset.off === '1' });
+      loadStaff();
+    } else {
+      await sendPasswordResetEmail(auth, b.dataset.em);
+      toast('Reset लिंक ई-मेलवर पाठवली.');
+    }
+  });
+};
+
+/* ---------- change password (inside app) ---------- */
+$('b-chpw').onclick = e => busy(e.target, async () => {
+  const o = $('c-old').value, n = $('c-new').value, n2 = $('c-new2').value;
+  if (!o) return toast('सध्याचा पासवर्ड भरा.', true);
+  if (!pwOk(n)) return toast(PWMSG, true);
+  if (n !== n2) return toast('दोन्ही पासवर्ड जुळत नाहीत.', true);
+  if (n === o) return toast('नवीन पासवर्ड वेगळा हवा.', true);
+  await reauthenticateWithCredential(auth.currentUser, EmailAuthProvider.credential(auth.currentUser.email, o));
+  await updatePassword(auth.currentUser, n);
+  $('c-old').value = $('c-new').value = $('c-new2').value = '';
+  toast('पासवर्ड बदलला.');
+});
+
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>
