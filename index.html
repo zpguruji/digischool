@@ -100,7 +100,7 @@ button,input,select,textarea{font:inherit; color:inherit}
   background:linear-gradient(90deg, #1E3A8A 0%, #2563EB 45%, #059669 80%, #F59E0B 100%);
 }
 
-.auth-brand{text-align:center; margin-bottom:1.35rem}
+.auth-brand{text-align:center; margin-bottom:1.4rem}
 .auth-logo-wrap{
   width:74px; height:74px; margin:0 auto 0.8rem;
   border-radius:20px;
@@ -134,21 +134,19 @@ button,input,select,textarea{font:inherit; color:inherit}
   box-shadow:0 0 0 3px rgba(5,150,105,0.2);
 }
 
-/* Segmented Tabs */
-.tabs{
-  display:flex; background:#F1F5F9; border:1px solid #E2E8F0;
-  border-radius:14px; padding:4px; margin-bottom:1.35rem; gap:4px;
+/* Form Section Header (replaces toggle tabs) */
+.form-heading{
+  display:flex; align-items:center; justify-content:space-between;
+  margin-bottom:1rem; padding-bottom:0.65rem;
+  border-bottom:1px solid #E2E8F0;
 }
-.tabs button{
-  flex:1; padding:0.6rem 0.5rem; border:0; border-radius:10px;
-  background:transparent; cursor:pointer; font-weight:700; font-size:0.95rem;
-  color:#64748B; transition:all 0.22s ease;
+.form-heading h2{
+  font-family:var(--body); font-weight:700; font-size:1.18rem;
+  color:var(--ink); margin:0;
 }
-.tabs button:hover:not(.on){color:var(--ink)}
-.tabs button.on{
-  background:linear-gradient(135deg, #0F2042 0%, #1E3A8A 100%);
-  color:#FFFFFF;
-  box-shadow:0 4px 12px rgba(30, 58, 138, 0.28);
+.form-heading span{
+  font-size:0.82rem; font-weight:600; color:var(--emerald);
+  background:var(--emerald-soft); padding:0.18rem 0.6rem; border-radius:999px;
 }
 
 /* Form Fields */
@@ -207,13 +205,26 @@ button,input,select,textarea{font:inherit; color:inherit}
 }
 .auth-btn.alt:hover{background:#F1F5F9; border-color:#94A3B8; box-shadow:none}
 
-.auth-footer-link{text-align:center; margin-top:1rem}
+.auth-footer-link{text-align:center; margin-top:0.85rem}
 .link{
   background:none; border:0; color:#1E40AF; font-weight:600;
-  font-size:0.9rem; cursor:pointer; padding:0.2rem 0.5rem;
+  font-size:0.9rem; cursor:pointer; padding:0.2rem 0.45rem;
   text-decoration:none; border-radius:6px; transition:background 0.15s;
 }
 .link:hover{background:#EFF6FF; text-decoration:underline}
+
+/* Footer Text-Link Switch Box */
+.auth-switch{
+  text-align:center; margin-top:1.1rem; padding:0.75rem 0.9rem;
+  background:#F8FAFC; border:1px solid #E2E8F0; border-radius:12px;
+  font-size:0.92rem; color:#475569;
+}
+.auth-switch .link{
+  font-weight:700; color:#059669; padding:0.15rem 0.35rem;
+}
+.auth-switch .link:hover{
+  background:#ECFDF5; color:#047857;
+}
 
 .info-box{
   display:flex; gap:0.55rem; align-items:flex-start;
@@ -225,7 +236,7 @@ button,input,select,textarea{font:inherit; color:inherit}
 .hint{font-size:0.84rem; color:var(--muted); margin:.25rem 0 0}
 
 .auth-copy{
-  text-align:center; margin-top:1.15rem; padding-top:0.9rem;
+  text-align:center; margin-top:1.1rem; padding-top:0.85rem;
   border-top:1px solid #E2E8F0; font-size:0.8rem; color:#64748B;
 }
 
@@ -298,7 +309,7 @@ th{border-bottom:2px solid var(--ink); color:var(--ink)}
   </div>
 </div>
 
-<!-- Ultra-Modern Login / Registration -->
+<!-- Ultra-Modern Login / Registration (with Footer Text-Link Switch) -->
 <section id="auth" class="hide">
   <div class="auth-card">
     <div class="auth-brand">
@@ -314,13 +325,13 @@ th{border-bottom:2px solid var(--ink); color:var(--ink)}
       <div class="badge-pill"><span class="dot"></span> सुरक्षित डिजिटल शालेय प्रणाली</div>
     </div>
 
-    <div class="tabs" role="tablist">
-      <button id="t-login" class="on" type="button" role="tab">Login</button>
-      <button id="t-reg" type="button" role="tab">Registration</button>
-    </div>
-
     <!-- Login Panel -->
     <div id="p-login">
+      <div class="form-heading">
+        <h2>खात्यात Login करा</h2>
+        <span>Admin / Staff</span>
+      </div>
+
       <div class="field">
         <label for="l-email">ई-मेल पत्ता</label>
         <div class="input-wrap">
@@ -344,10 +355,20 @@ th{border-bottom:2px solid var(--ink); color:var(--ink)}
       <div class="auth-footer-link">
         <button class="link" id="b-forgot" type="button">पासवर्ड विसरलात?</button>
       </div>
+
+      <div class="auth-switch">
+        नवीन शाळा आहे का?
+        <button class="link" id="go-reg" type="button">Registration करा</button>
+      </div>
     </div>
 
     <!-- Registration Panel -->
     <div id="p-reg" class="hide">
+      <div class="form-heading">
+        <h2>नवीन शाळा नोंदणी</h2>
+        <span>मुख्याध्यापक</span>
+      </div>
+
       <div class="info-box">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
         <span>मुख्याध्यापक शाळेची नोंदणी करतात. शिक्षकांना नंतर ॲपमधील <b>कर्मचारी</b> टॅबमधून जोडता येते.</span>
@@ -411,6 +432,11 @@ th{border-bottom:2px solid var(--ink); color:var(--ink)}
 
       <p class="hint" style="margin:-0.25rem 0 0.75rem">किमान ८ अक्षरे, त्यात अक्षर व अंक दोन्ही हवेत.</p>
       <button class="auth-btn" id="b-reg" type="button">शाळा नोंदवा ✓</button>
+
+      <div class="auth-switch">
+        आधीच खाते आहे का?
+        <button class="link" id="go-login" type="button">Login करा</button>
+      </div>
     </div>
 
     <div class="auth-copy">Digischool PWA • सुरक्षित Cloud सिंक</div>
@@ -622,13 +648,14 @@ document.querySelectorAll('.pw-toggle').forEach(btn => {
   };
 });
 
-/* ---------- auth tabs ---------- */
+/* ---------- auth footer text-link switch ---------- */
 function authTab(reg) {
-  $('t-login').classList.toggle('on', !reg); $('t-reg').classList.toggle('on', reg);
-  $('p-login').classList.toggle('hide', reg); $('p-reg').classList.toggle('hide', !reg);
+  $('p-login').classList.toggle('hide', reg);
+  $('p-reg').classList.toggle('hide', !reg);
+  window.scrollTo(0, 0);
 }
-$('t-login').onclick = () => authTab(false);
-$('t-reg').onclick = () => authTab(true);
+$('go-reg').onclick = () => authTab(true);
+$('go-login').onclick = () => authTab(false);
 
 /* ---------- login ---------- */
 $('b-login').onclick = e => busy(e.target, async () => {
