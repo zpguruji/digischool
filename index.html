@@ -106,6 +106,21 @@ th{border-bottom:2px solid var(--ink)}
 .stat b{display:block;font-family:var(--head);font-size:1.5rem;font-weight:400}
 .logo-prev{max-height:80px;max-width:160px;display:block;margin:.4rem 0;border:1px solid var(--rule);background:var(--white)}
 .cred{background:var(--white);border:2px dashed var(--accent);padding:.7rem;margin-top:.8rem;word-break:break-all}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+.bar h2{margin:0}.bar small{font-family:var(--body);font-size:.9rem;color:var(--muted)}
+.actions{display:flex;flex-wrap:wrap;gap:.5rem}
+.actions .btn{margin-top:.4rem}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:.7rem 0}
+.chips button{border:1px solid var(--ink);background:transparent;border-radius:999px;padding:.25rem .8rem;cursor:pointer;font-weight:600;font-size:.9rem}
+.chips button.on{background:var(--ink);color:#fff}
+.chips select{width:auto;padding:.25rem .6rem;border-radius:999px}
+.srow{display:flex;justify-content:space-between;align-items:center;gap:.6rem;width:100%;text-align:left;background:var(--white);border:1px solid var(--rule);border-left:4px solid var(--accent);border-radius:4px;padding:.6rem .8rem;margin-top:.5rem;cursor:pointer}
+.srow b{display:block}
+.srow .meta{font-size:.85rem;color:var(--muted)}.srow .meta span{margin-right:.8rem}
+.srow .tags{display:flex;flex-wrap:wrap;gap:.25rem;justify-content:flex-end}
+.warn{background:#fff6e5;border:1px solid var(--saffron);border-radius:4px;padding:.6rem .8rem;margin-top:.6rem;font-size:.92rem}
+.full{grid-column:1/-1}
+textarea{resize:vertical}
 #toast{position:fixed;left:50%;bottom:calc(1rem + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--white);padding:.65rem 1rem;border-radius:3px;max-width:92%;z-index:20;box-shadow:0 2px 8px rgba(0,0,0,.3)}
 #toast.err{background:var(--stamp)}
 @media(prefers-reduced-motion:no-preference){.panel{transition:border-color .15s}}
@@ -234,7 +249,7 @@ th{border-bottom:2px solid var(--ink)}
         <h2 id="d-hello"></h2>
         <div class="stats">
           <div class="stat"><b id="d-role">-</b>तुमची भूमिका</div>
-          <div class="stat"><b>0</b>विद्यार्थी</div>
+          <div class="stat"><b id="d-stu">0</b>विद्यार्थी</div>
           <div class="stat"><b>0</b>दिलेले LC</div>
         </div>
       </div>
@@ -245,7 +260,36 @@ th{border-bottom:2px solid var(--ink)}
     </div>
 
     <div id="tab-students" class="hide">
-      <div class="panel"><h2>विद्यार्थी</h2><p class="hint">टप्पा २ मध्ये येथे प्रवेश फॉर्म व रजिस्टर एंट्री येईल.</p></div>
+      <div id="st-list">
+        <div class="panel">
+          <div class="bar"><h2>विद्यार्थी <small id="st-count"></small></h2></div>
+          <div class="actions">
+            <button class="btn" id="b-add-adm" type="button">+ प्रवेश फॉर्म</button>
+            <button class="btn alt" id="b-add-reg" type="button">+ रजिस्टर एंट्री</button>
+          </div>
+          <p class="hint">नवीन विद्यार्थी: प्रवेश फॉर्म. जुना विद्यार्थी (LC साठी): रजिस्टर एंट्री.</p>
+          <input id="st-q" type="search" placeholder="नाव, PEN किंवा जनरल रजि. नं. शोधा" style="margin-top:.6rem">
+          <div class="chips" id="st-chips">
+            <button data-f="all" class="on" type="button">सर्व</button>
+            <button data-f="lc" type="button">LC माहिती अपूर्ण</button>
+            <button data-f="adm" type="button">प्रवेश माहिती बाकी</button>
+            <select id="st-class" aria-label="वर्ग"><option value="">सर्व वर्ग</option></select>
+          </div>
+          <div id="st-rows"></div>
+        </div>
+      </div>
+
+      <div id="st-form" class="hide">
+        <div class="panel">
+          <div class="bar"><h2 id="sf-title"></h2><button class="btn alt sm" id="sf-back" type="button">← यादी</button></div>
+          <div id="sf-missing" class="warn hide"></div>
+        </div>
+        <div id="sf-secs"></div>
+        <div class="panel actions">
+          <button class="btn" id="sf-save" type="button">जतन करा</button>
+          <button class="btn alt" id="sf-del" type="button">हटवा</button>
+        </div>
+      </div>
     </div>
 
     <div id="tab-profile" class="hide">
@@ -316,7 +360,7 @@ import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWith
   signOut, updatePassword, sendPasswordResetEmail, reauthenticateWithCredential, EmailAuthProvider
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager, doc, getDoc, setDoc,
-  updateDoc, writeBatch, collection, query, where, getDocs, serverTimestamp
+  updateDoc, deleteDoc, writeBatch, collection, query, where, getDocs, serverTimestamp
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -385,6 +429,7 @@ function resetUI() {
   document.querySelectorAll('.eye').forEach(b => { b.textContent = 'दाखवा'; });
   $('s-cred').classList.add('hide'); $('s-list').innerHTML = '';
   $('pf-logo-prev').classList.add('hide'); logoData = '';
+  resetStudents();
   authTab(false);
 }
 $('go-login').onclick = () => authTab(false);
@@ -476,12 +521,14 @@ function enterApp() {
   $('n-staff').classList.toggle('hide', me.role !== 'admin');
   fillProfile();
   tab('dash');
+  loadStudents().catch(() => {});
   show('app');
 }
 function tab(t) {
   document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === t));
   ['dash','students','profile','staff','pw'].forEach(x => $('tab-' + x).classList.toggle('hide', x !== t));
   if (t === 'staff') loadStaff();
+  if (t === 'students') loadStudents().catch(e => toast(emsg(e), true));
 }
 $('nav').onclick = e => { const b = e.target.closest('button[data-tab]'); if (b) tab(b.dataset.tab); };
 
@@ -602,6 +649,230 @@ $('b-chpw').onclick = e => busy(e.target, async () => {
   $('c-old').value = $('c-new').value = $('c-new2').value = '';
   toast('पासवर्ड बदलला.');
 });
+
+/* ---------- students ---------- */
+const MR = ['शून्य','एक','दोन','तीन','चार','पाच','सहा','सात','आठ','नऊ','दहा','अकरा','बारा','तेरा','चौदा','पंधरा','सोळा','सतरा','अठरा','एकोणीस',
+ 'वीस','एकवीस','बावीस','तेवीस','चोवीस','पंचवीस','सव्वीस','सत्तावीस','अट्ठावीस','एकोणतीस','तीस','एकतीस','बत्तीस','तेहतीस','चौतीस','पस्तीस','छत्तीस','सदतीस','अडतीस','एकोणचाळीस',
+ 'चाळीस','एक्केचाळीस','बेचाळीस','त्रेचाळीस','चव्वेचाळीस','पंचेचाळीस','सेहेचाळीस','सत्तेचाळीस','अठ्ठेचाळीस','एकोणपन्नास','पन्नास','एक्कावन्न','बावन्न','त्रेपन्न','चोपन्न','पंचावन्न','छप्पन्न','सत्तावन्न','अठ्ठावन्न','एकोणसाठ',
+ 'साठ','एकसष्ठ','बासष्ठ','त्रेसष्ठ','चौसष्ठ','पासष्ठ','सहासष्ठ','सदुसष्ठ','अडुसष्ठ','एकोणसत्तर','सत्तर','एकाहत्तर','बाहत्तर','त्र्याहत्तर','चौऱ्याहत्तर','पंच्याहत्तर','शहात्तर','सत्याहत्तर','अठ्ठ्याहत्तर','एकोणऐंशी',
+ 'ऐंशी','एक्क्याऐंशी','ब्याऐंशी','त्र्याऐंशी','चौऱ्याऐंशी','पंच्याऐंशी','शहाऐंशी','सत्त्याऐंशी','अठ्ठ्याऐंशी','एकोणनव्वद','नव्वद','एक्क्याण्णव','ब्याण्णव','त्र्याण्णव','चौऱ्याण्णव','पंच्याण्णव','शहाण्णव','सत्त्याण्णव','अठ्ठ्याण्णव','नव्व्याण्णव'];
+const MRM = ['जानेवारी','फेब्रुवारी','मार्च','एप्रिल','मे','जून','जुलै','ऑगस्ट','सप्टेंबर','ऑक्टोबर','नोव्हेंबर','डिसेंबर'];
+const ENM = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const EN1 = ['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'];
+const EN10 = ['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];
+const enNum = n => n < 20 ? EN1[n] : EN10[Math.floor(n / 10)] + (n % 10 ? ' ' + EN1[n % 10] : '');
+function enOrd(n) {
+  const w = enNum(n).split(' '), last = w.pop();
+  const m = { One:'First', Two:'Second', Three:'Third', Five:'Fifth', Eight:'Eighth', Nine:'Ninth', Twelve:'Twelfth' };
+  w.push(m[last] || (last.endsWith('y') ? last.slice(0, -1) + 'ieth' : last + 'th'));
+  return w.join(' ');
+}
+function dobWords(iso) {
+  const [y, m, d] = (iso || '').split('-').map(Number);
+  if (!y || !m || !d) return ['', ''];
+  const r = y % 100;
+  const yMr = y >= 2000 ? 'दोन हजार' + (r ? ' ' + MR[r] : '') : y >= 1900 ? 'एकोणीसशे' + (r ? ' ' + MR[r] : '') : String(y);
+  const yEn = y >= 2000 ? 'Two Thousand' + (r ? ' ' + enNum(r) : '') : y >= 1900 ? 'Nineteen Hundred' + (r ? ' ' + enNum(r) : '') : String(y);
+  return [MR[d] + ' ' + MRM[m - 1] + ' ' + yMr, enOrd(d) + ' ' + ENM[m - 1] + ' ' + yEn];
+}
+
+const CLASSES = ['पहिली','दुसरी','तिसरी','चौथी','पाचवी','सहावी','सातवी','आठवी'];
+const SECS = [
+  { id:'id',  t:'ओळख' },
+  { id:'stu', t:'विद्यार्थ्याची माहिती' },
+  { id:'en',  t:'English माहिती (LC English साठी)' },
+  { id:'sch', t:'शैक्षणिक माहिती' },
+  { id:'par', t:'पालकांची माहिती (प्रवेश फॉर्म)' }
+];
+const FIELDS = [
+  { s:'id', k:'pen', l:'PEN क्रमांक', x:20 },
+  { s:'id', k:'generalRegNo', l:'जनरल रजि. क्रमांक', r:1, m:'numeric', x:8 },
+  { s:'id', k:'aadhaar', l:'विद्यार्थी आधार क्रमांक', m:'numeric', x:14 },
+  { s:'id', k:'admissionDate', l:'दाखल तारीख', t:'date' },
+  { s:'id', k:'admClass', l:'प्रवेश दिलेला वर्ग', t:'select', o:CLASSES },
+  { s:'id', k:'academicYear', l:'शैक्षणिक वर्ष (उदा. 2026-27)', x:9 },
+  { s:'stu', k:'surname', l:'आडनाव', r:1 },
+  { s:'stu', k:'firstName', l:'विद्यार्थ्याचे नाव', r:1 },
+  { s:'stu', k:'fatherName', l:'वडिलांचे नाव', r:1 },
+  { s:'stu', k:'motherName', l:'आईचे नाव' },
+  { s:'stu', k:'gender', l:'लिंग', t:'select', o:['मुलगा','मुलगी'] },
+  { s:'stu', k:'dob', l:'जन्म तारीख', t:'date', r:1 },
+  { s:'stu', k:'dobWords', l:'जन्म तारीख अक्षरी (मराठी)', w:1 },
+  { s:'stu', k:'dobWordsEn', l:'Date of birth in words (English)', w:1 },
+  { s:'stu', k:'birthPlace', l:'जन्मस्थळ (गाव/शहर)' },
+  { s:'stu', k:'birthTaluka', l:'तालुका' },
+  { s:'stu', k:'birthDistrict', l:'जिल्हा' },
+  { s:'stu', k:'birthState', l:'राज्य' },
+  { s:'stu', k:'religion', l:'धर्म', t:'select', o:['हिंदू','मुस्लिम','बौद्ध','जैन','ख्रिश्चन','शीख','इतर'] },
+  { s:'stu', k:'caste', l:'जात' },
+  { s:'stu', k:'subCaste', l:'पोटजात' },
+  { s:'stu', k:'category', l:'जात संवर्ग', t:'select', o:['OPEN','SC','ST','VJ','NT-B','NT-C','NT-D','OBC','SBC','EWS'] },
+  { s:'stu', k:'motherTongue', l:'मातृभाषा', t:'select', o:['मराठी','कन्नड','हिंदी','उर्दू','तेलुगू','इतर'] },
+  { s:'stu', k:'nationality', l:'राष्ट्रीयत्व' },
+  { s:'stu', k:'disability', l:'दिव्यांगत्व', t:'select', o:['नाही','आहे'] },
+  { s:'stu', k:'disabilityType', l:'दिव्यांगत्व प्रकार' },
+  { s:'en', k:'surnameEn', l:'Surname' },
+  { s:'en', k:'firstNameEn', l:'Student name' },
+  { s:'en', k:'fatherNameEn', l:"Father's name" },
+  { s:'en', k:'motherNameEn', l:"Mother's name" },
+  { s:'en', k:'casteEn', l:'Caste (English)' },
+  { s:'en', k:'birthPlaceEn', l:'Place of birth (place, taluka, district, state, country)', w:1 },
+  { s:'sch', k:'prevSchool', l:'यापूर्वीची शाळा' },
+  { s:'sch', k:'prevClass', l:'यापूर्वीची इयत्ता', t:'select', o:CLASSES },
+  { s:'sch', k:'currentClass', l:'सध्याचा / शेवटचा वर्ग', t:'select', o:CLASSES },
+  { s:'sch', k:'sinceDate', l:'या वर्गात कधीपासून', t:'date' },
+  { s:'sch', k:'progress', l:'अभ्यासातील प्रगती', t:'select', o:['उत्तम','चांगली','समाधानकारक'] },
+  { s:'sch', k:'conduct', l:'वर्तणूक', t:'select', o:['उत्तम','चांगली','समाधानकारक'] },
+  { s:'par', k:'fatherEdu', l:'वडिलांचे शिक्षण' },
+  { s:'par', k:'motherEdu', l:'आईचे शिक्षण' },
+  { s:'par', k:'address', l:'संपूर्ण पत्ता', t:'textarea', w:1 },
+  { s:'par', k:'mobile', l:'मोबाईल नंबर', m:'tel', x:10 },
+  { s:'par', k:'parentAadhaar', l:'पालकाचा आधार क्रमांक', m:'numeric', x:14 },
+  { s:'par', k:'bankAcc', l:'बँक खाते क्रमांक' },
+  { s:'par', k:'ifsc', l:'IFSC Code', x:11 }
+];
+const FL = Object.fromEntries(FIELDS.map(f => [f.k, f.l]));
+const LC_MR = ['generalRegNo','surname','firstName','fatherName','motherName','dob','birthPlace','birthDistrict','religion','caste','motherTongue','admissionDate','admClass'];
+const LC_EN = ['surnameEn','firstNameEn','fatherNameEn','motherNameEn','casteEn','birthPlaceEn'];
+const ADM = ['address','mobile','fatherEdu','motherEdu'];
+const miss = (s, keys) => keys.filter(k => !String(s[k] ?? '').trim());
+const nm = s => [s.firstName, s.fatherName, s.surname].filter(Boolean).join(' ');
+const fmtD = iso => iso ? iso.split('-').reverse().join('-') : '';
+
+let students = {}, stLoaded = false, stFilter = 'all', editingId = null, sfMode = 'adm';
+
+function fieldHTML(f) {
+  const id = 'f-' + f.k; let inp;
+  if (f.t === 'select') inp = '<select id="' + id + '"><option value=""></option>' + f.o.map(o => '<option>' + esc(o) + '</option>').join('') + '</select>';
+  else if (f.t === 'textarea') inp = '<textarea id="' + id + '" rows="2"></textarea>';
+  else inp = '<input id="' + id + '" type="' + (f.t || 'text') + '"' + (f.m ? ' inputmode="' + f.m + '"' : '') + (f.x ? ' maxlength="' + f.x + '"' : '') + '>';
+  return '<div' + (f.w ? ' class="full"' : '') + '><label for="' + id + '">' + esc(f.l) + (f.r ? ' *' : '') + '</label>' + inp + '</div>';
+}
+function buildForm() {
+  $('sf-secs').innerHTML = SECS.map(s => '<div class="panel" data-sec="' + s.id + '"><h3>' + esc(s.t) + '</h3><div class="grid">' +
+    FIELDS.filter(f => f.s === s.id).map(fieldHTML).join('') + '</div></div>').join('');
+  $('sf-secs').addEventListener('input', e => {
+    if (e.target.id !== 'f-dob') return;
+    const [a, b] = dobWords(e.target.value); $('f-dobWords').value = a; $('f-dobWordsEn').value = b;
+  });
+}
+buildForm();
+
+function openForm(mode, id) {
+  sfMode = mode; editingId = id || null;
+  const s = id ? students[id] : {}, p = (school && school.profile) || {};
+  const def = id ? {} : { nationality: 'भारतीय', birthState: p.state || 'महाराष्ट्र', birthTaluka: p.taluka || '', birthDistrict: p.district || '' };
+  FIELDS.forEach(f => { $('f-' + f.k).value = s[f.k] ?? def[f.k] ?? ''; });
+  $('sf-title').textContent = mode === 'adm' ? 'नवीन प्रवेश फॉर्म' : mode === 'reg' ? 'रजिस्टर एंट्री (जुना विद्यार्थी)' : nm(s) || 'विद्यार्थी माहिती';
+  document.querySelector('[data-sec="par"]').classList.toggle('hide', mode === 'reg');
+  $('sf-del').classList.toggle('hide', !(id && me.role === 'admin'));
+  const m = [];
+  if (id) {
+    const a = miss(s, LC_MR), b = miss(s, LC_EN), c = miss(s, ADM);
+    if (a.length) m.push('<b>LC मराठी साठी बाकी:</b> ' + a.map(k => FL[k]).join(', '));
+    if (b.length) m.push('<b>LC English साठी बाकी:</b> ' + b.map(k => FL[k]).join(', '));
+    if (c.length) m.push('<b>प्रवेश माहिती बाकी:</b> ' + c.map(k => FL[k]).join(', '));
+  }
+  $('sf-missing').innerHTML = m.join('<br>'); $('sf-missing').classList.toggle('hide', !m.length);
+  $('st-list').classList.add('hide'); $('st-form').classList.remove('hide'); window.scrollTo(0, 0);
+}
+function backToList() { $('st-form').classList.add('hide'); $('st-list').classList.remove('hide'); renderStudents(); window.scrollTo(0, 0); }
+
+async function loadStudents(force) {
+  if (stLoaded && !force) return;
+  const snap = await getDocs(collection(db, 'schools', me.schoolId, 'students'));
+  students = {}; snap.forEach(d => { students[d.id] = { id: d.id, ...d.data() }; });
+  stLoaded = true; renderStudents();
+}
+function renderStudents() {
+  const all = Object.values(students);
+  $('d-stu').textContent = all.length;
+  const cls = [...new Set(all.map(s => s.currentClass).filter(Boolean))];
+  const sel = $('st-class'), cur = sel.value;
+  sel.innerHTML = '<option value="">सर्व वर्ग</option>' + CLASSES.filter(c => cls.includes(c)).map(c => '<option>' + c + '</option>').join('');
+  sel.value = cur;
+  const q = $('st-q').value.trim().toLowerCase();
+  let rows = all.filter(s => {
+    if (q && !(nm(s) + ' ' + (s.surname || '') + ' ' + (s.pen || '') + ' ' + (s.generalRegNo || '')).toLowerCase().includes(q)) return false;
+    if (sel.value && s.currentClass !== sel.value) return false;
+    if (stFilter === 'lc') return miss(s, LC_MR).length > 0;
+    if (stFilter === 'adm') return miss(s, ADM).length > 0;
+    return true;
+  }).sort((a, b) => (parseInt(a.generalRegNo) || 1e9) - (parseInt(b.generalRegNo) || 1e9));
+  $('st-count').textContent = '(' + rows.length + ' / ' + all.length + ')';
+  $('st-rows').innerHTML = rows.length ? rows.map(s => {
+    const a = miss(s, LC_MR).length, b = miss(s, LC_EN).length, c = miss(s, ADM).length;
+    const tag = (n, t) => '<span class="tag ' + (n ? 'off' : 'ok') + '">' + t + (n ? ' ⚠' : ' ✓') + '</span>';
+    return '<button class="srow" type="button" data-id="' + s.id + '"><div><b>' + esc(nm(s)) + ' ' + esc(s.surname) + '</b>' +
+      '<div class="meta"><span>ज.नं. ' + esc(s.generalRegNo) + '</span>' + (s.pen ? '<span>PEN ' + esc(s.pen) + '</span>' : '<span>PEN बाकी</span>') +
+      (s.currentClass ? '<span>' + esc(s.currentClass) + '</span>' : '') + '</div></div>' +
+      '<div class="tags">' + tag(a, 'LC म') + tag(b, 'LC E') + tag(c, 'प्रवेश') + '</div></button>';
+  }).join('') : '<p class="hint">' + (all.length ? 'या शोधासाठी विद्यार्थी नाही.' : 'अजून विद्यार्थी नाहीत. वर "+ प्रवेश फॉर्म" किंवा "+ रजिस्टर एंट्री" दाबा.') + '</p>';
+}
+function collect() {
+  const v = {}; FIELDS.forEach(f => { v[f.k] = $('f-' + f.k).value.trim(); });
+  ['aadhaar', 'parentAadhaar'].forEach(k => { v[k] = v[k].replace(/\D/g, ''); });
+  return v;
+}
+async function saveStudent() {
+  const v = collect();
+  for (const k of ['generalRegNo', 'surname', 'firstName', 'fatherName', 'dob']) if (!v[k]) return toast(FL[k] + ' भरा.', true);
+  if (v.pen && !/^[A-Za-z0-9]{6,20}$/.test(v.pen)) return toast('PEN क्रमांक बरोबर नाही.', true);
+  if (v.aadhaar && v.aadhaar.length !== 12) return toast('विद्यार्थ्याचा आधार १२ अंकी असावा.', true);
+  if (v.parentAadhaar && v.parentAadhaar.length !== 12) return toast('पालकाचा आधार १२ अंकी असावा.', true);
+  if (v.mobile && !/^\d{10}$/.test(v.mobile)) return toast('मोबाईल नंबर १० अंकी असावा.', true);
+  if (new Date(v.dob) > new Date()) return toast('जन्म तारीख भविष्यातील असू शकत नाही.', true);
+  const others = Object.values(students).filter(s => s.id !== editingId);
+  const byPen = v.pen && others.find(s => s.pen === v.pen), byReg = others.find(s => s.generalRegNo === v.generalRegNo);
+  let id = editingId, merge = false;
+  if (editingId) {
+    if (byPen) return toast('हा PEN दुसऱ्या विद्यार्थ्याकडे आहे: ' + nm(byPen), true);
+    if (byReg) return toast('हा जनरल रजि. नं. दुसऱ्या विद्यार्थ्याकडे आहे: ' + nm(byReg), true);
+  } else {
+    const m = byPen || byReg;
+    if (m) {
+      if (!confirm('हा विद्यार्थी आधीच यादीत आहे: ' + nm(m) + ' (ज.नं. ' + m.generalRegNo + ').\nनवीन माहिती त्यात एकत्र करायची?\n(रिकामी माहिती जुनी माहिती पुसणार नाही.)')) return;
+      id = m.id; merge = true;
+    } else id = doc(collection(db, 'schools', me.schoolId, 'students')).id;
+  }
+  const data = { ...v };
+  if (merge) Object.keys(data).forEach(k => { if (data[k] === '') delete data[k]; });
+  if (sfMode === 'adm') data.hasAdmission = true;
+  if (sfMode === 'reg') data.hasRegister = true;
+  data.updatedAt = serverTimestamp(); data.updatedBy = me.uid;
+  if (!editingId && !merge) { data.createdAt = serverTimestamp(); data.createdBy = me.uid; }
+  const ref = doc(db, 'schools', me.schoolId, 'students', id);
+  await setDoc(ref, data, { merge: true });
+  students[id] = { id, ...(await getDoc(ref)).data() };
+  toast(merge ? 'माहिती एकत्र केली.' : 'विद्यार्थी जतन केला.');
+  backToList();
+}
+
+$('b-add-adm').onclick = () => openForm('adm');
+$('b-add-reg').onclick = () => openForm('reg');
+$('sf-back').onclick = backToList;
+$('sf-save').onclick = e => busy(e.target, saveStudent);
+$('sf-del').onclick = e => busy(e.target, async () => {
+  const s = students[editingId];
+  if (!s || !confirm(nm(s) + ' ' + (s.surname || '') + ' हा विद्यार्थी कायमचा हटवायचा?')) return;
+  await deleteDoc(doc(db, 'schools', me.schoolId, 'students', editingId));
+  delete students[editingId]; toast('विद्यार्थी हटवला.'); backToList();
+});
+$('st-q').oninput = renderStudents;
+$('st-class').onchange = renderStudents;
+$('st-chips').onclick = e => {
+  const b = e.target.closest('button[data-f]'); if (!b) return;
+  stFilter = b.dataset.f;
+  document.querySelectorAll('#st-chips button').forEach(x => x.classList.toggle('on', x === b));
+  renderStudents();
+};
+$('st-rows').onclick = e => { const b = e.target.closest('.srow'); if (b) openForm('edit', b.dataset.id); };
+function resetStudents() {
+  students = {}; stLoaded = false; editingId = null; stFilter = 'all';
+  $('st-rows').innerHTML = ''; $('st-count').textContent = ''; $('d-stu').textContent = '0';
+  $('st-form').classList.add('hide'); $('st-list').classList.remove('hide');
+  document.querySelectorAll('#st-chips button').forEach(x => x.classList.toggle('on', x.dataset.f === 'all'));
+}
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
