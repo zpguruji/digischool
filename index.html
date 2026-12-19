@@ -124,6 +124,48 @@ textarea{resize:vertical}
 .photo{display:flex;gap:.9rem;align-items:center;margin-bottom:.6rem}
 .photo img,.photo .ph{width:96px;height:120px;object-fit:cover;border:1px solid var(--rule);background:#fff;flex:none}
 .photo .ph{display:grid;place-items:center;text-align:center;color:var(--muted);font-size:.85rem}
+#v-print{position:fixed;inset:0;background:#d9dee6;overflow:auto;z-index:50}
+.pbar{position:sticky;top:0;z-index:2;display:flex;gap:.5rem;align-items:center;padding:.5rem .8rem;background:var(--ink);color:#fff}
+.pbar span{flex:1;font-weight:600}
+.pbar .btn{margin:0}
+.sheet{background:#fff;width:210mm;height:297mm;margin:10px auto;box-shadow:0 2px 10px rgba(0,0,0,.3);padding:10mm 12mm;box-sizing:border-box;zoom:var(--z,1);color:#000;font-family:'Mukta','Noto Sans Devanagari',sans-serif;font-size:13px;line-height:1.35;overflow:hidden;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sheet table{border-collapse:collapse;width:100%}
+.sheet th,.sheet td{border:1px solid #222;padding:3px 7px;text-align:left;font-weight:400;vertical-align:middle}
+.sheet th{font-weight:600}
+.sheet td.sb{text-align:right;white-space:nowrap;width:1%}
+.sheet .hd{display:flex;align-items:center;gap:12px}
+.sheet .lg{width:74px;height:74px;flex:none}.sheet .lg img{width:100%;height:100%;object-fit:contain}
+.sheet .hc{flex:1;text-align:center}
+.sheet .sn{font-size:25px;font-weight:700;line-height:1.2}.sheet .ss{font-size:17px;font-weight:600}
+.sheet .mt{display:flex;justify-content:space-between;margin-top:8px;padding-bottom:5px;border-bottom:2px solid #000;font-size:12.5px}
+.sheet .pill{width:300px;margin:12px auto 8px;text-align:center;font-size:19px;font-weight:700;padding:4px;border-radius:20px;background:#d5d5d5;border:1px solid #999}
+.sheet .ids{display:flex;justify-content:space-between;margin:6px 4px 6px;font-weight:600}
+.sheet .ft{margin-top:10px}.sheet .sg{display:flex;justify-content:space-between;margin-top:46px;font-weight:600;padding:0 14px}
+.sheet .tip{margin-top:30px;font-size:12px}
+.sheet.lce{border:2px solid #000;padding:8mm 9mm;font-family:'Outfit','Mukta',sans-serif;font-size:12.5px}
+.lce .hdr{display:flex;align-items:center;gap:12px;border-bottom:2px solid #000;padding-bottom:6px}
+.lce .info{display:flex;justify-content:space-between;border-bottom:2px solid #000;padding:6px 4px;font-size:12px}
+.lce .title{font-size:25px;font-weight:700;text-align:center;border-bottom:2px solid #000;padding:2px}
+.lce .top{display:flex;justify-content:space-between;padding:4px 8px 6px;font-size:17px;font-weight:700;border-bottom:2px solid #000}
+.lce td,.lce th{padding:3px 6px;height:25px}.lce td.n{width:4%;text-align:center}
+.lce .cert{margin-top:6px}
+.af .sn{font-size:25px}
+.af .udise{text-align:center;margin:12px 0 6px;font-size:16px}
+.af .band{background:#222;color:#fff;font-weight:700;text-align:center;padding:2px 0;margin-top:10px}
+.af .office{display:flex;gap:14px;align-items:stretch}.af .office .og{flex:1;border:1px solid #666;padding:6px 8px;margin-top:0}
+.af .photo-box{width:34mm;height:42mm;border:1px solid #333;flex:none;margin:0}.af .photo-box img{width:100%;height:100%;object-fit:cover}
+.af .sec{border:1px solid #666;padding:4px 10px 8px}
+.af .r{display:flex;gap:12px;align-items:flex-end;margin:9px 0}.af .r>div{display:flex;gap:6px;align-items:flex-end;white-space:nowrap}
+.af .r .v{flex:1;border-bottom:1px solid #444;min-height:19px;white-space:normal;padding:0 4px}
+.af .boxes{display:inline-flex}.af .boxes i{display:inline-block;width:19px;height:21px;border:1px solid #333;margin-left:-1px;text-align:center;font-style:normal;line-height:19px;font-size:12px}
+.af .decl{margin-top:12px}.af .sgs{display:flex;justify-content:space-between;margin-top:26px}
+@media print{
+  @page{size:A4 portrait;margin:0}
+  body>*:not(#v-print){display:none!important}
+  #v-print{position:static;background:#fff;overflow:visible}
+  .pbar{display:none!important}
+  .sheet{margin:0;box-shadow:none;zoom:1!important}
+}
 #toast{position:fixed;left:50%;bottom:calc(1rem + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--white);padding:.65rem 1rem;border-radius:3px;max-width:92%;z-index:20;box-shadow:0 2px 8px rgba(0,0,0,.3)}
 #toast.err{background:var(--stamp)}
 @media(prefers-reduced-motion:no-preference){.panel{transition:border-color .15s}}
@@ -253,7 +295,7 @@ textarea{resize:vertical}
         <div class="stats">
           <div class="stat"><b id="d-role">-</b>तुमची भूमिका</div>
           <div class="stat"><b id="d-stu">0</b>विद्यार्थी</div>
-          <div class="stat"><b>0</b>दिलेले LC</div>
+          <div class="stat"><b id="d-lc">0</b>दिलेले LC</div>
         </div>
       </div>
       <div class="panel">
@@ -292,6 +334,14 @@ textarea{resize:vertical}
         <div class="panel actions">
           <button class="btn" id="sf-save" type="button">जतन करा</button>
           <button class="btn alt" id="sf-del" type="button">हटवा</button>
+        </div>
+        <div class="panel" id="sf-reports">
+          <h3>प्रिंट (जतन करून उघडते)</h3>
+          <div class="actions">
+            <button class="btn" id="sf-rep-adm" type="button">प्रवेश अर्ज</button>
+            <button class="btn" id="sf-rep-lcmr" type="button">LC मराठी</button>
+            <button class="btn" id="sf-rep-lcen" type="button">LC English</button>
+          </div>
         </div>
       </div>
     </div>
@@ -355,6 +405,11 @@ textarea{resize:vertical}
     </div>
   </main>
 </section>
+
+<div id="v-print" class="hide">
+  <div class="pbar"><button class="btn alt sm" id="pv-close" type="button" style="color:#fff;border-color:#8aa0b5">← परत</button><span id="pv-title"></span><button class="btn sm" id="pv-print" type="button" style="background:var(--saffron);color:#1a1405">Print / PDF</button></div>
+  <div class="sheet" id="pv-sheet"></div>
+</div>
 
 <div id="toast" class="hide" role="status"></div>
 
@@ -686,6 +741,7 @@ const SECS = [
   { id:'stu', t:'विद्यार्थ्याची माहिती' },
   { id:'en',  t:'English माहिती (LC English साठी)' },
   { id:'sch', t:'शैक्षणिक माहिती' },
+  { id:'lc', t:'शाळा सोडल्याची / LC माहिती' },
   { id:'par', t:'पालकांची माहिती (प्रवेश फॉर्म)' }
 ];
 const FIELDS = [
@@ -732,8 +788,16 @@ const FIELDS = [
   { s:'par', k:'address', l:'संपूर्ण पत्ता', t:'textarea', w:1 },
   { s:'par', k:'mobile', l:'मोबाईल नंबर', m:'tel', x:10 },
   { s:'par', k:'parentAadhaar', l:'पालकाचा आधार क्रमांक', m:'numeric', x:14 },
-  { s:'par', k:'bankAcc', l:'बँक खाते क्रमांक' },
-  { s:'par', k:'ifsc', l:'IFSC Code', x:11 }
+  { s:'par', k:'bankAcc', l:'विद्यार्थी बँक खाते क्रमांक' },
+  { s:'par', k:'parentBankAcc', l:'पालकाचा बँक खाते क्रमांक' },
+  { s:'par', k:'ifsc', l:'IFSC Code', x:11 },
+  { s:'lc', k:'bookNo', l:'बुक नंबर', m:'numeric', x:6 },
+  { s:'lc', k:'lcSerial', l:'LC क्रमांक / Serial No', m:'numeric', x:8 },
+  { s:'lc', k:'leaveDate', l:'शाळा सोडल्याचा दिनांक', t:'date' },
+  { s:'lc', k:'lcDate', l:'दाखल्याचा दिनांक', t:'date' },
+  { s:'lc', k:'leaveReason', l:'शाळा सोडल्याचे कारण (मराठी)', w:1 },
+  { s:'lc', k:'leaveReasonEn', l:'Reason of leaving (English)', w:1 },
+  { s:'lc', k:'remarks', l:'शेरा (रिकामे ठेवल्यास "खाडाखोड नाही" छापले जाईल)', w:1 }
 ];
 const FL = Object.fromEntries(FIELDS.map(f => [f.k, f.l]));
 const LC_MR = ['generalRegNo','surname','firstName','fatherName','motherName','dob','birthPlace','birthDistrict','religion','caste','motherTongue','admissionDate','admClass'];
@@ -752,13 +816,18 @@ function fieldHTML(f) {
   else inp = '<input id="' + id + '" type="' + (f.t || 'text') + '"' + (f.m ? ' inputmode="' + f.m + '"' : '') + (f.x ? ' maxlength="' + f.x + '"' : '') + '>';
   return '<div' + (f.w ? ' class="full"' : '') + '><label for="' + id + '">' + esc(f.l) + (f.r ? ' *' : '') + '</label>' + inp + '</div>';
 }
+const REASONS = [['पालकांच्या स्थलांतरामुळे', "Due to parents' migration"], ['पुढील शिक्षणासाठी दुसऱ्या शाळेत प्रवेश', 'Admitted to another school for further education'],
+  ['पालकांच्या विनंतीवरून', "On parents' request"], ['वर्ग पूर्ण केला', 'Completed the standard']];
+const LC_EXTRA = '<div class="grid"><div><label for="sf-reason-pick">कारण निवडा (दोन्ही भाषेत आपोआप भरेल)</label><select id="sf-reason-pick"><option value=""></option>' +
+  REASONS.map((r, i) => '<option value="' + i + '">' + esc(r[0]) + '</option>').join('') + '</select></div>' +
+  '<div><label>&nbsp;</label><button class="btn alt sm" id="sf-nextlc" type="button">पुढचा LC क्रमांक सुचवा</button></div></div>';
 const ID_EXTRA = '<div class="photo"><img id="sf-photo" class="hide" alt="विद्यार्थ्याचा फोटो"><div id="sf-photo-ph" class="ph">फोटो<br>नाही</div>' +
   '<div><label for="sf-photo-in">विद्यार्थ्याचा फोटो</label><input id="sf-photo-in" type="file" accept="image/*">' +
   '<button class="btn alt sm" id="sf-photo-del" type="button" style="margin-top:.4rem">फोटो काढून टाका</button></div></div>' +
   '<p class="hint">प्रवेशाच्या वेळी PEN व जनरल रजि. क्रमांक नसेल तर रिकामे ठेवा. रजिस्टरमध्ये नोंद केल्यावर नंतर भरा. ' +
   '<button class="link" id="sf-nextreg" type="button" style="margin:0">पुढचा क्रमांक सुचवा</button></p>';
 function buildForm() {
-  $('sf-secs').innerHTML = SECS.map(s => '<div class="panel" data-sec="' + s.id + '"><h3>' + esc(s.t) + '</h3>' + (s.id === 'id' ? ID_EXTRA : '') +
+  $('sf-secs').innerHTML = SECS.map(s => '<div class="panel" data-sec="' + s.id + '"><h3>' + esc(s.t) + '</h3>' + (s.id === 'id' ? ID_EXTRA : s.id === 'lc' ? LC_EXTRA : '') +
     '<div class="grid">' + FIELDS.filter(f => f.s === s.id).map(fieldHTML).join('') + '</div></div>').join('');
   $('sf-secs').addEventListener('input', e => {
     if (e.target.id !== 'f-dob') return;
@@ -784,6 +853,8 @@ function buildForm() {
     };
     r.readAsDataURL(f);
   };
+  $('sf-reason-pick').onchange = e => { const r = REASONS[e.target.value]; if (r) { $('f-leaveReason').value = r[0]; $('f-leaveReasonEn').value = r[1]; } };
+  $('sf-nextlc').onclick = () => { $('f-lcSerial').value = nextLc(); };
   $('sf-photo-del').onclick = () => { sfPhoto = null; sfPhotoDirty = true; $('sf-photo-in').value = ''; showPhoto(null); };
 }
 function showPhoto(u) {
@@ -802,7 +873,7 @@ function openForm(mode, id) {
   }).catch(() => {});
   document.querySelector('label[for="f-generalRegNo"]').textContent = 'जनरल रजि. क्रमांक' + (mode === 'reg' ? ' *' : '');
   $('sf-title').textContent = mode === 'adm' ? 'नवीन प्रवेश फॉर्म' : mode === 'reg' ? 'रजिस्टर एंट्री (जुना विद्यार्थी)' : nm(s) || 'विद्यार्थी माहिती';
-  document.querySelector('[data-sec="par"]').classList.toggle('hide', mode === 'reg');
+  applyMode();
   $('sf-del').classList.toggle('hide', !(id && me.role === 'admin'));
   const m = [];
   if (id) {
@@ -824,7 +895,7 @@ async function loadStudents(force) {
 }
 function renderStudents() {
   const all = Object.values(students);
-  $('d-stu').textContent = all.length;
+  $('d-stu').textContent = all.length; $('d-lc').textContent = all.filter(s => s.lcIssued).length;
   const cls = [...new Set(all.map(s => s.currentClass).filter(Boolean))];
   const sel = $('st-class'), cur = sel.value;
   sel.innerHTML = '<option value="">सर्व वर्ग</option>' + CLASSES.filter(c => cls.includes(c)).map(c => '<option>' + c + '</option>').join('');
@@ -842,7 +913,7 @@ function renderStudents() {
   $('st-rows').innerHTML = rows.length ? rows.map(s => {
     const a = miss(s, LC_MR).length, b = miss(s, LC_EN).length, c = miss(s, ADM).length;
     const tag = (n, t) => '<span class="tag ' + (n ? 'off' : 'ok') + '">' + t + (n ? ' ⚠' : ' ✓') + '</span>';
-    return '<button class="srow" type="button" data-id="' + s.id + '"><div><b>' + esc(nm(s)) + ' ' + esc(s.surname) + '</b>' +
+    return '<button class="srow" type="button" data-id="' + s.id + '"><div><b>' + esc(nm(s)) + '</b>' +
       '<div class="meta">' + (s.generalRegNo ? '<span>ज.नं. ' + esc(s.generalRegNo) + '</span>' : '<span>ज.नं. बाकी</span>') + (s.pen ? '<span>PEN ' + esc(s.pen) + '</span>' : '<span>PEN बाकी</span>') +
       (s.currentClass ? '<span>' + esc(s.currentClass) + '</span>' : '') + '</div></div>' +
       '<div class="tags">' + tag(a, 'LC म') + tag(b, 'LC E') + tag(c, 'प्रवेश') + '</div></button>';
@@ -853,7 +924,7 @@ function collect() {
   ['aadhaar', 'parentAadhaar'].forEach(k => { v[k] = v[k].replace(/\D/g, ''); });
   return v;
 }
-async function saveStudent() {
+async function saveStudent(opts = {}) {
   const v = collect();
   for (const k of ['surname', 'firstName', 'fatherName', 'dob'].concat(sfMode === 'reg' ? ['generalRegNo'] : [])) if (!v[k]) return toast(FL[k] + ' भरा.', true);
   if (v.pen && !/^[A-Za-z0-9]{6,20}$/.test(v.pen)) return toast('PEN क्रमांक बरोबर नाही.', true);
@@ -889,7 +960,9 @@ async function saveStudent() {
   if (sfPhotoDirty) await setDoc(doc(db, 'schools', me.schoolId, 'photos', id), { data: sfPhoto || '', updatedAt: serverTimestamp() });
   students[id] = { id, ...(await getDoc(ref)).data() };
   toast(merge ? 'माहिती एकत्र केली.' : 'विद्यार्थी जतन केला.');
+  if (opts.stay) { editingId = id; sfMode = 'edit'; sfPhotoDirty = false; applyMode(); return id; }
   backToList();
+  return id;
 }
 
 $('b-add-adm').onclick = () => openForm('adm');
@@ -898,7 +971,7 @@ $('sf-back').onclick = backToList;
 $('sf-save').onclick = e => busy(e.target, saveStudent);
 $('sf-del').onclick = e => busy(e.target, async () => {
   const s = students[editingId];
-  if (!s || !confirm(nm(s) + ' ' + (s.surname || '') + ' हा विद्यार्थी कायमचा हटवायचा?')) return;
+  if (!s || !confirm(nm(s) + ' हा विद्यार्थी कायमचा हटवायचा?')) return;
   await deleteDoc(doc(db, 'schools', me.schoolId, 'students', editingId));
   await deleteDoc(doc(db, 'schools', me.schoolId, 'photos', editingId)).catch(() => {});
   delete students[editingId]; toast('विद्यार्थी हटवला.'); backToList();
@@ -914,10 +987,160 @@ $('st-chips').onclick = e => {
 $('st-rows').onclick = e => { const b = e.target.closest('.srow'); if (b) openForm('edit', b.dataset.id); };
 function resetStudents() {
   students = {}; stLoaded = false; editingId = null; stFilter = 'all'; sfPhoto = null; sfPhotoDirty = false; showPhoto(null);
-  $('st-rows').innerHTML = ''; $('st-count').textContent = ''; $('d-stu').textContent = '0';
+  $('st-rows').innerHTML = ''; $('st-count').textContent = ''; $('d-stu').textContent = '0'; $('d-lc').textContent = '0'; $('v-print').classList.add('hide'); curRep = null;
   $('st-form').classList.add('hide'); $('st-list').classList.remove('hide');
   document.querySelectorAll('#st-chips button').forEach(x => x.classList.toggle('on', x.dataset.f === 'all'));
 }
+
+/* ---------- reports: admission form, LC Marathi, LC English ---------- */
+const MCLS = { 'पहिली':'१ ली','दुसरी':'२ री','तिसरी':'३ री','चौथी':'४ थी','पाचवी':'५ वी','सहावी':'६ वी','सातवी':'७ वी','आठवी':'८ वी' };
+const ECLS = { 'पहिली':'1st','दुसरी':'2nd','तिसरी':'3rd','चौथी':'4th','पाचवी':'5th','सहावी':'6th','सातवी':'7th','आठवी':'8th' };
+const EGR = { 'उत्तम':'Excellent','चांगली':'Good','समाधानकारक':'Satisfactory' };
+const EREL = { 'हिंदू':'Hindu','मुस्लिम':'Muslim','बौद्ध':'Buddhist','जैन':'Jain','ख्रिश्चन':'Christian','शीख':'Sikh','इतर':'Other' };
+const ETONG = { 'मराठी':'Marathi','कन्नड':'Kannada','हिंदी':'Hindi','उर्दू':'Urdu','तेलुगू':'Telugu','इतर':'Other' };
+const fmtAad = x => String(x || '').replace(/(\d{4})(?=\d)/g, '$1 ');
+const todayISO = () => new Date().toLocaleDateString('en-CA');
+const nextLc = () => String(Math.max(0, ...Object.values(students).map(s => parseInt(s.lcSerial) || 0)) + 1);
+let curRep = null;
+
+function boxes(str, n) { return '<span class="boxes">' + Array.from({ length: n }, (_, i) => '<i>' + esc((str || '')[i] || '') + '</i>').join('') + '</span>'; }
+function logoImg(p) { return p.logo ? '<img src="' + p.logo + '" alt="">' : ''; }
+const dash = v => esc(v || '');
+
+function reportLcMr(s, p) {
+  const dob = dobWords(s.dob), since = dobWords(s.sinceDate);
+  const T = (l, v) => '<tr><th>' + l + '</th><td colspan="2">' + dash(v) + '</td></tr>';
+  const D = (l, a, b) => '<tr><th rowspan="2">' + l + '</th><td class="sb">अंकी :</td><td>' + dash(a) + '</td></tr><tr><td class="sb">अक्षरी :</td><td>' + dash(b) + '</td></tr>';
+  const place = 'गाव/शहर: ' + (s.birthPlace || '') + '&nbsp;&nbsp; तालुका: ' + (s.birthTaluka || '') + '&nbsp;&nbsp; जिल्हा: ' + (s.birthDistrict || '') + '&nbsp;&nbsp; राज्य: ' + (s.birthState || '');
+  const cls = s.currentClass || '';
+  return '<div class="hd"><div class="lg">' + logoImg(p) + '</div><div class="hc"><div class="sn">' + dash(p.name) + '</div><div class="ss">ता. ' + dash(p.taluka) + ' &nbsp;जि. ' + dash(p.district) + '</div></div></div>' +
+    '<div class="mt"><div>फोन नंबर : ' + dash(p.phone) + '<br>UDISE CODE : ' + dash(p.udise) + '<br>RTE मान्यता क्र. : ' + (dash(p.rte) || '---') + '</div>' +
+    '<div>ई - मेल : ' + dash(p.email) + '<br>जनरल रजि. नंबर : ' + dash(s.generalRegNo) + ' &nbsp; बुक नंबर- ' + dash(s.bookNo) + '<br>Serial No : ' + dash(s.lcSerial) + '</div></div>' +
+    '<div class="pill">शाळा सोडल्याचे प्रमाणपत्र</div>' +
+    '<div class="ids"><span>स्टुडंट आय.डी : ' + dash(s.pen) + '</span><span>आधार क्रमांक : ' + dash(fmtAad(s.aadhaar)) + '</span></div>' +
+    '<table><colgroup><col style="width:34%"><col style="width:10%"><col></colgroup>' +
+    T('विद्यार्थ्याचे संपूर्ण नाव', nm(s)) + T('आईचे नाव', s.motherName) + T('मातृभाषा', s.motherTongue) + T('राष्ट्रीयत्व', s.nationality || 'भारतीय') +
+    T('धर्म', s.religion) + T('जात', [s.caste, s.subCaste].filter(Boolean).join(' / ')) + T('जन्मस्थळ', '').replace('<td colspan="2"></td>', '<td colspan="2">' + place + '</td>') +
+    D('जन्म दिनांक', fmtD(s.dob), s.dobWords || dob[0]) +
+    T('यापूर्वीची शाळा व इयत्ता', (s.prevSchool || '') + (s.prevClass ? ', इयत्ता- ' + (MCLS[s.prevClass] || s.prevClass) : '')) +
+    T('या शाळेत प्रवेश घेतल्याचा दिनांक', fmtD(s.admissionDate)) + T('प्रवेश घेतल्याचा वर्ग/ इयत्ता', MCLS[s.admClass] || s.admClass) +
+    T('अभ्यासातील प्रगती', s.progress) + T('वर्तणूक', s.conduct) + T('शाळा सोडल्याचा दिनांक', fmtD(s.leaveDate)) +
+    D('कोणत्या वर्गात शिकत होता व केंव्हापासून', (MCLS[cls] || cls) + (s.sinceDate ? ', दि. ' + fmtD(s.sinceDate) + ' पासून' : ''), (cls || '') + (s.sinceDate ? ', ' + since[0] + ' पासून' : '')) +
+    T('शाळा सोडल्याचे कारण', s.leaveReason) +
+    T('शेरा', s.remarks || 'या दाखल्यात कोणतीही खाडाखोड किंवा फेरफार केलेली नाही.') + '</table>' +
+    '<div class="ft">दाखला देण्यात येतो की, वरील माहिती शाळेतील जनरल रजिस्टर नं.१ प्रमाणे आहे.<br>दिनांक : ' + dash(fmtD(s.lcDate)) + '</div>' +
+    '<div class="sg"><span>वर्गशिक्षक</span><span>मुख्याध्यापक</span></div>' +
+    '<div class="tip">टिप:-शाळा सोडल्याचे दाखल्यामध्ये अनाधिकृतरित्या बदल केल्यास संबधितांवर कायदेशीर कारवाई करण्यात येईल.</div>';
+}
+
+function reportLcEn(s, p) {
+  const dob = dobWords(s.dob);
+  const R = (n, l, v) => '<tr><td class="n">' + n + '</td><th>' + l + '</th><td colspan="4">' + dash(v) + '</td></tr>';
+  const R2 = (n, l, v, l2, v2) => '<tr><td class="n">' + n + '</td><th>' + l + '</th><td colspan="2">' + dash(v) + '</td><td>' + l2 + '</td><td>' + dash(v2) + '</td></tr>';
+  const cls = s.currentClass || '';
+  const name = [s.surnameEn, s.firstNameEn, s.fatherNameEn].filter(Boolean).join(' ');
+  return '<div class="hdr"><div class="lg">' + logoImg(p) + '</div><div class="hc"><div class="sn" style="font-family:Mukta">' + dash(p.name) + '</div><div class="ss" style="font-family:Mukta;font-weight:400">' + dash(p.village) + ' ता. ' + dash(p.taluka) + '</div>' +
+    '<div style="margin-top:4px;font-size:12px">Tel./Mobile No-' + dash(p.phone) + ',' + dash(p.email) + '</div></div></div>' +
+    '<div class="info"><div>School Recognition No.-' + (dash(p.recog) || '-') + '<br>Primary School<br>Medium :' + dash(p.mediumEn || 'Marathi') + '<br>U-DISE Code-' + dash(p.udise) + '</div>' +
+    '<div style="text-align:right">Index No. S.S.C &nbsp; - &nbsp; --<br>H.S.C &nbsp; - &nbsp; --<br>Board S.S.C &amp; H.S.C - &nbsp; --<br>RTE No. &nbsp; - &nbsp; ' + (dash(p.rte) || '--') + '</div></div>' +
+    '<div class="title">Leaving Certificate</div>' +
+    '<div class="top"><div>Original<br><span style="display:inline-block;margin-top:14px">Book No. ' + dash(s.bookNo) + '</span></div><div>LC No. ' + dash(s.lcSerial) + '<br><span style="display:inline-block;margin-top:14px">Regi No. <span style="font-weight:400">' + dash(s.generalRegNo) + '</span></span></div></div>' +
+    '<table><colgroup><col style="width:4%"><col style="width:27%"><col style="width:12%"><col style="width:35%"><col style="width:12%"><col style="width:10%"></colgroup>' +
+    R(1, 'Student ID No.', s.pen) + R(2, 'Aadhar No.', fmtAad(s.aadhaar)) + R(3, "Student Name<br><span style='font-weight:400'>(Surname, Name, Father's name)</span>", name) +
+    R2(4, "Mother's Name", s.motherNameEn, 'Mother tongue', ETONG[s.motherTongue] || s.motherTongue) +
+    R(5, 'Nationality', (s.nationality || 'भारतीय') === 'भारतीय' ? 'Indian' : s.nationality) +
+    R(6, 'Race, Caste and sub - Caste', [EREL[s.religion] || s.religion, s.casteEn].filter(Boolean).join(' - ')) +
+    R(7, 'Place of Birth<br><span style="font-weight:400">(Place, Taluka, District, State, Country)</span>', s.birthPlaceEn) +
+    '<tr><td class="n" rowspan="2">8</td><th rowspan="2">Date of Birth</th><td>In figures</td><td colspan="3">' + dash(fmtD(s.dob)) + '</td></tr><tr><td>In Words</td><td colspan="3">' + dash(s.dobWordsEn || dob[1]) + '</td></tr>' +
+    R2(9, 'Last School Attended', s.prevSchool, 'Standard', ECLS[s.prevClass] || s.prevClass) +
+    R2(10, 'Admission Date &amp; STD.', fmtD(s.admissionDate), 'Standard', ECLS[s.admClass] || s.admClass) +
+    R(11, 'Progress', EGR[s.progress] || s.progress) + R(12, 'Conduct', EGR[s.conduct] || s.conduct) + R(13, 'Date of Leaving School', fmtD(s.leaveDate)) +
+    R(14, 'Standard in which Studing &amp; since when', (ECLS[cls] || cls) + (s.sinceDate ? ' Standard, since ' + fmtD(s.sinceDate) : '')) +
+    R(15, 'Reason of leaving School', s.leaveReasonEn) + R(16, 'Remarks', 'No alteration or erasure has been made in this record.') + '</table>' +
+    '<div class="cert">Certified that above Information is in accordance with the school general Register.<br>Date : ' + dash(fmtD(s.lcDate)) + '</div>' +
+    '<div class="sg" style="margin-top:44px"><span>Class Teacher</span><span>Prepared by</span><span>Head Master</span></div>' +
+    '<div class="tip" style="text-align:center;margin-top:18px">( No change in any entry in this certificate will be made except by the authority issuing it and any infingement<br>of this requirement is liable to involve the Imposition of a penalty such as that of Rustication.)</div>';
+}
+
+function reportAdm(s, p, photo) {
+  const R = items => '<div class="r">' + items.map(([l, v, w]) => '<div style="' + (w ? 'flex:' + w : '') + '"><span>' + l + (l ? ' :' : '') + '</span><span class="v">' + dash(v) + '</span></div>').join('') + '</div>';
+  const dobMr = s.dobWords || dobWords(s.dob)[0];
+  const ay = (s.academicYear || '').split('-');
+  const gen = { 'मुलगा': 'Male', 'मुलगी': 'Female' }[s.gender] || s.gender;
+  const dis = { 'नाही': 'No', 'आहे': 'Yes' }[s.disability] || s.disability;
+  const d8 = s.admissionDate ? s.admissionDate.split('-').reverse().join('') : '';
+  return '<div class="af"><div class="hd" style="justify-content:center"><div class="hc"><div class="sn">' + dash(p.name) + '</div></div></div>' +
+    '<div class="udise">UDISE No.' + dash(p.udise) + '</div>' +
+    '<div class="office"><div class="og"><div class="band" style="margin:-6px -8px 8px">कार्यालयीन उपयोगासाठी (OFFICE USE ONLY)</div>' +
+    '<div class="r"><div>PEN क्रमांक</div>' + boxes(s.pen, Math.max(11, (s.pen || '').length)) + '</div>' +
+    '<div class="r"><div>जनरल रजि. नंबर</div>' + boxes(s.generalRegNo, 5) + '<div style="margin-left:8px">दाखल तारीख</div>' + boxes(d8, 8) + '</div>' +
+    '<div class="r"><div>प्रवेश दिलेला वर्ग</div>' + boxes(MCLS[s.admClass] || s.admClass || '', 4) + '<div style="margin-left:8px">शैक्षणिक वर्ष</div>' +
+    '<span class="boxes">' + [0, 1, 2, 3].map(i => '<i>' + esc((ay[0] || '')[i] || '') + '</i>').join('') + '<i>-</i>' + [0, 1].map(i => '<i>' + esc((ay[1] || '')[i] || '') + '</i>').join('') + '</span></div></div>' +
+    '<div class="photo-box">' + (photo ? '<img src="' + photo + '" alt="">' : '') + '</div></div>' +
+    '<div class="band">विद्यार्थ्याची माहिती (Student\'s Information)</div><div class="sec">' +
+    R([['विद्यार्थ्याचे संपूर्ण नाव', nm(s), 1]]) +
+    R([['जन्म तारीख', fmtD(s.dob), 1], ['अक्षरी', dobMr, 2]]) +
+    R([['विद्यार्थी आधार क्रमांक', fmtAad(s.aadhaar), 1], ['जन्मस्थळ', s.birthPlace, 1]]) +
+    R([['धर्म', s.religion, 1], ['जात', s.caste, 1], ['पोटजात', s.subCaste, 1], ['जात संवर्ग', s.category, 1]]) +
+    R([['मातृभाषा', s.motherTongue, 1], ['Bank A/C', s.bankAcc, 1], ['IFSC Code', s.ifsc, 1]]) +
+    R([['अपगंत्व', dis, 1], ['अपगंत्व प्रकार', s.disabilityType, 1], ['लिंग', gen, 1]]) + '</div>' +
+    '<div class="band">पालकांची माहिती (Parent\'s Information)</div><div class="sec">' +
+    R([['आईचे नाव', s.motherName, 2], ['शिक्षण', s.motherEdu, 1]]) +
+    R([['वडिलांचे नाव', [s.fatherName, s.surname].filter(Boolean).join(' '), 2], ['शिक्षण', s.fatherEdu, 1]]) +
+    R([['संपूर्ण पत्ता', s.address, 1]]) +
+    R([['Mobile No.', s.mobile, 1], ['Bank A/c No.', s.parentBankAcc, 1]]) +
+    R([['पालकाचे आधार क्र.', fmtAad(s.parentAadhaar), 1]]) +
+    '<div class="decl">मी असा दाखला देतो की,वर माझ्या मुलासंबधी/ मुलीसंबधी माहीती माझ्या उत्तम समजुती प्रमाणे सत्य/बिनचूक आहे.</div>' +
+    '<div class="sgs"><span>दिनांक &nbsp; ' + dash(fmtD(s.admissionDate)) + '</span><span>पालकाची स्वाक्षरी</span></div></div>' +
+    '<div class="sgs" style="margin-top:40px"><span>वर्गशिक्षक स्वाक्षरी</span><span>मुख्याध्यापक स्वाक्षरी</span></div></div>';
+}
+
+function applyMode() {
+  document.querySelector('[data-sec="par"]').classList.toggle('hide', sfMode === 'reg');
+  document.querySelector('[data-sec="lc"]').classList.toggle('hide', sfMode !== 'edit');
+  $('sf-rep-lcmr').classList.toggle('hide', sfMode !== 'edit');
+  $('sf-rep-lcen').classList.toggle('hide', sfMode !== 'edit');
+}
+const LCX_MR = ['generalRegNo','surname','firstName','fatherName','motherName','dob','birthPlace','religion','caste','motherTongue','admissionDate','admClass','currentClass','leaveDate','leaveReason'];
+const LCX_EN = ['generalRegNo','surnameEn','firstNameEn','fatherNameEn','motherNameEn','casteEn','birthPlaceEn','dob','admissionDate','admClass','currentClass','leaveDate','leaveReasonEn'];
+
+async function openReport(kind) {
+  const lc = kind !== 'adm';
+  if (lc) {
+    if (!$('f-lcDate').value) $('f-lcDate').value = todayISO();
+    if (!$('f-lcSerial').value) $('f-lcSerial').value = nextLc();
+  }
+  const id = await saveStudent({ stay: true });
+  if (!id) return;
+  const s = students[id];
+  if (lc) {
+    const m = miss(s, kind === 'lcmr' ? LCX_MR : LCX_EN);
+    if (m.length && !confirm('LC साठी ही माहिती बाकी आहे:\n' + m.map(k => FL[k]).join(', ') + '\n\nतरीही पुढे जायचे?')) return;
+  }
+  curRep = { kind, id };
+  const p = (school && school.profile) || {};
+  $('pv-title').textContent = { adm: 'प्रवेश अर्ज', lcmr: 'LC मराठी', lcen: 'LC English' }[kind] + ' - ' + nm(s);
+  const sh = $('pv-sheet'); sh.classList.toggle('lce', kind === 'lcen');
+  sh.innerHTML = kind === 'adm' ? reportAdm(s, p, sfPhoto) : kind === 'lcmr' ? reportLcMr(s, p) : reportLcEn(s, p);
+  $('v-print').style.setProperty('--z', Math.min(1, (window.innerWidth - 20) / 794));
+  $('v-print').classList.remove('hide'); $('v-print').scrollTop = 0;
+}
+$('sf-rep-adm').onclick = e => busy(e.target, () => openReport('adm'));
+$('sf-rep-lcmr').onclick = e => busy(e.target, () => openReport('lcmr'));
+$('sf-rep-lcen').onclick = e => busy(e.target, () => openReport('lcen'));
+$('pv-close').onclick = () => $('v-print').classList.add('hide');
+$('pv-print').onclick = e => busy(e.target, async () => {
+  if (curRep && curRep.kind !== 'adm') {
+    const s = students[curRep.id];
+    await setDoc(doc(collection(db, 'schools', me.schoolId, 'lcRecords')), {
+      studentId: curRep.id, name: nm(s), lang: curRep.kind === 'lcmr' ? 'mr' : 'en', lcSerial: s.lcSerial || '', bookNo: s.bookNo || '',
+      generalRegNo: s.generalRegNo || '', leaveDate: s.leaveDate || '', issuedAt: serverTimestamp(), issuedBy: me.uid
+    });
+    if (!s.lcIssued) { await updateDoc(doc(db, 'schools', me.schoolId, 'students', curRep.id), { lcIssued: true }); s.lcIssued = true; }
+    renderStudents();
+  }
+  window.print();
+});
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
