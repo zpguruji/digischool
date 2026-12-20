@@ -902,7 +902,7 @@ td b{font-weight:600}
               <div><label for="me-newemail">नवीन ई-मेल</label><input id="me-newemail" type="email" inputmode="email" autocomplete="email"></div>
             </div>
             <button class="btn primary" id="b-email" type="button">लॉगिन ई-मेल बदला</button>
-            <p class="hint">बटण दाबल्यावर <b>नवीन ई-मेलवर</b> Firebase कडून लिंक येईल — ती उघडून खात्री केल्यावरच ई-मेल बदलेल, मग नवीन ई-मेलने लॉगिन करा (पासवर्ड तोच). शाळेचा संपर्क ई-मेल वेगळा आहे — तो वरच्या प्रोफाइलमध्ये बदला. खात्याचा ID बदलत नाही, त्यामुळे डेटा आणि शाळा जोडण्याचा अधिकार तसाच राहतो.</p>
+            <p class="hint">Firebase मध्ये थेट बदल करता आला तर लगेच बदलेल; नाही आला तर <b>नवीन ई-मेलवर</b> लिंक येईल — ती उघडून खात्री केल्यावर ई-मेल बदलेल, मग नवीन ई-मेलने लॉगिन करा (पासवर्ड तोच). शाळेचा संपर्क ई-मेल वेगळा आहे — तो वरच्या प्रोफाइलमध्ये बदला. खात्याचा ID बदलत नाही, त्यामुळे डेटा आणि शाळा जोडण्याचा अधिकार तसाच राहतो.</p>
           </div>
           <div class="savebar flow" id="pf-savebar">
             <button class="btn primary" id="b-profile" type="button">प्रोफाइल जतन करा</button>
@@ -1137,7 +1137,7 @@ td b{font-weight:600}
 <script type="module">
 import { initializeApp, deleteApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword,
-  signOut, updatePassword, verifyBeforeUpdateEmail, sendPasswordResetEmail, reauthenticateWithCredential, EmailAuthProvider
+  signOut, updatePassword, updateEmail, verifyBeforeUpdateEmail, sendPasswordResetEmail, reauthenticateWithCredential, EmailAuthProvider
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager, doc, getDoc, setDoc,
   updateDoc, deleteDoc, writeBatch, collection, query, where, getDocs, serverTimestamp
@@ -1152,7 +1152,7 @@ const firebaseConfig = {
   appId: "1:1059987218127:web:68c0265a42fc95ad3d61ba"
 };
 
-const DEV_UID = 'mgizQpLoKkPSu8WoEybTBsz2oPP2';   // फक्त हेच खातं शाळा तयार करू शकतं
+const DEV_UIDS = ['mgizQpLoKkPSu8WoEybTBsz2oPP2', 'cNmV8CDWEYWO6uzsv4coqaP5EJH3'];   // फक्त ही खाती शाळा तयार करू शकतात
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = initializeFirestore(app, {
@@ -1393,10 +1393,24 @@ $('b-email').onclick = e => busy(e.target, async () => {
   if (em.toLowerCase() === String(auth.currentUser.email || '').toLowerCase()) return toast('हाच ई-मेल आधीच वापरात आहे.', true);
   try {
     await reauthenticateWithCredential(auth.currentUser, EmailAuthProvider.credential(auth.currentUser.email, pw));
-    await verifyBeforeUpdateEmail(auth.currentUser, em);
+    let direct = true;
+    try {
+      await updateEmail(auth.currentUser, em);
+    } catch (e1) {
+      if ((e1 && e1.code) === 'auth/operation-not-allowed') {
+        direct = false;
+        await verifyBeforeUpdateEmail(auth.currentUser, em);
+      } else throw e1;
+    }
     $('me-pw').value = ''; $('me-newemail').value = '';
-    toast('लिंक पाठवली: ' + em + ' — ती उघडून खात्री करा, मग ई-मेल बदलेल.');
-    alert('पुढची पायरी:\n\n1) ' + em + ' चा inbox उघडा\n2) Firebase कडून आलेली लिंक क्लिक करा\n3) Logout करून नवीन ई-मेलने लॉगिन करा (पासवर्ड तोच)\n\nलिंक न मिळाली तर Spam फोल्डर पहा.');
+    if (direct) {
+      await updateDoc(doc(db, 'users', me.uid), { email: em });
+      me.email = em; fillProfile();
+      toast('ई-मेल बदलला. पुढच्या वेळी ' + em + ' ने लॉगिन करा.');
+    } else {
+      toast('लिंक पाठवली: ' + em);
+      alert('Firebase ने ' + em + ' वर लिंक पाठवली आहे.\n\n1) तो inbox (आणि Spam) उघडा\n2) लिंक क्लिक करा\n3) Logout करून ' + em + ' ने लॉगिन करा (पासवर्ड तोच)\n\nलिंक 5 मिनिटांत न आली तर सांगा — दुसरा मार्ग आहे.');
+    }
   } catch (err) {
     const c = (err && err.code) || '';
     if (c === 'auth/wrong-password' || c === 'auth/invalid-credential') toast('पासवर्ड चुकीचा आहे.', true);
@@ -1437,7 +1451,7 @@ $('b-profile').onclick = e => busy(e.target, async () => {
 });
 
 /* ---------- developer: शाळा तयार करणे ---------- */
-const isDev = () => !!(me && me.uid === DEV_UID);
+const isDev = () => !!(me && DEV_UIDS.includes(me.uid));
 function dvCred(em, pw, nm2) {
   const box = $('dv-cred');
   box.innerHTML = 'शाळा तयार झाली. हे मुख्याध्यापकांना कळवा:<br><b>शाळा:</b> ' + esc(nm2) +
