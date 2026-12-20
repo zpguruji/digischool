@@ -650,34 +650,9 @@ td b{font-weight:600}
         <button type="button" class="eye" data-eye aria-label="पासवर्ड दाखवा">दाखवा</button></div></div>
       <button class="cta" id="b-login" type="button">Login करा</button>
       <div class="center"><button class="link" id="b-forgot" type="button">पासवर्ड विसरलात?</button></div>
-      <p class="switch hide" id="go-reg-wrap">नवीन शाळा? <button class="link" id="go-reg" type="button">शाळा नोंदवा</button></p>
+      <p class="hint center" style="margin-top:12px">नवीन शाळा जोडायची आहे? <a href="https://wa.me/917020302223" target="_blank" rel="noopener"><b>WhatsApp वर संपर्क करा</b></a></p>
     </div>
 
-    <div id="p-reg" class="hide">
-      <fieldset class="fgroup"><legend>शाळेची माहिती</legend>
-        <div class="field"><label for="r-school">शाळेचे नाव</label><input id="r-school" autocomplete="organization"></div>
-        <div class="field"><label for="r-udise">UDISE क्रमांक</label><input id="r-udise" inputmode="numeric" maxlength="11" aria-describedby="r-udise-hint">
-          <p class="hint" id="r-udise-hint">११ अंकी क्रमांक</p>
-          <p class="ferr hide" id="r-udise-err">UDISE क्रमांक ११ अंकी असावा.</p></div>
-        <div class="field"><label for="r-lang">कागदपत्रांची भाषा / Document language</label>
-          <select id="r-lang"><option value="mr">मराठी</option><option value="en">English</option></select>
-          <p class="hint hide" id="r-lang-msg"></p></div>
-      </fieldset>
-      <fieldset class="fgroup"><legend>तुमचे खाते</legend>
-        <div class="field"><label for="r-name">तुमचे नाव (मुख्याध्यापक)</label><input id="r-name" autocomplete="name"></div>
-        <div class="field"><label for="r-email">ई-मेल</label><input id="r-email" type="email" autocomplete="email" inputmode="email">
-          <p class="ferr hide" id="r-email-err">ई-मेल पत्ता बरोबर नाही.</p></div>
-        <div class="field"><label for="r-pw">पासवर्ड</label>
-          <div class="pw"><input id="r-pw" type="password" autocomplete="new-password"><button type="button" class="eye" data-eye aria-label="पासवर्ड दाखवा">दाखवा</button></div>
-          <p class="hint">किमान ८ अक्षरे, त्यात अक्षर व अंक दोन्ही हवेत.</p>
-          <p class="ferr hide" id="r-pw-err">पासवर्ड किमान ८ अक्षरांचा असावा व त्यात अक्षर आणि अंक दोन्ही हवेत.</p></div>
-        <div class="field"><label for="r-pw2">पासवर्ड पुन्हा</label>
-          <div class="pw"><input id="r-pw2" type="password" autocomplete="new-password"><button type="button" class="eye" data-eye aria-label="पासवर्ड दाखवा">दाखवा</button></div>
-          <p class="ferr hide" id="r-pw2-err">दोन्ही पासवर्ड जुळत नाहीत.</p></div>
-      </fieldset>
-      <button class="cta" id="b-reg" type="button">शाळा नोंदवा</button>
-      <p class="switch">आधीच खाते आहे? <button class="link" id="go-login" type="button">Login करा</button></p>
-    </div>
     <div class="credit"><svg class="logo" width="22" height="22" aria-hidden="true"><use href="#logo"/></svg><span>संकल्पना व निर्मिती: <b>सोमनाथ गायकवाड</b> <em>(Digischool)</em></span></div>
   </div></div>
 </section>
@@ -1162,7 +1137,7 @@ const db = initializeFirestore(app, {
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let me = null, school = null, registering = false, toastT;
+let me = null, school = null, toastT;
 
 const ERR = {
   'auth/invalid-credential':'ई-मेल किंवा पासवर्ड चुकीचा आहे.',
@@ -1217,12 +1192,6 @@ const fieldErr = (id, on) => {
 };
 
 /* ---------- auth tabs ---------- */
-function authTab(reg) {
-  $('p-login').classList.toggle('hide', reg); $('p-reg').classList.toggle('hide', !reg);
-  $('a-title').textContent = reg ? 'तुमची शाळा नोंदवा' : 'पुन्हा स्वागत';
-  $('a-sub').textContent = reg ? 'मुख्याध्यापक एकदा नोंदणी करतात.' : 'तुमच्या खात्यात Login करा.';
-  ['r-udise-err','r-email-err','r-pw-err','r-pw2-err'].forEach(id => fieldErr(id, false));
-}
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-eye]'); if (!b) return;
   const i = b.parentElement.querySelector('input'), on = i.type === 'password';
@@ -1239,10 +1208,7 @@ function resetUI() {
   $('add-menu').classList.add('hide');
   $('v-print').classList.remove('big');
   resetStudents();
-  authTab(false);
 }
-$('go-login').onclick = () => authTab(false);
-$('go-reg').onclick = () => authTab(true);
 
 /* ---------- login ---------- */
 $('b-login').onclick = e => busy(e.target, async () => {
@@ -1258,38 +1224,8 @@ $('b-forgot').onclick = e => busy(e.target, async () => {
   toast('पासवर्ड बदलण्याची लिंक ई-मेलवर पाठवली आहे.');
 });
 
-/* ---------- registration ---------- */
-$('b-reg').onclick = e => busy(e.target, async () => {
-  const v = id => $(id).value.trim();
-  const school_ = v('r-school'), udise = v('r-udise'), name = v('r-name'), em = v('r-email');
-  const pw = $('r-pw').value, pw2 = $('r-pw2').value;
-  ['r-udise-err','r-email-err','r-pw-err','r-pw2-err'].forEach(id => fieldErr(id, false));
-  if (!school_ || !name || !em) return toast('सर्व माहिती भरा.', true);
-  if (udise && !/^\d{11}$/.test(udise)) { fieldErr('r-udise-err', true); return toast('UDISE क्रमांक ११ अंकी असावा.', true); }
-  if (!pwOk(pw)) { fieldErr('r-pw-err', true); return toast(PWMSG, true); }
-  if (pw !== pw2) { fieldErr('r-pw2-err', true); return toast('दोन्ही पासवर्ड जुळत नाहीत.', true); }
-  registering = true;
-  try {
-    const cred = await createUserWithEmailAndPassword(auth, em, pw);
-    const uid = cred.user.uid, b = writeBatch(db);
-    b.set(doc(db, 'schools', uid), {
-      profile: { name: school_, udise, head: name, email: em, docLang: $('r-lang').value,
-        state: $('r-lang').value === 'en' ? 'Maharashtra' : 'महाराष्ट्र', medium: $('r-lang').value === 'en' ? 'Marathi' : 'मराठी' },
-      createdAt: serverTimestamp()
-    });
-    b.set(doc(db, 'users', uid), {
-      schoolId: uid, role: 'admin', name, email: em, active: true,
-      mustChangePassword: false, createdAt: serverTimestamp()
-    });
-    await b.commit();
-  } finally { registering = false; }
-  await loadSession(auth.currentUser);
-  showLangMsg('pf-lang-msg', (school.profile && school.profile.docLang) || 'mr', true);
-});
-
 /* ---------- session ---------- */
 onAuthStateChanged(auth, async u => {
-  if (registering) return;
   if (!u) { me = school = null; resetUI(); show('auth'); return; }
   try { await loadSession(u); }
   catch (e) { console.error(e); toast(emsg(e), true); await signOut(auth); }
@@ -2459,13 +2395,11 @@ $('st-chips').onclick = e => {
 $('st-rows').onclick = e => { const b = e.target.closest('.srow'); if (b) openForm('edit', b.dataset.id); };
 $('d-recent').onclick = e => { const b = e.target.closest('.rrow'); if (b) openForm('edit', b.dataset.id); };
 $('pf-lang').onchange = () => showLangMsg('pf-lang-msg', $('pf-lang').value, true);
-$('r-lang').onchange = () => showLangMsg('r-lang-msg', $('r-lang').value, true);
 function resetStudents() {
   students = {}; stLoaded = false; editingId = null; stFilter = 'all'; sfPhoto = null; sfPhotoDirty = false; formDirty = false; showPhoto(null);
   $('st-rows').innerHTML = ''; $('st-count').textContent = ''; $('d-stu').textContent = '0'; $('d-lc').textContent = '0'; $('d-reg').textContent = '0'; $('d-inc').textContent = '0';
   $('d-recent').innerHTML = '';
   $('v-print').classList.add('hide'); curRep = null;
-  $('r-lang').value = 'mr'; $('r-lang-msg').classList.add('hide');
   setLang('mr'); $('pf-lang-msg').classList.add('hide');
   document.querySelectorAll('#st-chips button').forEach(x => x.classList.toggle('on', x.dataset.f === 'all'));
 }
