@@ -823,7 +823,6 @@ td b{font-weight:600}
   <div class="pbar">
     <button class="btn sm alt" id="pv-close" type="button">← परत</button>
     <span id="pv-title"></span>
-    <button class="btn sm alt" id="pv-zoom" type="button">मोठे करा</button>
     <button class="btn sm on-dark" id="pv-print" type="button">प्रिंट / PDF</button>
   </div>
   <p class="pnote hide" id="pv-note">LC प्रिंट फक्त मुख्याध्यापक (Admin) करू शकतात. तुम्ही preview पाहू शकता.</p>
@@ -2053,7 +2052,7 @@ async function openReport(kind) {
   sh.classList.toggle('ng', kind === 'ng');
   sh.innerHTML = kind === 'adm' ? reportAdm(s, p, sfPhoto) : kind === 'ng' ? reportNirgam(s, p)
     : (LANG === 'en' ? reportLcEn(s, p) : reportLcMr(s, p));
-  $('v-print').classList.remove('big'); $('pv-zoom').textContent = 'मोठे करा';
+  $('v-print').classList.remove('big');
   const pw = kind === 'ng' ? 1123 : 794;
   $('pg-size').textContent = '@page{size:A4 ' + (kind === 'ng' ? 'landscape' : 'portrait') + ';margin:0}';
   $('v-print').style.setProperty('--z', Math.min(1, (window.innerWidth - 20) / pw));
@@ -2069,12 +2068,6 @@ $('sf-rep-adm').onclick = e => busy(e.target, () => openReport('adm'));
 $('sf-rep-lc').onclick = e => busy(e.target, () => openReport('lc'));
 $('sf-rep-ng').onclick = e => busy(e.target, () => openReport('ng'));
 $('pv-close').onclick = () => { $('v-print').classList.add('hide'); $('pg-size').textContent = '@page{size:A4 portrait;margin:0}'; };
-$('pv-zoom').onclick = () => {
-  const big = $('v-print').classList.toggle('big');
-  $('pv-zoom').textContent = big ? 'छोटे करा' : 'मोठे करा';
-  const pwz = (curRep && curRep.kind === 'ng') ? 1123 : 794;
-  $('v-print').style.setProperty('--z', big ? 1 : Math.min(1, (window.innerWidth - 20) / pwz));
-};
 $('pv-print').onclick = e => busy(e.target, async () => {
   if (curRep && curRep.kind === 'lc' && me.role !== 'admin') return toast('LC प्रिंट फक्त मुख्याध्यापक करू शकतात.', true);
   if (curRep && curRep.kind === 'ng' && me.role !== 'admin') return toast(t_().ngLockToast, true);
