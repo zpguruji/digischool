@@ -194,7 +194,9 @@ main{max-width:100%;padding:var(--sp-4) var(--sp-4) calc(92px + env(safe-area-in
 .warn b{font-weight:700}
 .cred{background:#f7f9fc;border:1.5px dashed var(--accent);border-radius:12px;padding:var(--sp-3);margin-top:var(--sp-3);word-break:break-all;font-size:var(--fs-15)}
 .logo-prev{max-height:80px;max-width:160px;display:block;margin:var(--sp-3) 0;border:1px solid var(--rule);border-radius:10px;background:#fff}
-.photo{display:flex;gap:var(--sp-4);align-items:center;margin-bottom:var(--sp-4)}
+.photo{display:flex;gap:var(--sp-4);align-items:flex-start;margin-bottom:var(--sp-4)}
+.photo-actions{display:flex;flex-direction:column;gap:8px;flex:1;min-width:0}
+.photo-actions .btn{width:100%;min-height:44px;margin:0;justify-content:center}
 .photo img,.photo .ph{width:88px;height:110px;object-fit:cover;border:1.5px dashed var(--rule);border-radius:10px;background:#f7f9fc;flex:none}
 .photo .ph{display:grid;place-items:center;text-align:center;color:var(--muted);font-size:var(--fs-13);padding:4px}
 .savebar{position:sticky;bottom:calc(70px + env(safe-area-inset-bottom));z-index:7;display:flex;gap:10px;
@@ -1097,7 +1099,7 @@ const T = {
     back:'← यादी', save:'जतन करा', del:'विद्यार्थी हटवा', printH:'कागदपत्रे', repAdm:'प्रवेश अर्ज पहा / छापा', repLc:'LC पहा / प्रिंट करा', repLcView:'LC पहा (Preview)',
     close:'← परत', tAdm:'नवीन प्रवेश फॉर्म', tReg:'रजिस्टर एंट्री (जुना विद्यार्थी)', tEdit:'विद्यार्थी माहिती',
     secs:{ id:'ओळख', stu:'विद्यार्थ्याची माहिती', sch:'शैक्षणिक माहिती', lc:'शाळा सोडल्याची / LC माहिती', par:'पालकांची माहिती (प्रवेश फॉर्म)' },
-    photo:'फोटो निवडा', noPhoto:'फोटो<br>नाही', rmPhoto:'फोटो काढून टाका',
+    photo:'फोटो निवडा', camPhoto:'कॅमेऱ्याने फोटो', noPhoto:'फोटो<br>नाही', rmPhoto:'फोटो काढून टाका',
     idHint:'प्रवेशाच्या वेळी PEN व जनरल रजि. क्रमांक नसेल तर रिकामे ठेवा. रजिस्टरमध्ये नोंद केल्यावर नंतर भरा.', nextReg:'पुढचा क्रमांक सुचवा',
     pick:'कारण निवडा (आपोआप भरेल)', nextLc:'पुढचा LC क्रमांक सुचवा',
     none:'अजून विद्यार्थी नाहीत. वर "+ नवीन विद्यार्थी" दाबा.', noMatch:'या शोधासाठी विद्यार्थी नाही.',
@@ -1125,7 +1127,7 @@ const T = {
     back:'← List', save:'Save', del:'Delete student', printH:'Documents', repAdm:'View / print admission form', repLc:'View / print LC', repLcView:'View LC (Preview)',
     close:'← Back', tAdm:'New admission form', tReg:'Register entry (older student)', tEdit:'Student details',
     secs:{ id:'Identity', stu:"Student's information", sch:'Academic information', lc:'Leaving / LC details', par:"Parent's information (admission form)" },
-    photo:'Choose photo', noPhoto:'No<br>photo', rmPhoto:'Remove photo',
+    photo:'Choose photo', camPhoto:'Take photo', noPhoto:'No<br>photo', rmPhoto:'Remove photo',
     idHint:'If PEN and General Register No. are not available at admission, leave them blank and fill them after the register entry.', nextReg:'Suggest next number',
     pick:'Pick a reason (fills automatically)', nextLc:'Suggest next LC number',
     none:'No students yet. Tap "+ New student" above.', noMatch:'No student matches this search.',
@@ -1256,9 +1258,12 @@ function fieldHTML(f) {
 function buildForm() {
   const t = t_();
   const idExtra = '<div class="photo"><img id="sf-photo" class="hide" alt="' + esc(t.photo) + '"><div id="sf-photo-ph" class="ph">' + t.noPhoto + '</div>' +
-    '<div><label class="btn alt sm" for="sf-photo-in" style="margin:0">' + esc(t.photo) + '</label>' +
+    '<div class="photo-actions">' +
+    '<label class="btn alt" for="sf-photo-in">' + esc(t.photo) + '</label>' +
     '<input id="sf-photo-in" type="file" accept="image/*" class="srfile">' +
-    '<div style="margin-top:.5rem"><button class="btn danger sm" id="sf-photo-del" type="button">' + esc(t.rmPhoto) + '</button></div></div></div>' +
+    '<label class="btn alt" for="sf-photo-cam">' + esc(t.camPhoto) + '</label>' +
+    '<input id="sf-photo-cam" type="file" accept="image/*" capture="environment" class="srfile">' +
+    '<button class="btn danger sm hide" id="sf-photo-del" type="button">' + esc(t.rmPhoto) + '</button></div></div>' +
     '<p class="hint">' + esc(t.idHint) + ' <button class="link" id="sf-nextreg" type="button">' + esc(t.nextReg) + '</button></p>';
   const lcExtra = '<div class="grid"><div><label for="sf-reason-pick">' + esc(t.pick) + '</label><select id="sf-reason-pick"><option value=""></option>' +
     t.reasons.map((r, i) => '<option value="' + i + '">' + esc(r[0]) + '</option>').join('') + '</select></div>' +
@@ -1286,6 +1291,7 @@ function buildForm() {
     };
     r.readAsDataURL(f);
   };
+  $('sf-photo-cam').onchange = e => { $('sf-photo-in').onchange(e); $('sf-photo-cam').value = ''; };
   $('sf-photo-del').onclick = () => { sfPhoto = null; sfPhotoDirty = true; formDirty = true; $('sf-photo-in').value = ''; showPhoto(null); };
 }
 $('sf-secs').addEventListener('input', e => {
@@ -1312,6 +1318,7 @@ function applyDisability() {
 }
 function showPhoto(u) {
   const i = $('sf-photo'); i.classList.toggle('hide', !u); $('sf-photo-ph').classList.toggle('hide', !!u); if (u) i.src = u;
+  const rd = $('sf-photo-del'); if (rd) rd.classList.toggle('hide', !u);
 }
 function applyMode() {
   document.querySelector('[data-sec="par"]').classList.toggle('hide', sfMode === 'reg');
