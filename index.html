@@ -244,6 +244,9 @@ textarea{resize:vertical}
       <div class="field"><label for="r-udise">UDISE क्रमांक</label><input id="r-udise" inputmode="numeric" maxlength="11"></div>
       <div class="field"><label for="r-name">तुमचे नाव (मुख्याध्यापक)</label><input id="r-name" autocomplete="name"></div>
       <div class="field"><label for="r-email">ई-मेल</label><input id="r-email" type="email" autocomplete="email" inputmode="email"></div>
+      <div class="field"><label for="r-lang">कागदपत्रांची भाषा / Document language</label>
+        <select id="r-lang"><option value="mr">मराठी</option><option value="en">English</option></select>
+        <p class="hint hide" id="r-lang-msg"></p></div>
       <div class="field"><label for="r-pw">पासवर्ड</label>
         <div class="pw"><input id="r-pw" type="password" autocomplete="new-password"><button type="button" class="eye" data-eye>दाखवा</button></div></div>
       <div class="field"><label for="r-pw2">पासवर्ड पुन्हा</label>
@@ -307,19 +310,19 @@ textarea{resize:vertical}
     <div id="tab-students" class="hide">
       <div id="st-list">
         <div class="panel">
-          <div class="bar"><h2>विद्यार्थी <small id="st-count"></small></h2></div>
+          <div class="bar"><h2><span id="st-h">विद्यार्थी</span> <small id="st-count"></small></h2></div>
           <div class="actions">
             <button class="btn" id="b-add-adm" type="button">+ प्रवेश फॉर्म</button>
             <button class="btn alt" id="b-add-reg" type="button">+ रजिस्टर एंट्री</button>
           </div>
-          <p class="hint">नवीन विद्यार्थी: प्रवेश फॉर्म. जुना विद्यार्थी (LC साठी): रजिस्टर एंट्री.</p>
-          <input id="st-q" type="search" placeholder="नाव, PEN किंवा जनरल रजि. नं. शोधा" style="margin-top:.6rem">
+          <p class="hint" id="st-hint"></p>
+          <input id="st-q" type="search" style="margin-top:.6rem">
           <div class="chips" id="st-chips">
-            <button data-f="all" class="on" type="button">सर्व</button>
-            <button data-f="reg" type="button">ज.नं. बाकी</button>
-            <button data-f="lc" type="button">LC माहिती अपूर्ण</button>
-            <button data-f="adm" type="button">प्रवेश माहिती बाकी</button>
-            <select id="st-class" aria-label="वर्ग"><option value="">सर्व वर्ग</option></select>
+            <button data-f="all" class="on" type="button"></button>
+            <button data-f="reg" type="button"></button>
+            <button data-f="lc" type="button"></button>
+            <button data-f="adm" type="button"></button>
+            <select id="st-class" aria-label="class"><option value=""></option></select>
           </div>
           <div id="st-rows"></div>
         </div>
@@ -327,20 +330,19 @@ textarea{resize:vertical}
 
       <div id="st-form" class="hide">
         <div class="panel">
-          <div class="bar"><h2 id="sf-title"></h2><button class="btn alt sm" id="sf-back" type="button">← यादी</button></div>
+          <div class="bar"><h2 id="sf-title"></h2><button class="btn alt sm" id="sf-back" type="button"></button></div>
           <div id="sf-missing" class="warn hide"></div>
         </div>
         <div id="sf-secs"></div>
         <div class="panel actions">
-          <button class="btn" id="sf-save" type="button">जतन करा</button>
-          <button class="btn alt" id="sf-del" type="button">हटवा</button>
+          <button class="btn" id="sf-save" type="button"></button>
+          <button class="btn alt" id="sf-del" type="button"></button>
         </div>
         <div class="panel" id="sf-reports">
-          <h3>प्रिंट (जतन करून उघडते)</h3>
+          <h3 id="sf-rep-h"></h3>
           <div class="actions">
-            <button class="btn" id="sf-rep-adm" type="button">प्रवेश अर्ज</button>
-            <button class="btn" id="sf-rep-lcmr" type="button">LC मराठी</button>
-            <button class="btn" id="sf-rep-lcen" type="button">LC English</button>
+            <button class="btn" id="sf-rep-adm" type="button"></button>
+            <button class="btn" id="sf-rep-lc" type="button"></button>
           </div>
         </div>
       </div>
@@ -363,7 +365,11 @@ textarea{resize:vertical}
           <div><label for="pf-medium">माध्यम</label><input id="pf-medium" value="मराठी"></div>
           <div><label for="pf-rte">RTE मान्यता क्र.</label><input id="pf-rte"></div>
           <div><label for="pf-recog">शाळा मान्यता क्र.</label><input id="pf-recog"></div>
+          <div><label for="pf-lang">कागदपत्रांची भाषा / Document language</label>
+            <select id="pf-lang"><option value="mr">मराठी</option><option value="en">English</option></select></div>
         </div>
+        <p class="warn" id="pf-lang-msg"></p>
+        <p class="hint">शाळेचे नाव, पत्ता, गाव इत्यादी वरील माहिती निवडलेल्या भाषेतच लिहा, कारण ती सर्व कागदपत्रांवर जशी आहे तशी छापली जाते.</p>
         <label for="pf-logo">शाळेचा लोगो</label>
         <input id="pf-logo" type="file" accept="image/*">
         <img id="pf-logo-prev" class="logo-prev hide" alt="लोगो">
@@ -522,7 +528,8 @@ $('b-reg').onclick = e => busy(e.target, async () => {
     const cred = await createUserWithEmailAndPassword(auth, em, pw);
     const uid = cred.user.uid, b = writeBatch(db);
     b.set(doc(db, 'schools', uid), {
-      profile: { name: school_, udise, head: name, email: em, state: 'महाराष्ट्र', medium: 'मराठी' },
+      profile: { name: school_, udise, head: name, email: em, docLang: $('r-lang').value,
+        state: $('r-lang').value === 'en' ? 'Maharashtra' : 'महाराष्ट्र', medium: $('r-lang').value === 'en' ? 'Marathi' : 'मराठी' },
       createdAt: serverTimestamp()
     });
     b.set(doc(db, 'users', uid), {
@@ -532,6 +539,7 @@ $('b-reg').onclick = e => busy(e.target, async () => {
     await b.commit();
   } finally { registering = false; }
   await loadSession(auth.currentUser);
+  showLangMsg('pf-lang-msg', (school.profile && school.profile.docLang) || 'mr', true);
 });
 
 /* ---------- session ---------- */
@@ -579,6 +587,7 @@ function enterApp() {
   $('d-role').textContent = me.role === 'admin' ? 'Admin' : 'Staff';
   $('n-staff').classList.toggle('hide', me.role !== 'admin');
   fillProfile();
+  setLang((school.profile && school.profile.docLang) || 'mr');
   tab('dash');
   loadStudents().catch(() => {});
   show('app');
@@ -594,7 +603,7 @@ $('nav').onclick = e => { const b = e.target.closest('button[data-tab]'); if (b)
 /* ---------- school profile ---------- */
 const PF = { name:'pf-name', udise:'pf-udise', phone:'pf-phone', email:'pf-email', village:'pf-village',
   taluka:'pf-taluka', district:'pf-dist', state:'pf-state', head:'pf-head', medium:'pf-medium',
-  rte:'pf-rte', recog:'pf-recog' };
+  rte:'pf-rte', recog:'pf-recog', docLang:'pf-lang' };
 let logoData = '';
 function fillProfile() {
   const p = school.profile || {}, admin = me.role === 'admin';
@@ -625,9 +634,12 @@ $('b-profile').onclick = e => busy(e.target, async () => {
   for (const k in PF) p[k] = $(PF[k]).value.trim();
   if (!p.name) return toast('शाळेचे नाव भरा.', true);
   if (p.udise && !/^\d{11}$/.test(p.udise)) return toast('UDISE क्रमांक ११ अंकी असावा.', true);
+  const oldL = (school.profile && school.profile.docLang) || 'mr';
+  if ((p.docLang || 'mr') !== oldL && !confirm(T[p.docLang].langChange)) return;
   p.logo = logoData;
   await updateDoc(doc(db, 'schools', me.schoolId), { profile: p });
   school.profile = p; $('h-school').textContent = p.name;
+  if ((p.docLang || 'mr') !== oldL) setLang(p.docLang);
   toast('प्रोफाइल जतन केले.');
 });
 
@@ -719,95 +731,161 @@ const MRM = ['जानेवारी','फेब्रुवारी','मा
 const ENM = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 const EN1 = ['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'];
 const EN10 = ['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];
-const enNum = n => n < 20 ? EN1[n] : EN10[Math.floor(n / 10)] + (n % 10 ? ' ' + EN1[n % 10] : '');
-function enOrd(n) {
-  const w = enNum(n).split(' '), last = w.pop();
-  const m = { One:'First', Two:'Second', Three:'Third', Five:'Fifth', Eight:'Eighth', Nine:'Ninth', Twelve:'Twelfth' };
-  w.push(m[last] || (last.endsWith('y') ? last.slice(0, -1) + 'ieth' : last + 'th'));
-  return w.join(' ');
-}
+const enNum = n => n < 20 ? EN1[n] : EN10[Math.floor(n / 10)] + (n % 10 ? '-' + EN1[n % 10] : '');
+const ORD1 = ['','First','Second','Third','Fourth','Fifth','Sixth','Seventh','Eighth','Ninth','Tenth','Eleventh','Twelfth','Thirteenth','Fourteenth','Fifteenth','Sixteenth','Seventeenth','Eighteenth','Nineteenth'];
+const enOrd = n => n < 20 ? ORD1[n] : (n % 10 ? EN10[Math.floor(n / 10)] + '-' + ORD1[n % 10] : EN10[Math.floor(n / 10)].replace(/y$/, 'ieth'));
 function dobWords(iso) {
   const [y, m, d] = (iso || '').split('-').map(Number);
   if (!y || !m || !d) return ['', ''];
   const r = y % 100;
   const yMr = y >= 2000 ? 'दोन हजार' + (r ? ' ' + MR[r] : '') : y >= 1900 ? 'एकोणीसशे' + (r ? ' ' + MR[r] : '') : String(y);
-  const yEn = y >= 2000 ? 'Two Thousand' + (r ? ' ' + enNum(r) : '') : y >= 1900 ? 'Nineteen Hundred' + (r ? ' ' + enNum(r) : '') : String(y);
-  return [MR[d] + ' ' + MRM[m - 1] + ' ' + yMr, enOrd(d) + ' ' + ENM[m - 1] + ' ' + yEn];
+  const yEn = y >= 2000 ? 'Two Thousand' + (r ? ' ' + enNum(r) : '')
+    : y >= 1900 ? 'Nineteen ' + (r ? (r < 10 ? 'Hundred ' + EN1[r] : enNum(r)) : 'Hundred') : String(y);
+  return [MR[d] + ' ' + MRM[m - 1] + ' ' + yMr, enOrd(d) + ' of ' + ENM[m - 1] + ' ' + yEn];
 }
 
-const CLASSES = ['पहिली','दुसरी','तिसरी','चौथी','पाचवी','सहावी','सातवी','आठवी'];
-const SECS = [
-  { id:'id',  t:'ओळख' },
-  { id:'stu', t:'विद्यार्थ्याची माहिती' },
-  { id:'en',  t:'English माहिती (LC English साठी)' },
-  { id:'sch', t:'शैक्षणिक माहिती' },
-  { id:'lc', t:'शाळा सोडल्याची / LC माहिती' },
-  { id:'par', t:'पालकांची माहिती (प्रवेश फॉर्म)' }
+/* ---------- language (document language of the school) ---------- */
+let LANG = 'mr', FIELDS = [], FL = {};
+const I = () => LANG === 'en' ? 1 : 0;
+const CL = [['पहिली','दुसरी','तिसरी','चौथी','पाचवी','सहावी','सातवी','आठवी'], ['1st','2nd','3rd','4th','5th','6th','7th','8th']];
+const MNUM = ['१ ली','२ री','३ री','४ थी','५ वी','६ वी','७ वी','८ वी'];
+const mcls = c => { const i = CL[0].indexOf(c); return i >= 0 ? MNUM[i] : (c || ''); };
+const T = {
+  mr: {
+    students:'विद्यार्थी', addAdm:'+ प्रवेश फॉर्म', addReg:'+ रजिस्टर एंट्री',
+    hint:'नवीन विद्यार्थी: प्रवेश फॉर्म. जुना विद्यार्थी (LC साठी): रजिस्टर एंट्री.',
+    search:'नाव, PEN किंवा जनरल रजि. नं. शोधा', fAll:'सर्व', fReg:'ज.नं. बाकी', fLc:'LC माहिती अपूर्ण', fAdm:'प्रवेश माहिती बाकी', allClass:'सर्व वर्ग',
+    back:'← यादी', save:'जतन करा', del:'हटवा', printH:'प्रिंट (जतन करून उघडते)', repAdm:'प्रवेश अर्ज', repLc:'LC (शाळा सोडल्याचा दाखला)',
+    close:'← परत', tAdm:'नवीन प्रवेश फॉर्म', tReg:'रजिस्टर एंट्री (जुना विद्यार्थी)', tEdit:'विद्यार्थी माहिती',
+    secs:{ id:'ओळख', stu:'विद्यार्थ्याची माहिती', sch:'शैक्षणिक माहिती', lc:'शाळा सोडल्याची / LC माहिती', par:'पालकांची माहिती (प्रवेश फॉर्म)' },
+    photo:'विद्यार्थ्याचा फोटो', noPhoto:'फोटो<br>नाही', rmPhoto:'फोटो काढून टाका',
+    idHint:'प्रवेशाच्या वेळी PEN व जनरल रजि. क्रमांक नसेल तर रिकामे ठेवा. रजिस्टरमध्ये नोंद केल्यावर नंतर भरा.', nextReg:'पुढचा क्रमांक सुचवा',
+    pick:'कारण निवडा (आपोआप भरेल)', nextLc:'पुढचा LC क्रमांक सुचवा',
+    none:'अजून विद्यार्थी नाहीत. वर "+ प्रवेश फॉर्म" किंवा "+ रजिस्टर एंट्री" दाबा.', noMatch:'या शोधासाठी विद्यार्थी नाही.',
+    reg:'ज.नं.', regP:'ज.नं. बाकी', penP:'PEN बाकी', lcTag:'LC', admTag:'प्रवेश',
+    mLc:'LC साठी बाकी:', mAdm:'प्रवेश माहिती बाकी:',
+    fill: l => l + ' भरा.', penBad:'PEN क्रमांक बरोबर नाही.', aad12:'विद्यार्थ्याचा आधार १२ अंकी असावा.', paad12:'पालकाचा आधार १२ अंकी असावा.',
+    mob10:'मोबाईल नंबर १० अंकी असावा.', dobFut:'जन्म तारीख भविष्यातील असू शकत नाही.',
+    penDup: n => 'हा PEN दुसऱ्या विद्यार्थ्याकडे आहे: ' + n, regDup: n => 'हा जनरल रजि. नं. दुसऱ्या विद्यार्थ्याकडे आहे: ' + n,
+    merge: (n, r) => 'हा विद्यार्थी आधीच यादीत आहे: ' + n + (r ? ' (ज.नं. ' + r + ')' : '') + '.\nनवीन माहिती त्यात एकत्र करायची?\n(रिकामी माहिती जुनी माहिती पुसणार नाही.)',
+    merged:'माहिती एकत्र केली.', saved:'विद्यार्थी जतन केला.', deleted:'विद्यार्थी हटवला.', delQ: n => n + ' हा विद्यार्थी कायमचा हटवायचा?',
+    nextRegToast:'यादीतील सर्वात मोठा क्रमांक + १ भरला. रजिस्टरशी जुळतो का तपासा.',
+    lcMissQ: l => 'LC साठी ही माहिती बाकी आहे:\n' + l + '\n\nतरीही पुढे जायचे?',
+    reasons:[['पालकांच्या स्थलांतरामुळे'], ['पुढील शिक्षणासाठी दुसऱ्या शाळेत प्रवेश'], ['पालकांच्या विनंतीवरून'], ['वर्ग पूर्ण केला']],
+    pv:{ adm:'प्रवेश अर्ज', lc:'LC' },
+    langMsg:'तुम्ही मराठी भाषा निवडलेली आहे. सर्व फॉर्म व LC मराठीत दिसतील अथवा तयार होतील.',
+    langChange:'भाषा बदलल्यास आधी भरलेली निवड-यादीतील माहिती (धर्म, वर्ग, लिंग, मातृभाषा इ.) पुन्हा निवडावी लागेल. भाषा बदलायची?',
+    nat:'भारतीय', state:'महाराष्ट्र'
+  },
+  en: {
+    students:'Students', addAdm:'+ Admission form', addReg:'+ Register entry',
+    hint:'New student: Admission form. Older student (for LC): Register entry.',
+    search:'Search by name, PEN or General Register No.', fAll:'All', fReg:'Reg. No. pending', fLc:'LC details incomplete', fAdm:'Admission details pending', allClass:'All classes',
+    back:'← List', save:'Save', del:'Delete', printH:'Print (saves, then opens)', repAdm:'Admission form', repLc:'Leaving Certificate (LC)',
+    close:'← Back', tAdm:'New admission form', tReg:'Register entry (older student)', tEdit:'Student details',
+    secs:{ id:'Identity', stu:"Student's information", sch:'Academic information', lc:'Leaving / LC details', par:"Parent's information (admission form)" },
+    photo:"Student's photo", noPhoto:'No<br>photo', rmPhoto:'Remove photo',
+    idHint:'If PEN and General Register No. are not available at admission, leave them blank and fill them after the register entry.', nextReg:'Suggest next number',
+    pick:'Pick a reason (fills automatically)', nextLc:'Suggest next LC number',
+    none:'No students yet. Tap "+ Admission form" or "+ Register entry" above.', noMatch:'No student matches this search.',
+    reg:'Reg. No.', regP:'Reg. No. pending', penP:'PEN pending', lcTag:'LC', admTag:'Admission',
+    mLc:'Pending for LC:', mAdm:'Admission details pending:',
+    fill: l => 'Enter ' + l + '.', penBad:'PEN number is not valid.', aad12:"Student's Aadhaar must be 12 digits.", paad12:"Parent's Aadhaar must be 12 digits.",
+    mob10:'Mobile number must be 10 digits.', dobFut:'Date of birth cannot be in the future.',
+    penDup: n => 'This PEN belongs to another student: ' + n, regDup: n => 'This General Register No. belongs to another student: ' + n,
+    merge: (n, r) => 'This student is already in the list: ' + n + (r ? ' (Reg. No. ' + r + ')' : '') + '.\nMerge the new details into that record?\n(Blank fields will not erase existing details.)',
+    merged:'Details merged.', saved:'Student saved.', deleted:'Student deleted.', delQ: n => 'Delete ' + n + ' permanently?',
+    nextRegToast:'Filled highest number in the list + 1. Check it against your register.',
+    lcMissQ: l => 'These details are pending for the LC:\n' + l + '\n\nContinue anyway?',
+    reasons:[["Due to parents' migration"], ['Admitted to another school for further education'], ["On parents' request"], ['Completed the standard']],
+    pv:{ adm:'Admission form', lc:'LC' },
+    langMsg:'You have selected English. All forms and LCs will be shown and generated in English.',
+    langChange:'Changing the language means previously saved drop-down values (religion, class, gender, mother tongue, etc.) must be selected again. Change the language?',
+    nat:'Indian', state:'Maharashtra'
+  }
+};
+const t_ = () => T[LANG];
+
+const FDEF = [
+  { s:'id', k:'pen', l:['PEN क्रमांक','PEN No.'], x:20 },
+  { s:'id', k:'generalRegNo', l:['जनरल रजि. क्रमांक','General Register No.'], m:'numeric', x:8 },
+  { s:'id', k:'aadhaar', l:['विद्यार्थी आधार क्रमांक','Student Aadhaar No.'], m:'numeric', x:14 },
+  { s:'id', k:'admissionDate', l:['दाखल तारीख','Date of admission'], t:'date' },
+  { s:'id', k:'admClass', l:['प्रवेश दिलेला वर्ग','Class admitted'], t:'select', o:CL },
+  { s:'id', k:'academicYear', l:['शैक्षणिक वर्ष (उदा. 2026-27)','Academic year (e.g. 2026-27)'], x:9 },
+  { s:'stu', k:'surname', l:['आडनाव','Surname'], r:1 },
+  { s:'stu', k:'firstName', l:['विद्यार्थ्याचे नाव',"Student's name"], r:1 },
+  { s:'stu', k:'fatherName', l:['वडिलांचे नाव',"Father's name"], r:1 },
+  { s:'stu', k:'motherName', l:['आईचे नाव',"Mother's name"] },
+  { s:'stu', k:'gender', l:['लिंग','Gender'], t:'select', o:[['मुलगा','मुलगी'],['Male','Female']] },
+  { s:'stu', k:'dob', l:['जन्म तारीख','Date of birth'], t:'date', r:1 },
+  { s:'stu', k:'dobWords', l:['जन्म तारीख अक्षरी','Date of birth in words'], w:1 },
+  { s:'stu', k:'birthPlace', l:['जन्मस्थळ (गाव/शहर)','Place of birth (village/city)'] },
+  { s:'stu', k:'birthTaluka', l:['तालुका','Taluka'] },
+  { s:'stu', k:'birthDistrict', l:['जिल्हा','District'] },
+  { s:'stu', k:'birthState', l:['राज्य','State'] },
+  { s:'stu', k:'religion', l:['धर्म','Religion'], t:'select', o:[['हिंदू','मुस्लिम','बौद्ध','जैन','ख्रिश्चन','शीख','इतर'],['Hindu','Muslim','Buddhist','Jain','Christian','Sikh','Other']] },
+  { s:'stu', k:'caste', l:['जात','Caste'] },
+  { s:'stu', k:'subCaste', l:['पोटजात','Sub-caste'] },
+  { s:'stu', k:'category', l:['जात संवर्ग','Category'], t:'select', o:[['OPEN','SC','ST','VJ','NT-B','NT-C','NT-D','OBC','SBC','EWS'],['OPEN','SC','ST','VJ','NT-B','NT-C','NT-D','OBC','SBC','EWS']] },
+  { s:'stu', k:'motherTongue', l:['मातृभाषा','Mother tongue'], t:'select', o:[['मराठी','कन्नड','हिंदी','उर्दू','तेलुगू','इतर'],['Marathi','Kannada','Hindi','Urdu','Telugu','Other']] },
+  { s:'stu', k:'nationality', l:['राष्ट्रीयत्व','Nationality'] },
+  { s:'stu', k:'disability', l:['दिव्यांगत्व','Disability'], t:'select', o:[['नाही','आहे'],['No','Yes']] },
+  { s:'stu', k:'disabilityType', l:['दिव्यांगत्व प्रकार','Type of disability'] },
+  { s:'sch', k:'prevSchool', l:['यापूर्वीची शाळा (पहिलीपासून याच शाळेत असल्यास रिकामे ठेवा, "नवीन" छापले जाईल)','Previous school (leave blank if studied here since 1st; "New" will be printed)'], w:1 },
+  { s:'sch', k:'prevClass', l:['यापूर्वीची इयत्ता','Previous class'], t:'select', o:CL },
+  { s:'sch', k:'currentClass', l:['सध्याचा / शेवटचा वर्ग','Current / last class'], t:'select', o:CL },
+  { s:'sch', k:'sinceDate', l:['या वर्गात कधीपासून','In this class since'], t:'date' },
+  { s:'sch', k:'progress', l:['अभ्यासातील प्रगती','Progress'], t:'select', o:[['उत्तम','चांगली','समाधानकारक'],['Excellent','Good','Satisfactory']] },
+  { s:'sch', k:'conduct', l:['वर्तणूक','Conduct'], t:'select', o:[['उत्तम','चांगली','समाधानकारक'],['Excellent','Good','Satisfactory']] },
+  { s:'par', k:'fatherEdu', l:['वडिलांचे शिक्षण',"Father's education"] },
+  { s:'par', k:'motherEdu', l:['आईचे शिक्षण',"Mother's education"] },
+  { s:'par', k:'address', l:['संपूर्ण पत्ता','Full address'], t:'textarea', w:1 },
+  { s:'par', k:'mobile', l:['मोबाईल नंबर','Mobile No.'], m:'tel', x:10 },
+  { s:'par', k:'parentAadhaar', l:['पालकाचा आधार क्रमांक',"Parent's Aadhaar No."], m:'numeric', x:14 },
+  { s:'par', k:'bankAcc', l:['विद्यार्थी बँक खाते क्रमांक',"Student's bank A/C No."] },
+  { s:'par', k:'parentBankAcc', l:['पालकाचा बँक खाते क्रमांक',"Parent's bank A/C No."] },
+  { s:'par', k:'ifsc', l:['IFSC Code','IFSC Code'], x:11 },
+  { s:'lc', k:'bookNo', l:['बुक नंबर','Book No.'], m:'numeric', x:6 },
+  { s:'lc', k:'lcSerial', l:['LC क्रमांक / Serial No','LC No. / Serial No.'], m:'numeric', x:8 },
+  { s:'lc', k:'leaveDate', l:['शाळा सोडल्याचा दिनांक','Date of leaving school'], t:'date' },
+  { s:'lc', k:'lcDate', l:['दाखल्याचा दिनांक','Certificate date'], t:'date' },
+  { s:'lc', k:'leaveReason', l:['शाळा सोडल्याचे कारण','Reason of leaving school'], w:1 },
+  { s:'lc', k:'remarks', l:['शेरा (रिकामे ठेवल्यास "खाडाखोड नाही" छापले जाईल)','Remarks (if blank, the "no alteration" sentence is printed)'], w:1 }
 ];
-const FIELDS = [
-  { s:'id', k:'pen', l:'PEN क्रमांक', x:20 },
-  { s:'id', k:'generalRegNo', l:'जनरल रजि. क्रमांक', m:'numeric', x:8 },
-  { s:'id', k:'aadhaar', l:'विद्यार्थी आधार क्रमांक', m:'numeric', x:14 },
-  { s:'id', k:'admissionDate', l:'दाखल तारीख', t:'date' },
-  { s:'id', k:'admClass', l:'प्रवेश दिलेला वर्ग', t:'select', o:CLASSES },
-  { s:'id', k:'academicYear', l:'शैक्षणिक वर्ष (उदा. 2026-27)', x:9 },
-  { s:'stu', k:'surname', l:'आडनाव', r:1 },
-  { s:'stu', k:'firstName', l:'विद्यार्थ्याचे नाव', r:1 },
-  { s:'stu', k:'fatherName', l:'वडिलांचे नाव', r:1 },
-  { s:'stu', k:'motherName', l:'आईचे नाव' },
-  { s:'stu', k:'gender', l:'लिंग', t:'select', o:['मुलगा','मुलगी'] },
-  { s:'stu', k:'dob', l:'जन्म तारीख', t:'date', r:1 },
-  { s:'stu', k:'dobWords', l:'जन्म तारीख अक्षरी (मराठी)', w:1 },
-  { s:'stu', k:'dobWordsEn', l:'Date of birth in words (English)', w:1 },
-  { s:'stu', k:'birthPlace', l:'जन्मस्थळ (गाव/शहर)' },
-  { s:'stu', k:'birthTaluka', l:'तालुका' },
-  { s:'stu', k:'birthDistrict', l:'जिल्हा' },
-  { s:'stu', k:'birthState', l:'राज्य' },
-  { s:'stu', k:'religion', l:'धर्म', t:'select', o:['हिंदू','मुस्लिम','बौद्ध','जैन','ख्रिश्चन','शीख','इतर'] },
-  { s:'stu', k:'caste', l:'जात' },
-  { s:'stu', k:'subCaste', l:'पोटजात' },
-  { s:'stu', k:'category', l:'जात संवर्ग', t:'select', o:['OPEN','SC','ST','VJ','NT-B','NT-C','NT-D','OBC','SBC','EWS'] },
-  { s:'stu', k:'motherTongue', l:'मातृभाषा', t:'select', o:['मराठी','कन्नड','हिंदी','उर्दू','तेलुगू','इतर'] },
-  { s:'stu', k:'nationality', l:'राष्ट्रीयत्व' },
-  { s:'stu', k:'disability', l:'दिव्यांगत्व', t:'select', o:['नाही','आहे'] },
-  { s:'stu', k:'disabilityType', l:'दिव्यांगत्व प्रकार' },
-  { s:'en', k:'surnameEn', l:'Surname' },
-  { s:'en', k:'firstNameEn', l:'Student name' },
-  { s:'en', k:'fatherNameEn', l:"Father's name" },
-  { s:'en', k:'motherNameEn', l:"Mother's name" },
-  { s:'en', k:'casteEn', l:'Caste (English)' },
-  { s:'en', k:'birthPlaceEn', l:'Place of birth (place, taluka, district, state, country)', w:1 },
-  { s:'sch', k:'prevSchool', l:'यापूर्वीची शाळा' },
-  { s:'sch', k:'prevClass', l:'यापूर्वीची इयत्ता', t:'select', o:CLASSES },
-  { s:'sch', k:'currentClass', l:'सध्याचा / शेवटचा वर्ग', t:'select', o:CLASSES },
-  { s:'sch', k:'sinceDate', l:'या वर्गात कधीपासून', t:'date' },
-  { s:'sch', k:'progress', l:'अभ्यासातील प्रगती', t:'select', o:['उत्तम','चांगली','समाधानकारक'] },
-  { s:'sch', k:'conduct', l:'वर्तणूक', t:'select', o:['उत्तम','चांगली','समाधानकारक'] },
-  { s:'par', k:'fatherEdu', l:'वडिलांचे शिक्षण' },
-  { s:'par', k:'motherEdu', l:'आईचे शिक्षण' },
-  { s:'par', k:'address', l:'संपूर्ण पत्ता', t:'textarea', w:1 },
-  { s:'par', k:'mobile', l:'मोबाईल नंबर', m:'tel', x:10 },
-  { s:'par', k:'parentAadhaar', l:'पालकाचा आधार क्रमांक', m:'numeric', x:14 },
-  { s:'par', k:'bankAcc', l:'विद्यार्थी बँक खाते क्रमांक' },
-  { s:'par', k:'parentBankAcc', l:'पालकाचा बँक खाते क्रमांक' },
-  { s:'par', k:'ifsc', l:'IFSC Code', x:11 },
-  { s:'lc', k:'bookNo', l:'बुक नंबर', m:'numeric', x:6 },
-  { s:'lc', k:'lcSerial', l:'LC क्रमांक / Serial No', m:'numeric', x:8 },
-  { s:'lc', k:'leaveDate', l:'शाळा सोडल्याचा दिनांक', t:'date' },
-  { s:'lc', k:'lcDate', l:'दाखल्याचा दिनांक', t:'date' },
-  { s:'lc', k:'leaveReason', l:'शाळा सोडल्याचे कारण (मराठी)', w:1 },
-  { s:'lc', k:'leaveReasonEn', l:'Reason of leaving (English)', w:1 },
-  { s:'lc', k:'remarks', l:'शेरा (रिकामे ठेवल्यास "खाडाखोड नाही" छापले जाईल)', w:1 }
-];
-const FL = Object.fromEntries(FIELDS.map(f => [f.k, f.l]));
-const LC_MR = ['generalRegNo','surname','firstName','fatherName','motherName','dob','birthPlace','birthDistrict','religion','caste','motherTongue','admissionDate','admClass'];
-const LC_EN = ['surnameEn','firstNameEn','fatherNameEn','motherNameEn','casteEn','birthPlaceEn'];
+const SEC_IDS = ['id', 'stu', 'sch', 'lc', 'par'];
+const LC_REQ = ['generalRegNo','surname','firstName','fatherName','motherName','dob','birthPlace','birthDistrict','religion','caste','motherTongue','admissionDate','admClass'];
+const LCX = LC_REQ.concat(['currentClass','leaveDate','leaveReason']);
 const ADM = ['address','mobile','fatherEdu','motherEdu'];
 const miss = (s, keys) => keys.filter(k => !String(s[k] ?? '').trim());
 const nm = s => [s.firstName, s.fatherName, s.surname].filter(Boolean).join(' ');
 const fmtD = iso => iso ? iso.split('-').reverse().join('-') : '';
 
 let students = {}, stLoaded = false, stFilter = 'all', editingId = null, sfMode = 'adm', sfPhoto = null, sfPhotoDirty = false;
+
+function setLang(l) {
+  LANG = l === 'en' ? 'en' : 'mr';
+  FIELDS = FDEF.map(d => ({ s:d.s, k:d.k, l:d.l[I()], t:d.t, m:d.m, x:d.x, w:d.w, r:d.r, o:d.o ? d.o[I()] : null }));
+  FL = Object.fromEntries(FIELDS.map(f => [f.k, f.l]));
+  editingId = null; $('st-form').classList.add('hide'); $('st-list').classList.remove('hide');
+  buildForm(); applyLang(); showLangMsg('pf-lang-msg', LANG);
+  if (stLoaded) renderStudents();
+}
+function showLangMsg(id, l, tt) {
+  const m = T[l].langMsg, el = $(id);
+  if (el) { el.textContent = m; el.classList.remove('hide'); }
+  if (tt) toast(m);
+}
+function applyLang() {
+  const t = t_();
+  $('st-h').textContent = t.students; $('b-add-adm').textContent = t.addAdm; $('b-add-reg').textContent = t.addReg;
+  $('st-hint').textContent = t.hint; $('st-q').placeholder = t.search;
+  document.querySelectorAll('#st-chips button').forEach(b => { b.textContent = t['f' + b.dataset.f[0].toUpperCase() + b.dataset.f.slice(1)]; });
+  $('sf-back').textContent = t.back; $('sf-save').textContent = t.save; $('sf-del').textContent = t.del;
+  $('sf-rep-h').textContent = t.printH; $('sf-rep-adm').textContent = t.repAdm; $('sf-rep-lc').textContent = t.repLc;
+  $('pv-close').textContent = t.close;
+  document.querySelector('#nav [data-tab="students"]').textContent = t.students;
+}
 
 function fieldHTML(f) {
   const id = 'f-' + f.k; let inp;
@@ -816,28 +894,23 @@ function fieldHTML(f) {
   else inp = '<input id="' + id + '" type="' + (f.t || 'text') + '"' + (f.m ? ' inputmode="' + f.m + '"' : '') + (f.x ? ' maxlength="' + f.x + '"' : '') + '>';
   return '<div' + (f.w ? ' class="full"' : '') + '><label for="' + id + '">' + esc(f.l) + (f.r ? ' *' : '') + '</label>' + inp + '</div>';
 }
-const REASONS = [['पालकांच्या स्थलांतरामुळे', "Due to parents' migration"], ['पुढील शिक्षणासाठी दुसऱ्या शाळेत प्रवेश', 'Admitted to another school for further education'],
-  ['पालकांच्या विनंतीवरून', "On parents' request"], ['वर्ग पूर्ण केला', 'Completed the standard']];
-const LC_EXTRA = '<div class="grid"><div><label for="sf-reason-pick">कारण निवडा (दोन्ही भाषेत आपोआप भरेल)</label><select id="sf-reason-pick"><option value=""></option>' +
-  REASONS.map((r, i) => '<option value="' + i + '">' + esc(r[0]) + '</option>').join('') + '</select></div>' +
-  '<div><label>&nbsp;</label><button class="btn alt sm" id="sf-nextlc" type="button">पुढचा LC क्रमांक सुचवा</button></div></div>';
-const ID_EXTRA = '<div class="photo"><img id="sf-photo" class="hide" alt="विद्यार्थ्याचा फोटो"><div id="sf-photo-ph" class="ph">फोटो<br>नाही</div>' +
-  '<div><label for="sf-photo-in">विद्यार्थ्याचा फोटो</label><input id="sf-photo-in" type="file" accept="image/*">' +
-  '<button class="btn alt sm" id="sf-photo-del" type="button" style="margin-top:.4rem">फोटो काढून टाका</button></div></div>' +
-  '<p class="hint">प्रवेशाच्या वेळी PEN व जनरल रजि. क्रमांक नसेल तर रिकामे ठेवा. रजिस्टरमध्ये नोंद केल्यावर नंतर भरा. ' +
-  '<button class="link" id="sf-nextreg" type="button" style="margin:0">पुढचा क्रमांक सुचवा</button></p>';
 function buildForm() {
-  $('sf-secs').innerHTML = SECS.map(s => '<div class="panel" data-sec="' + s.id + '"><h3>' + esc(s.t) + '</h3>' + (s.id === 'id' ? ID_EXTRA : s.id === 'lc' ? LC_EXTRA : '') +
-    '<div class="grid">' + FIELDS.filter(f => f.s === s.id).map(fieldHTML).join('') + '</div></div>').join('');
-  $('sf-secs').addEventListener('input', e => {
-    if (e.target.id !== 'f-dob') return;
-    const [a, b] = dobWords(e.target.value); $('f-dobWords').value = a; $('f-dobWordsEn').value = b;
-  });
+  const t = t_();
+  const idExtra = '<div class="photo"><img id="sf-photo" class="hide" alt=""><div id="sf-photo-ph" class="ph">' + t.noPhoto + '</div>' +
+    '<div><label for="sf-photo-in">' + esc(t.photo) + '</label><input id="sf-photo-in" type="file" accept="image/*">' +
+    '<button class="btn alt sm" id="sf-photo-del" type="button" style="margin-top:.4rem">' + esc(t.rmPhoto) + '</button></div></div>' +
+    '<p class="hint">' + esc(t.idHint) + ' <button class="link" id="sf-nextreg" type="button" style="margin:0">' + esc(t.nextReg) + '</button></p>';
+  const lcExtra = '<div class="grid"><div><label for="sf-reason-pick">' + esc(t.pick) + '</label><select id="sf-reason-pick"><option value=""></option>' +
+    t.reasons.map((r, i) => '<option value="' + i + '">' + esc(r[0]) + '</option>').join('') + '</select></div>' +
+    '<div><label>&nbsp;</label><button class="btn alt sm" id="sf-nextlc" type="button">' + esc(t.nextLc) + '</button></div></div>';
+  $('sf-secs').innerHTML = SEC_IDS.map(id => '<div class="panel" data-sec="' + id + '"><h3>' + esc(t.secs[id]) + '</h3>' +
+    (id === 'id' ? idExtra : id === 'lc' ? lcExtra : '') + '<div class="grid">' + FIELDS.filter(f => f.s === id).map(fieldHTML).join('') + '</div></div>').join('');
   $('sf-nextreg').onclick = () => {
-    const mx = Math.max(0, ...Object.values(students).map(s => parseInt(s.generalRegNo) || 0));
-    $('f-generalRegNo').value = String(mx + 1);
-    toast('यादीतील सर्वात मोठा क्रमांक + १ भरला. रजिस्टरशी जुळतो का तपासा.');
+    $('f-generalRegNo').value = String(Math.max(0, ...Object.values(students).map(s => parseInt(s.generalRegNo) || 0)) + 1);
+    toast(t_().nextRegToast);
   };
+  $('sf-reason-pick').onchange = e => { const r = t_().reasons[e.target.value]; if (r) $('f-leaveReason').value = r[0]; };
+  $('sf-nextlc').onclick = () => { $('f-lcSerial').value = nextLc(); };
   $('sf-photo-in').onchange = e => {
     const f = e.target.files[0]; if (!f) return;
     const r = new FileReader();
@@ -853,34 +926,39 @@ function buildForm() {
     };
     r.readAsDataURL(f);
   };
-  $('sf-reason-pick').onchange = e => { const r = REASONS[e.target.value]; if (r) { $('f-leaveReason').value = r[0]; $('f-leaveReasonEn').value = r[1]; } };
-  $('sf-nextlc').onclick = () => { $('f-lcSerial').value = nextLc(); };
   $('sf-photo-del').onclick = () => { sfPhoto = null; sfPhotoDirty = true; $('sf-photo-in').value = ''; showPhoto(null); };
 }
+$('sf-secs').addEventListener('input', e => { if (e.target.id === 'f-dob') $('f-dobWords').value = dobWords(e.target.value)[I()]; });
 function showPhoto(u) {
   const i = $('sf-photo'); i.classList.toggle('hide', !u); $('sf-photo-ph').classList.toggle('hide', !!u); if (u) i.src = u;
 }
-buildForm();
+function applyMode() {
+  document.querySelector('[data-sec="par"]').classList.toggle('hide', sfMode === 'reg');
+  document.querySelector('[data-sec="lc"]').classList.toggle('hide', sfMode !== 'edit');
+  $('sf-rep-lc').classList.toggle('hide', sfMode !== 'edit');
+}
+const nextLc = () => String(Math.max(0, ...Object.values(students).map(s => parseInt(s.lcSerial) || 0)) + 1);
+const todayISO = () => new Date().toLocaleDateString('en-CA');
 
 function openForm(mode, id) {
+  const t = t_();
   sfMode = mode; editingId = id || null;
   const s = id ? students[id] : {}, p = (school && school.profile) || {};
-  const def = id ? {} : { nationality: 'भारतीय', birthState: p.state || 'महाराष्ट्र', birthTaluka: p.taluka || '', birthDistrict: p.district || '' };
+  const def = id ? {} : { nationality: t.nat, birthState: p.state || t.state, birthTaluka: p.taluka || '', birthDistrict: p.district || '' };
   FIELDS.forEach(f => { $('f-' + f.k).value = s[f.k] ?? def[f.k] ?? ''; });
   sfPhoto = null; sfPhotoDirty = false; showPhoto(null); $('sf-photo-in').value = '';
   if (id && s.hasPhoto) getDoc(doc(db, 'schools', me.schoolId, 'photos', id)).then(d => {
     if (editingId === id && !sfPhotoDirty && d.exists() && d.data().data) { sfPhoto = d.data().data; showPhoto(sfPhoto); }
   }).catch(() => {});
-  document.querySelector('label[for="f-generalRegNo"]').textContent = 'जनरल रजि. क्रमांक' + (mode === 'reg' ? ' *' : '');
-  $('sf-title').textContent = mode === 'adm' ? 'नवीन प्रवेश फॉर्म' : mode === 'reg' ? 'रजिस्टर एंट्री (जुना विद्यार्थी)' : nm(s) || 'विद्यार्थी माहिती';
+  document.querySelector('label[for="f-generalRegNo"]').textContent = FL.generalRegNo + (mode === 'reg' ? ' *' : '');
+  $('sf-title').textContent = mode === 'adm' ? t.tAdm : mode === 'reg' ? t.tReg : nm(s) || t.tEdit;
   applyMode();
   $('sf-del').classList.toggle('hide', !(id && me.role === 'admin'));
   const m = [];
   if (id) {
-    const a = miss(s, LC_MR), b = miss(s, LC_EN), c = miss(s, ADM);
-    if (a.length) m.push('<b>LC मराठी साठी बाकी:</b> ' + a.map(k => FL[k]).join(', '));
-    if (b.length) m.push('<b>LC English साठी बाकी:</b> ' + b.map(k => FL[k]).join(', '));
-    if (c.length) m.push('<b>प्रवेश माहिती बाकी:</b> ' + c.map(k => FL[k]).join(', '));
+    const a = miss(s, LC_REQ), c = miss(s, ADM);
+    if (a.length) m.push('<b>' + esc(t.mLc) + '</b> ' + a.map(k => esc(FL[k])).join(', '));
+    if (c.length) m.push('<b>' + esc(t.mAdm) + '</b> ' + c.map(k => esc(FL[k])).join(', '));
   }
   $('sf-missing').innerHTML = m.join('<br>'); $('sf-missing').classList.toggle('hide', !m.length);
   $('st-list').classList.add('hide'); $('st-form').classList.remove('hide'); window.scrollTo(0, 0);
@@ -894,30 +972,31 @@ async function loadStudents(force) {
   stLoaded = true; renderStudents();
 }
 function renderStudents() {
-  const all = Object.values(students);
+  const t = t_(), all = Object.values(students);
   $('d-stu').textContent = all.length; $('d-lc').textContent = all.filter(s => s.lcIssued).length;
   const cls = [...new Set(all.map(s => s.currentClass).filter(Boolean))];
   const sel = $('st-class'), cur = sel.value;
-  sel.innerHTML = '<option value="">सर्व वर्ग</option>' + CLASSES.filter(c => cls.includes(c)).map(c => '<option>' + c + '</option>').join('');
+  sel.innerHTML = '<option value="">' + esc(t.allClass) + '</option>' + CL[I()].filter(c => cls.includes(c)).map(c => '<option>' + c + '</option>').join('');
   sel.value = cur;
   const q = $('st-q').value.trim().toLowerCase();
-  let rows = all.filter(s => {
-    if (q && !(nm(s) + ' ' + (s.surname || '') + ' ' + (s.pen || '') + ' ' + (s.generalRegNo || '')).toLowerCase().includes(q)) return false;
+  const rows = all.filter(s => {
+    if (q && !(nm(s) + ' ' + (s.pen || '') + ' ' + (s.generalRegNo || '')).toLowerCase().includes(q)) return false;
     if (sel.value && s.currentClass !== sel.value) return false;
     if (stFilter === 'reg') return !s.generalRegNo;
-    if (stFilter === 'lc') return miss(s, LC_MR).length > 0;
+    if (stFilter === 'lc') return miss(s, LC_REQ).length > 0;
     if (stFilter === 'adm') return miss(s, ADM).length > 0;
     return true;
   }).sort((a, b) => (parseInt(a.generalRegNo) || 1e9) - (parseInt(b.generalRegNo) || 1e9));
   $('st-count').textContent = '(' + rows.length + ' / ' + all.length + ')';
   $('st-rows').innerHTML = rows.length ? rows.map(s => {
-    const a = miss(s, LC_MR).length, b = miss(s, LC_EN).length, c = miss(s, ADM).length;
-    const tag = (n, t) => '<span class="tag ' + (n ? 'off' : 'ok') + '">' + t + (n ? ' ⚠' : ' ✓') + '</span>';
+    const a = miss(s, LC_REQ).length, c = miss(s, ADM).length;
+    const tag = (n, x) => '<span class="tag ' + (n ? 'off' : 'ok') + '">' + x + (n ? ' ⚠' : ' ✓') + '</span>';
     return '<button class="srow" type="button" data-id="' + s.id + '"><div><b>' + esc(nm(s)) + '</b>' +
-      '<div class="meta">' + (s.generalRegNo ? '<span>ज.नं. ' + esc(s.generalRegNo) + '</span>' : '<span>ज.नं. बाकी</span>') + (s.pen ? '<span>PEN ' + esc(s.pen) + '</span>' : '<span>PEN बाकी</span>') +
+      '<div class="meta">' + (s.generalRegNo ? '<span>' + t.reg + ' ' + esc(s.generalRegNo) + '</span>' : '<span>' + t.regP + '</span>') +
+      (s.pen ? '<span>PEN ' + esc(s.pen) + '</span>' : '<span>' + t.penP + '</span>') +
       (s.currentClass ? '<span>' + esc(s.currentClass) + '</span>' : '') + '</div></div>' +
-      '<div class="tags">' + tag(a, 'LC म') + tag(b, 'LC E') + tag(c, 'प्रवेश') + '</div></button>';
-  }).join('') : '<p class="hint">' + (all.length ? 'या शोधासाठी विद्यार्थी नाही.' : 'अजून विद्यार्थी नाहीत. वर "+ प्रवेश फॉर्म" किंवा "+ रजिस्टर एंट्री" दाबा.') + '</p>';
+      '<div class="tags">' + tag(a, t.lcTag) + tag(c, t.admTag) + '</div></button>';
+  }).join('') : '<p class="hint">' + esc(all.length ? t.noMatch : t.none) + '</p>';
 }
 function collect() {
   const v = {}; FIELDS.forEach(f => { v[f.k] = $('f-' + f.k).value.trim(); });
@@ -925,13 +1004,13 @@ function collect() {
   return v;
 }
 async function saveStudent(opts = {}) {
-  const v = collect();
-  for (const k of ['surname', 'firstName', 'fatherName', 'dob'].concat(sfMode === 'reg' ? ['generalRegNo'] : [])) if (!v[k]) return toast(FL[k] + ' भरा.', true);
-  if (v.pen && !/^[A-Za-z0-9]{6,20}$/.test(v.pen)) return toast('PEN क्रमांक बरोबर नाही.', true);
-  if (v.aadhaar && v.aadhaar.length !== 12) return toast('विद्यार्थ्याचा आधार १२ अंकी असावा.', true);
-  if (v.parentAadhaar && v.parentAadhaar.length !== 12) return toast('पालकाचा आधार १२ अंकी असावा.', true);
-  if (v.mobile && !/^\d{10}$/.test(v.mobile)) return toast('मोबाईल नंबर १० अंकी असावा.', true);
-  if (new Date(v.dob) > new Date()) return toast('जन्म तारीख भविष्यातील असू शकत नाही.', true);
+  const t = t_(), v = collect();
+  for (const k of ['surname', 'firstName', 'fatherName', 'dob'].concat(sfMode === 'reg' ? ['generalRegNo'] : [])) if (!v[k]) return toast(t.fill(FL[k]), true);
+  if (v.pen && !/^[A-Za-z0-9]{6,20}$/.test(v.pen)) return toast(t.penBad, true);
+  if (v.aadhaar && v.aadhaar.length !== 12) return toast(t.aad12, true);
+  if (v.parentAadhaar && v.parentAadhaar.length !== 12) return toast(t.paad12, true);
+  if (v.mobile && !/^\d{10}$/.test(v.mobile)) return toast(t.mob10, true);
+  if (new Date(v.dob) > new Date()) return toast(t.dobFut, true);
   const others = Object.values(students).filter(s => s.id !== editingId);
   const nk = s => [s.surname, s.firstName, s.fatherName].map(x => (x || '').replace(/\s+/g, '').toLowerCase()).join('|') + '|' + (s.dob || '');
   const byPen = v.pen && others.find(s => s.pen === v.pen);
@@ -939,14 +1018,12 @@ async function saveStudent(opts = {}) {
   const byName = others.find(s => nk(s) === nk(v));
   let id = editingId, merge = false;
   if (editingId) {
-    if (byPen) return toast('हा PEN दुसऱ्या विद्यार्थ्याकडे आहे: ' + nm(byPen), true);
-    if (byReg) return toast('हा जनरल रजि. नं. दुसऱ्या विद्यार्थ्याकडे आहे: ' + nm(byReg), true);
+    if (byPen) return toast(t.penDup(nm(byPen)), true);
+    if (byReg) return toast(t.regDup(nm(byReg)), true);
   } else {
     const m = byPen || byReg || byName;
-    if (m) {
-      if (!confirm('हा विद्यार्थी आधीच यादीत आहे: ' + nm(m) + (m.generalRegNo ? ' (ज.नं. ' + m.generalRegNo + ')' : '') + '.\nनवीन माहिती त्यात एकत्र करायची?\n(रिकामी माहिती जुनी माहिती पुसणार नाही.)')) return;
-      id = m.id; merge = true;
-    } else id = doc(collection(db, 'schools', me.schoolId, 'students')).id;
+    if (m) { if (!confirm(t.merge(nm(m), m.generalRegNo))) return; id = m.id; merge = true; }
+    else id = doc(collection(db, 'schools', me.schoolId, 'students')).id;
   }
   const data = { ...v };
   if (merge) Object.keys(data).forEach(k => { if (data[k] === '') delete data[k]; });
@@ -959,7 +1036,7 @@ async function saveStudent(opts = {}) {
   await setDoc(ref, data, { merge: true });
   if (sfPhotoDirty) await setDoc(doc(db, 'schools', me.schoolId, 'photos', id), { data: sfPhoto || '', updatedAt: serverTimestamp() });
   students[id] = { id, ...(await getDoc(ref)).data() };
-  toast(merge ? 'माहिती एकत्र केली.' : 'विद्यार्थी जतन केला.');
+  toast(merge ? t.merged : t.saved);
   if (opts.stay) { editingId = id; sfMode = 'edit'; sfPhotoDirty = false; applyMode(); return id; }
   backToList();
   return id;
@@ -971,10 +1048,10 @@ $('sf-back').onclick = backToList;
 $('sf-save').onclick = e => busy(e.target, saveStudent);
 $('sf-del').onclick = e => busy(e.target, async () => {
   const s = students[editingId];
-  if (!s || !confirm(nm(s) + ' हा विद्यार्थी कायमचा हटवायचा?')) return;
+  if (!s || !confirm(t_().delQ(nm(s)))) return;
   await deleteDoc(doc(db, 'schools', me.schoolId, 'students', editingId));
   await deleteDoc(doc(db, 'schools', me.schoolId, 'photos', editingId)).catch(() => {});
-  delete students[editingId]; toast('विद्यार्थी हटवला.'); backToList();
+  delete students[editingId]; toast(t_().deleted); backToList();
 });
 $('st-q').oninput = renderStudents;
 $('st-class').onchange = renderStudents;
@@ -985,155 +1062,156 @@ $('st-chips').onclick = e => {
   renderStudents();
 };
 $('st-rows').onclick = e => { const b = e.target.closest('.srow'); if (b) openForm('edit', b.dataset.id); };
+$('pf-lang').onchange = () => showLangMsg('pf-lang-msg', $('pf-lang').value, true);
+$('r-lang').onchange = () => showLangMsg('r-lang-msg', $('r-lang').value, true);
 function resetStudents() {
   students = {}; stLoaded = false; editingId = null; stFilter = 'all'; sfPhoto = null; sfPhotoDirty = false; showPhoto(null);
-  $('st-rows').innerHTML = ''; $('st-count').textContent = ''; $('d-stu').textContent = '0'; $('d-lc').textContent = '0'; $('v-print').classList.add('hide'); curRep = null;
-  $('st-form').classList.add('hide'); $('st-list').classList.remove('hide');
+  $('st-rows').innerHTML = ''; $('st-count').textContent = ''; $('d-stu').textContent = '0'; $('d-lc').textContent = '0';
+  $('v-print').classList.add('hide'); curRep = null;
+  $('r-lang').value = 'mr'; $('r-lang-msg').classList.add('hide');
+  setLang('mr'); $('pf-lang-msg').classList.add('hide');
   document.querySelectorAll('#st-chips button').forEach(x => x.classList.toggle('on', x.dataset.f === 'all'));
 }
 
-/* ---------- reports: admission form, LC Marathi, LC English ---------- */
-const MCLS = { 'पहिली':'१ ली','दुसरी':'२ री','तिसरी':'३ री','चौथी':'४ थी','पाचवी':'५ वी','सहावी':'६ वी','सातवी':'७ वी','आठवी':'८ वी' };
-const ECLS = { 'पहिली':'1st','दुसरी':'2nd','तिसरी':'3rd','चौथी':'4th','पाचवी':'5th','सहावी':'6th','सातवी':'7th','आठवी':'8th' };
-const EGR = { 'उत्तम':'Excellent','चांगली':'Good','समाधानकारक':'Satisfactory' };
-const EREL = { 'हिंदू':'Hindu','मुस्लिम':'Muslim','बौद्ध':'Buddhist','जैन':'Jain','ख्रिश्चन':'Christian','शीख':'Sikh','इतर':'Other' };
-const ETONG = { 'मराठी':'Marathi','कन्नड':'Kannada','हिंदी':'Hindi','उर्दू':'Urdu','तेलुगू':'Telugu','इतर':'Other' };
+/* ---------- reports: admission form, LC (document language of the school) ---------- */
 const fmtAad = x => String(x || '').replace(/(\d{4})(?=\d)/g, '$1 ');
-const todayISO = () => new Date().toLocaleDateString('en-CA');
-const nextLc = () => String(Math.max(0, ...Object.values(students).map(s => parseInt(s.lcSerial) || 0)) + 1);
 let curRep = null;
-
 function boxes(str, n) { return '<span class="boxes">' + Array.from({ length: n }, (_, i) => '<i>' + esc((str || '')[i] || '') + '</i>').join('') + '</span>'; }
 function logoImg(p) { return p.logo ? '<img src="' + p.logo + '" alt="">' : ''; }
 const dash = v => esc(v || '');
 
 function reportLcMr(s, p) {
-  const dob = dobWords(s.dob), since = dobWords(s.sinceDate);
-  const T = (l, v) => '<tr><th>' + l + '</th><td colspan="2">' + dash(v) + '</td></tr>';
+  const since = dobWords(s.sinceDate);
+  const T3 = (l, v) => '<tr><th>' + l + '</th><td colspan="2">' + dash(v) + '</td></tr>';
   const D = (l, a, b) => '<tr><th rowspan="2">' + l + '</th><td class="sb">अंकी :</td><td>' + dash(a) + '</td></tr><tr><td class="sb">अक्षरी :</td><td>' + dash(b) + '</td></tr>';
-  const place = 'गाव/शहर: ' + (s.birthPlace || '') + '&nbsp;&nbsp; तालुका: ' + (s.birthTaluka || '') + '&nbsp;&nbsp; जिल्हा: ' + (s.birthDistrict || '') + '&nbsp;&nbsp; राज्य: ' + (s.birthState || '');
+  const place = 'गाव/शहर: ' + esc(s.birthPlace || '') + '&nbsp;&nbsp; तालुका: ' + esc(s.birthTaluka || '') + '&nbsp;&nbsp; जिल्हा: ' + esc(s.birthDistrict || '') + '&nbsp;&nbsp; राज्य: ' + esc(s.birthState || '');
   const cls = s.currentClass || '';
+  const prev = s.prevSchool ? s.prevSchool + (s.prevClass ? ', इयत्ता- ' + mcls(s.prevClass) : '') : 'नवीन';
   return '<div class="hd"><div class="lg">' + logoImg(p) + '</div><div class="hc"><div class="sn">' + dash(p.name) + '</div><div class="ss">ता. ' + dash(p.taluka) + ' &nbsp;जि. ' + dash(p.district) + '</div></div></div>' +
     '<div class="mt"><div>फोन नंबर : ' + dash(p.phone) + '<br>UDISE CODE : ' + dash(p.udise) + '<br>RTE मान्यता क्र. : ' + (dash(p.rte) || '---') + '</div>' +
     '<div>ई - मेल : ' + dash(p.email) + '<br>जनरल रजि. नंबर : ' + dash(s.generalRegNo) + ' &nbsp; बुक नंबर- ' + dash(s.bookNo) + '<br>Serial No : ' + dash(s.lcSerial) + '</div></div>' +
     '<div class="pill">शाळा सोडल्याचे प्रमाणपत्र</div>' +
     '<div class="ids"><span>स्टुडंट आय.डी : ' + dash(s.pen) + '</span><span>आधार क्रमांक : ' + dash(fmtAad(s.aadhaar)) + '</span></div>' +
     '<table><colgroup><col style="width:34%"><col style="width:10%"><col></colgroup>' +
-    T('विद्यार्थ्याचे संपूर्ण नाव', nm(s)) + T('आईचे नाव', s.motherName) + T('मातृभाषा', s.motherTongue) + T('राष्ट्रीयत्व', s.nationality || 'भारतीय') +
-    T('धर्म', s.religion) + T('जात', [s.caste, s.subCaste].filter(Boolean).join(' / ')) + T('जन्मस्थळ', '').replace('<td colspan="2"></td>', '<td colspan="2">' + place + '</td>') +
-    D('जन्म दिनांक', fmtD(s.dob), s.dobWords || dob[0]) +
-    T('यापूर्वीची शाळा व इयत्ता', (s.prevSchool || '') + (s.prevClass ? ', इयत्ता- ' + (MCLS[s.prevClass] || s.prevClass) : '')) +
-    T('या शाळेत प्रवेश घेतल्याचा दिनांक', fmtD(s.admissionDate)) + T('प्रवेश घेतल्याचा वर्ग/ इयत्ता', MCLS[s.admClass] || s.admClass) +
-    T('अभ्यासातील प्रगती', s.progress) + T('वर्तणूक', s.conduct) + T('शाळा सोडल्याचा दिनांक', fmtD(s.leaveDate)) +
-    D('कोणत्या वर्गात शिकत होता व केंव्हापासून', (MCLS[cls] || cls) + (s.sinceDate ? ', दि. ' + fmtD(s.sinceDate) + ' पासून' : ''), (cls || '') + (s.sinceDate ? ', ' + since[0] + ' पासून' : '')) +
-    T('शाळा सोडल्याचे कारण', s.leaveReason) +
-    T('शेरा', s.remarks || 'या दाखल्यात कोणतीही खाडाखोड किंवा फेरफार केलेली नाही.') + '</table>' +
+    T3('विद्यार्थ्याचे संपूर्ण नाव', nm(s)) + T3('आईचे नाव', s.motherName) + T3('मातृभाषा', s.motherTongue) + T3('राष्ट्रीयत्व', s.nationality || 'भारतीय') +
+    T3('धर्म', s.religion) + T3('जात', [s.caste, s.subCaste].filter(Boolean).join(' / ')) +
+    '<tr><th>जन्मस्थळ</th><td colspan="2">' + place + '</td></tr>' +
+    D('जन्म दिनांक', fmtD(s.dob), s.dobWords || dobWords(s.dob)[0]) +
+    T3('यापूर्वीची शाळा व इयत्ता', prev) +
+    T3('या शाळेत प्रवेश घेतल्याचा दिनांक', fmtD(s.admissionDate)) + T3('प्रवेश घेतल्याचा वर्ग/ इयत्ता', mcls(s.admClass)) +
+    T3('अभ्यासातील प्रगती', s.progress) + T3('वर्तणूक', s.conduct) + T3('शाळा सोडल्याचा दिनांक', fmtD(s.leaveDate)) +
+    D('कोणत्या वर्गात शिकत होता व केंव्हापासून', mcls(cls) + (s.sinceDate ? ', दि. ' + fmtD(s.sinceDate) + ' पासून' : ''), cls + (s.sinceDate ? ', ' + since[0] + ' पासून' : '')) +
+    T3('शाळा सोडल्याचे कारण', s.leaveReason) +
+    T3('शेरा', s.remarks || 'या दाखल्यात कोणतीही खाडाखोड किंवा फेरफार केलेली नाही.') + '</table>' +
     '<div class="ft">दाखला देण्यात येतो की, वरील माहिती शाळेतील जनरल रजिस्टर नं.१ प्रमाणे आहे.<br>दिनांक : ' + dash(fmtD(s.lcDate)) + '</div>' +
     '<div class="sg"><span>वर्गशिक्षक</span><span>मुख्याध्यापक</span></div>' +
     '<div class="tip">टिप:-शाळा सोडल्याचे दाखल्यामध्ये अनाधिकृतरित्या बदल केल्यास संबधितांवर कायदेशीर कारवाई करण्यात येईल.</div>';
 }
 
 function reportLcEn(s, p) {
-  const dob = dobWords(s.dob);
   const R = (n, l, v) => '<tr><td class="n">' + n + '</td><th>' + l + '</th><td colspan="4">' + dash(v) + '</td></tr>';
   const R2 = (n, l, v, l2, v2) => '<tr><td class="n">' + n + '</td><th>' + l + '</th><td colspan="2">' + dash(v) + '</td><td>' + l2 + '</td><td>' + dash(v2) + '</td></tr>';
   const cls = s.currentClass || '';
-  const name = [s.surnameEn, s.firstNameEn, s.fatherNameEn].filter(Boolean).join(' ');
-  return '<div class="hdr"><div class="lg">' + logoImg(p) + '</div><div class="hc"><div class="sn" style="font-family:Mukta">' + dash(p.name) + '</div><div class="ss" style="font-family:Mukta;font-weight:400">' + dash(p.village) + ' ता. ' + dash(p.taluka) + '</div>' +
+  const name = [s.surname, s.firstName, s.fatherName].filter(Boolean).join(' ');
+  const place = [s.birthPlace, s.birthTaluka, s.birthDistrict, s.birthState, 'India'].filter(Boolean).join(', ');
+  return '<div class="hdr"><div class="lg">' + logoImg(p) + '</div><div class="hc"><div class="sn">' + dash(p.name) + '</div><div class="ss" style="font-weight:400">' + dash(p.village) + (p.taluka ? ' Ta. ' + dash(p.taluka) : '') + '</div>' +
     '<div style="margin-top:4px;font-size:12px">Tel./Mobile No-' + dash(p.phone) + ',' + dash(p.email) + '</div></div></div>' +
-    '<div class="info"><div>School Recognition No.-' + (dash(p.recog) || '-') + '<br>Primary School<br>Medium :' + dash(p.mediumEn || 'Marathi') + '<br>U-DISE Code-' + dash(p.udise) + '</div>' +
+    '<div class="info"><div>School Recognition No.-' + (dash(p.recog) || '-') + '<br>Primary School<br>Medium :' + dash(p.medium) + '<br>U-DISE Code-' + dash(p.udise) + '</div>' +
     '<div style="text-align:right">Index No. S.S.C &nbsp; - &nbsp; --<br>H.S.C &nbsp; - &nbsp; --<br>Board S.S.C &amp; H.S.C - &nbsp; --<br>RTE No. &nbsp; - &nbsp; ' + (dash(p.rte) || '--') + '</div></div>' +
     '<div class="title">Leaving Certificate</div>' +
     '<div class="top"><div>Original<br><span style="display:inline-block;margin-top:14px">Book No. ' + dash(s.bookNo) + '</span></div><div>LC No. ' + dash(s.lcSerial) + '<br><span style="display:inline-block;margin-top:14px">Regi No. <span style="font-weight:400">' + dash(s.generalRegNo) + '</span></span></div></div>' +
     '<table><colgroup><col style="width:4%"><col style="width:27%"><col style="width:12%"><col style="width:35%"><col style="width:12%"><col style="width:10%"></colgroup>' +
     R(1, 'Student ID No.', s.pen) + R(2, 'Aadhar No.', fmtAad(s.aadhaar)) + R(3, "Student Name<br><span style='font-weight:400'>(Surname, Name, Father's name)</span>", name) +
-    R2(4, "Mother's Name", s.motherNameEn, 'Mother tongue', ETONG[s.motherTongue] || s.motherTongue) +
-    R(5, 'Nationality', (s.nationality || 'भारतीय') === 'भारतीय' ? 'Indian' : s.nationality) +
-    R(6, 'Race, Caste and sub - Caste', [EREL[s.religion] || s.religion, s.casteEn].filter(Boolean).join(' - ')) +
-    R(7, 'Place of Birth<br><span style="font-weight:400">(Place, Taluka, District, State, Country)</span>', s.birthPlaceEn) +
-    '<tr><td class="n" rowspan="2">8</td><th rowspan="2">Date of Birth</th><td>In figures</td><td colspan="3">' + dash(fmtD(s.dob)) + '</td></tr><tr><td>In Words</td><td colspan="3">' + dash(s.dobWordsEn || dob[1]) + '</td></tr>' +
-    R2(9, 'Last School Attended', s.prevSchool, 'Standard', ECLS[s.prevClass] || s.prevClass) +
-    R2(10, 'Admission Date &amp; STD.', fmtD(s.admissionDate), 'Standard', ECLS[s.admClass] || s.admClass) +
-    R(11, 'Progress', EGR[s.progress] || s.progress) + R(12, 'Conduct', EGR[s.conduct] || s.conduct) + R(13, 'Date of Leaving School', fmtD(s.leaveDate)) +
-    R(14, 'Standard in which Studing &amp; since when', (ECLS[cls] || cls) + (s.sinceDate ? ' Standard, since ' + fmtD(s.sinceDate) : '')) +
-    R(15, 'Reason of leaving School', s.leaveReasonEn) + R(16, 'Remarks', 'No alteration or erasure has been made in this record.') + '</table>' +
+    R2(4, "Mother's Name", s.motherName, 'Mother tongue', s.motherTongue) +
+    R(5, 'Nationality', s.nationality || 'Indian') +
+    R(6, 'Race, Caste and sub - Caste', [s.religion, s.caste, s.subCaste].filter(Boolean).join(' - ')) +
+    R(7, 'Place of Birth<br><span style="font-weight:400">(Place, Taluka, District, State, Country)</span>', place) +
+    '<tr><td class="n" rowspan="2">8</td><th rowspan="2">Date of Birth</th><td>In figures</td><td colspan="3">' + dash(fmtD(s.dob)) + '</td></tr><tr><td>In Words</td><td colspan="3">' + dash(s.dobWords || dobWords(s.dob)[1]) + '</td></tr>' +
+    R2(9, 'Last School Attended', s.prevSchool || 'New', 'Standard', s.prevSchool ? s.prevClass : '-') +
+    R2(10, 'Admission Date &amp; STD.', fmtD(s.admissionDate), 'Standard', s.admClass) +
+    R(11, 'Progress', s.progress) + R(12, 'Conduct', s.conduct) + R(13, 'Date of Leaving School', fmtD(s.leaveDate)) +
+    R(14, 'Standard in which Studing &amp; since when', cls + (s.sinceDate ? ' Standard, since ' + fmtD(s.sinceDate) : '')) +
+    R(15, 'Reason of leaving School', s.leaveReason) + R(16, 'Remarks', s.remarks || 'No alteration or erasure has been made in this record.') + '</table>' +
     '<div class="cert">Certified that above Information is in accordance with the school general Register.<br>Date : ' + dash(fmtD(s.lcDate)) + '</div>' +
     '<div class="sg" style="margin-top:44px"><span>Class Teacher</span><span>Prepared by</span><span>Head Master</span></div>' +
     '<div class="tip" style="text-align:center;margin-top:18px">( No change in any entry in this certificate will be made except by the authority issuing it and any infingement<br>of this requirement is liable to involve the Imposition of a penalty such as that of Rustication.)</div>';
 }
 
+const A = {
+  mr: { office:'कार्यालयीन उपयोगासाठी (OFFICE USE ONLY)', pen:'PEN क्रमांक', reg:'जनरल रजि. नंबर', adate:'दाखल तारीख', acls:'प्रवेश दिलेला वर्ग', ay:'शैक्षणिक वर्ष',
+    stu:"विद्यार्थ्याची माहिती (Student's Information)", name:'विद्यार्थ्याचे संपूर्ण नाव', dob:'जन्म तारीख', words:'अक्षरी', aad:'विद्यार्थी आधार क्रमांक', bp:'जन्मस्थळ',
+    rel:'धर्म', caste:'जात', sub:'पोटजात', cat:'जात संवर्ग', mt:'मातृभाषा', bank:'Bank A/C', ifsc:'IFSC Code', dis:'अपगंत्व', dist:'अपगंत्व प्रकार', gen:'लिंग',
+    par:"पालकांची माहिती (Parent's Information)", mom:'आईचे नाव', edu:'शिक्षण', dad:'वडिलांचे नाव', addr:'संपूर्ण पत्ता', mob:'Mobile No.', pbank:'Bank A/c No.', paad:'पालकाचे आधार क्र.',
+    decl:'मी असा दाखला देतो की,वर माझ्या मुलासंबधी/ मुलीसंबधी माहीती माझ्या उत्तम समजुती प्रमाणे सत्य/बिनचूक आहे.', date:'दिनांक', psig:'पालकाची स्वाक्षरी', tsig:'वर्गशिक्षक स्वाक्षरी', hsig:'मुख्याध्यापक स्वाक्षरी' },
+  en: { office:'OFFICE USE ONLY', pen:'PEN No.', reg:'General Register No.', adate:'Date of Admission', acls:'Class Admitted', ay:'Academic Year',
+    stu:"Student's Information", name:'Full name of student', dob:'Date of Birth', words:'In words', aad:'Student Aadhaar No.', bp:'Place of Birth',
+    rel:'Religion', caste:'Caste', sub:'Sub-caste', cat:'Category', mt:'Mother Tongue', bank:'Bank A/C', ifsc:'IFSC Code', dis:'Disability', dist:'Type of Disability', gen:'Gender',
+    par:"Parent's Information", mom:"Mother's Name", edu:'Education', dad:"Father's Name", addr:'Full Address', mob:'Mobile No.', pbank:'Bank A/c No.', paad:"Parent's Aadhaar No.",
+    decl:'I hereby declare that the above information about my son/daughter is true and correct to the best of my knowledge.', date:'Date', psig:"Parent's Signature", tsig:'Class Teacher Signature', hsig:'Head Master Signature' }
+};
 function reportAdm(s, p, photo) {
+  const a = A[LANG];
   const R = items => '<div class="r">' + items.map(([l, v, w]) => '<div style="' + (w ? 'flex:' + w : '') + '"><span>' + l + (l ? ' :' : '') + '</span><span class="v">' + dash(v) + '</span></div>').join('') + '</div>';
-  const dobMr = s.dobWords || dobWords(s.dob)[0];
   const ay = (s.academicYear || '').split('-');
-  const gen = { 'मुलगा': 'Male', 'मुलगी': 'Female' }[s.gender] || s.gender;
-  const dis = { 'नाही': 'No', 'आहे': 'Yes' }[s.disability] || s.disability;
+  const gen = LANG === 'mr' ? ({ 'मुलगा': 'Male', 'मुलगी': 'Female' }[s.gender] || s.gender) : s.gender;
+  const dis = LANG === 'mr' ? ({ 'नाही': 'No', 'आहे': 'Yes' }[s.disability] || s.disability) : s.disability;
   const d8 = s.admissionDate ? s.admissionDate.split('-').reverse().join('') : '';
+  const aclsShort = LANG === 'en' ? (s.admClass || '') : mcls(s.admClass);
   return '<div class="af"><div class="hd" style="justify-content:center"><div class="hc"><div class="sn">' + dash(p.name) + '</div></div></div>' +
     '<div class="udise">UDISE No.' + dash(p.udise) + '</div>' +
-    '<div class="office"><div class="og"><div class="band" style="margin:-6px -8px 8px">कार्यालयीन उपयोगासाठी (OFFICE USE ONLY)</div>' +
-    '<div class="r"><div>PEN क्रमांक</div>' + boxes(s.pen, Math.max(11, (s.pen || '').length)) + '</div>' +
-    '<div class="r"><div>जनरल रजि. नंबर</div>' + boxes(s.generalRegNo, 5) + '<div style="margin-left:8px">दाखल तारीख</div>' + boxes(d8, 8) + '</div>' +
-    '<div class="r"><div>प्रवेश दिलेला वर्ग</div>' + boxes(MCLS[s.admClass] || s.admClass || '', 4) + '<div style="margin-left:8px">शैक्षणिक वर्ष</div>' +
+    '<div class="office"><div class="og"><div class="band" style="margin:-6px -8px 8px">' + a.office + '</div>' +
+    '<div class="r"><div>' + a.pen + '</div>' + boxes(s.pen, Math.max(11, (s.pen || '').length)) + '</div>' +
+    '<div class="r"><div>' + a.reg + '</div>' + boxes(s.generalRegNo, 5) + '<div style="margin-left:8px">' + a.adate + '</div>' + boxes(d8, 8) + '</div>' +
+    '<div class="r"><div>' + a.acls + '</div>' + boxes(aclsShort, 4) + '<div style="margin-left:8px">' + a.ay + '</div>' +
     '<span class="boxes">' + [0, 1, 2, 3].map(i => '<i>' + esc((ay[0] || '')[i] || '') + '</i>').join('') + '<i>-</i>' + [0, 1].map(i => '<i>' + esc((ay[1] || '')[i] || '') + '</i>').join('') + '</span></div></div>' +
     '<div class="photo-box">' + (photo ? '<img src="' + photo + '" alt="">' : '') + '</div></div>' +
-    '<div class="band">विद्यार्थ्याची माहिती (Student\'s Information)</div><div class="sec">' +
-    R([['विद्यार्थ्याचे संपूर्ण नाव', nm(s), 1]]) +
-    R([['जन्म तारीख', fmtD(s.dob), 1], ['अक्षरी', dobMr, 2]]) +
-    R([['विद्यार्थी आधार क्रमांक', fmtAad(s.aadhaar), 1], ['जन्मस्थळ', s.birthPlace, 1]]) +
-    R([['धर्म', s.religion, 1], ['जात', s.caste, 1], ['पोटजात', s.subCaste, 1], ['जात संवर्ग', s.category, 1]]) +
-    R([['मातृभाषा', s.motherTongue, 1], ['Bank A/C', s.bankAcc, 1], ['IFSC Code', s.ifsc, 1]]) +
-    R([['अपगंत्व', dis, 1], ['अपगंत्व प्रकार', s.disabilityType, 1], ['लिंग', gen, 1]]) + '</div>' +
-    '<div class="band">पालकांची माहिती (Parent\'s Information)</div><div class="sec">' +
-    R([['आईचे नाव', s.motherName, 2], ['शिक्षण', s.motherEdu, 1]]) +
-    R([['वडिलांचे नाव', [s.fatherName, s.surname].filter(Boolean).join(' '), 2], ['शिक्षण', s.fatherEdu, 1]]) +
-    R([['संपूर्ण पत्ता', s.address, 1]]) +
-    R([['Mobile No.', s.mobile, 1], ['Bank A/c No.', s.parentBankAcc, 1]]) +
-    R([['पालकाचे आधार क्र.', fmtAad(s.parentAadhaar), 1]]) +
-    '<div class="decl">मी असा दाखला देतो की,वर माझ्या मुलासंबधी/ मुलीसंबधी माहीती माझ्या उत्तम समजुती प्रमाणे सत्य/बिनचूक आहे.</div>' +
-    '<div class="sgs"><span>दिनांक &nbsp; ' + dash(fmtD(s.admissionDate)) + '</span><span>पालकाची स्वाक्षरी</span></div></div>' +
-    '<div class="sgs" style="margin-top:40px"><span>वर्गशिक्षक स्वाक्षरी</span><span>मुख्याध्यापक स्वाक्षरी</span></div></div>';
+    '<div class="band">' + a.stu + '</div><div class="sec">' +
+    R([[a.name, nm(s), 1]]) +
+    R([[a.dob, fmtD(s.dob), 1], [a.words, s.dobWords || dobWords(s.dob)[I()], 2]]) +
+    R([[a.aad, fmtAad(s.aadhaar), 1], [a.bp, s.birthPlace, 1]]) +
+    R([[a.rel, s.religion, 1], [a.caste, s.caste, 1], [a.sub, s.subCaste, 1], [a.cat, s.category, 1]]) +
+    R([[a.mt, s.motherTongue, 1], [a.bank, s.bankAcc, 1], [a.ifsc, s.ifsc, 1]]) +
+    R([[a.dis, dis, 1], [a.dist, s.disabilityType, 1], [a.gen, gen, 1]]) + '</div>' +
+    '<div class="band">' + a.par + '</div><div class="sec">' +
+    R([[a.mom, s.motherName, 2], [a.edu, s.motherEdu, 1]]) +
+    R([[a.dad, [s.fatherName, s.surname].filter(Boolean).join(' '), 2], [a.edu, s.fatherEdu, 1]]) +
+    R([[a.addr, s.address, 1]]) +
+    R([[a.mob, s.mobile, 1], [a.pbank, s.parentBankAcc, 1]]) +
+    R([[a.paad, fmtAad(s.parentAadhaar), 1]]) +
+    '<div class="decl">' + a.decl + '</div>' +
+    '<div class="sgs"><span>' + a.date + ' &nbsp; ' + dash(fmtD(s.admissionDate)) + '</span><span>' + a.psig + '</span></div></div>' +
+    '<div class="sgs" style="margin-top:40px"><span>' + a.tsig + '</span><span>' + a.hsig + '</span></div></div>';
 }
-
-function applyMode() {
-  document.querySelector('[data-sec="par"]').classList.toggle('hide', sfMode === 'reg');
-  document.querySelector('[data-sec="lc"]').classList.toggle('hide', sfMode !== 'edit');
-  $('sf-rep-lcmr').classList.toggle('hide', sfMode !== 'edit');
-  $('sf-rep-lcen').classList.toggle('hide', sfMode !== 'edit');
-}
-const LCX_MR = ['generalRegNo','surname','firstName','fatherName','motherName','dob','birthPlace','religion','caste','motherTongue','admissionDate','admClass','currentClass','leaveDate','leaveReason'];
-const LCX_EN = ['generalRegNo','surnameEn','firstNameEn','fatherNameEn','motherNameEn','casteEn','birthPlaceEn','dob','admissionDate','admClass','currentClass','leaveDate','leaveReasonEn'];
 
 async function openReport(kind) {
-  const lc = kind !== 'adm';
+  const lc = kind === 'lc';
   if (lc) {
     if (!$('f-lcDate').value) $('f-lcDate').value = todayISO();
     if (!$('f-lcSerial').value) $('f-lcSerial').value = nextLc();
   }
   const id = await saveStudent({ stay: true });
   if (!id) return;
-  const s = students[id];
+  const s = students[id], t = t_();
   if (lc) {
-    const m = miss(s, kind === 'lcmr' ? LCX_MR : LCX_EN);
-    if (m.length && !confirm('LC साठी ही माहिती बाकी आहे:\n' + m.map(k => FL[k]).join(', ') + '\n\nतरीही पुढे जायचे?')) return;
+    const m = miss(s, LCX);
+    if (m.length && !confirm(t.lcMissQ(m.map(k => FL[k]).join(', ')))) return;
   }
   curRep = { kind, id };
   const p = (school && school.profile) || {};
-  $('pv-title').textContent = { adm: 'प्रवेश अर्ज', lcmr: 'LC मराठी', lcen: 'LC English' }[kind] + ' - ' + nm(s);
-  const sh = $('pv-sheet'); sh.classList.toggle('lce', kind === 'lcen');
-  sh.innerHTML = kind === 'adm' ? reportAdm(s, p, sfPhoto) : kind === 'lcmr' ? reportLcMr(s, p) : reportLcEn(s, p);
+  $('pv-title').textContent = t.pv[kind] + ' - ' + nm(s);
+  const sh = $('pv-sheet'); sh.classList.toggle('lce', lc && LANG === 'en');
+  sh.innerHTML = kind === 'adm' ? reportAdm(s, p, sfPhoto) : (LANG === 'en' ? reportLcEn(s, p) : reportLcMr(s, p));
   $('v-print').style.setProperty('--z', Math.min(1, (window.innerWidth - 20) / 794));
   $('v-print').classList.remove('hide'); $('v-print').scrollTop = 0;
 }
 $('sf-rep-adm').onclick = e => busy(e.target, () => openReport('adm'));
-$('sf-rep-lcmr').onclick = e => busy(e.target, () => openReport('lcmr'));
-$('sf-rep-lcen').onclick = e => busy(e.target, () => openReport('lcen'));
+$('sf-rep-lc').onclick = e => busy(e.target, () => openReport('lc'));
 $('pv-close').onclick = () => $('v-print').classList.add('hide');
 $('pv-print').onclick = e => busy(e.target, async () => {
-  if (curRep && curRep.kind !== 'adm') {
+  if (curRep && curRep.kind === 'lc') {
     const s = students[curRep.id];
     await setDoc(doc(collection(db, 'schools', me.schoolId, 'lcRecords')), {
-      studentId: curRep.id, name: nm(s), lang: curRep.kind === 'lcmr' ? 'mr' : 'en', lcSerial: s.lcSerial || '', bookNo: s.bookNo || '',
+      studentId: curRep.id, name: nm(s), lang: LANG, lcSerial: s.lcSerial || '', bookNo: s.bookNo || '',
       generalRegNo: s.generalRegNo || '', leaveDate: s.leaveDate || '', issuedAt: serverTimestamp(), issuedBy: me.uid
     });
     if (!s.lcIssued) { await updateDoc(doc(db, 'schools', me.schoolId, 'students', curRep.id), { lcIssued: true }); s.lcIssued = true; }
@@ -1141,6 +1219,7 @@ $('pv-print').onclick = e => busy(e.target, async () => {
   }
   window.print();
 });
+setLang('mr');
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
