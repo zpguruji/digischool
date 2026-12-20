@@ -897,6 +897,12 @@ td b{font-weight:600}
             <p class="hint">हा ID चुकीच्या ठिकाणी देऊ नका — याने खात्याचा दर्जा ठरतो.</p>
             <div class="idrow"><code id="me-uid">—</code><button class="btn sm alt" id="me-copy" type="button">कॉपी</button></div>
             <p class="hint" id="me-role"></p>
+            <div class="grid" style="margin-top:14px">
+              <div><label for="me-pw">सध्याचा पासवर्ड</label><input id="me-pw" type="password" autocomplete="current-password"></div>
+              <div><label for="me-newemail">नवीन ई-मेल</label><input id="me-newemail" type="email" inputmode="email" autocomplete="email"></div>
+            </div>
+            <button class="btn primary" id="b-email" type="button">लॉगिन ई-मेल बदला</button>
+            <p class="hint">याने फक्त लॉगिनचा ई-मेल बदलतो. शाळेचा संपर्क ई-मेल वेगळा आहे — तो वरच्या प्रोफाइलमध्ये बदला. खात्याचा ID बदलत नाही, त्यामुळे डेटा आणि शाळा जोडण्याचा अधिकार तसाच राहतो.</p>
           </div>
           <div class="savebar flow" id="pf-savebar">
             <button class="btn primary" id="b-profile" type="button">प्रोफाइल जतन करा</button>
@@ -921,6 +927,22 @@ td b{font-weight:600}
               <button class="btn" id="b-addstaff" type="button">कर्मचारी जोडा</button>
             </div>
             <div id="s-cred" class="cred hide"></div>
+          </div>
+          <div class="panel hide" id="s-edit">
+            <h2>कर्मचारी बदला</h2>
+            <div class="grid">
+              <div><label for="e-name">नाव</label><input id="e-name"></div>
+              <div><label for="e-mob">मोबाईल नंबर</label><input id="e-mob" inputmode="tel" maxlength="10"></div>
+              <div><label for="e-email">ई-मेल</label><input id="e-email" type="email" autocomplete="off"></div>
+              <div><label for="e-pw">नवीन तात्पुरता पासवर्ड</label><input id="e-pw" type="text" autocomplete="off"></div>
+            </div>
+            <p class="hint" id="e-note"></p>
+            <div class="actions" style="margin-top:.9rem">
+              <button class="btn alt" id="e-gen" type="button">पासवर्ड तयार करा</button>
+              <button class="btn" id="e-save" type="button">बदल जतन करा</button>
+              <button class="btn alt" id="e-cancel" type="button">रद्द करा</button>
+            </div>
+            <div id="e-cred" class="cred hide"></div>
           </div>
           <div class="panel">
             <h2>कर्मचारी यादी</h2>
@@ -1115,7 +1137,7 @@ td b{font-weight:600}
 <script type="module">
 import { initializeApp, deleteApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword,
-  signOut, updatePassword, sendPasswordResetEmail, reauthenticateWithCredential, EmailAuthProvider
+  signOut, updatePassword, updateEmail, sendPasswordResetEmail, reauthenticateWithCredential, EmailAuthProvider
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager, doc, getDoc, setDoc,
   updateDoc, deleteDoc, writeBatch, collection, query, where, getDocs, serverTimestamp
@@ -1360,6 +1382,27 @@ $('me-copy').onclick = async () => {
     toast('ID निवडला आहे — कॉपी करा.', false);
   }
 };
+$('b-email').onclick = e => busy(e.target, async () => {
+  const pw = $('me-pw').value, em = $('me-newemail').value.trim();
+  if (!pw) return toast('सध्याचा पासवर्ड टाका.', true);
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) return toast('ई-मेल बरोबर टाका.', true);
+  if (em.toLowerCase() === String(auth.currentUser.email || '').toLowerCase()) return toast('हाच ई-मेल आधीच वापरात आहे.', true);
+  try {
+    await reauthenticateWithCredential(auth.currentUser, EmailAuthProvider.credential(auth.currentUser.email, pw));
+    await updateEmail(auth.currentUser, em);
+    await updateDoc(doc(db, 'users', me.uid), { email: em });
+    me.email = em;
+    $('me-pw').value = ''; $('me-newemail').value = '';
+    fillProfile();
+    toast('ई-मेल बदलला. पुढच्या वेळी ' + em + ' ने लॉगिन करा.');
+  } catch (err) {
+    const c = (err && err.code) || '';
+    if (c === 'auth/wrong-password' || c === 'auth/invalid-credential') toast('पासवर्ड चुकीचा आहे.', true);
+    else if (c === 'auth/email-already-in-use') toast('हा ई-मेल दुसऱ्या खात्यावर आहे.', true);
+    else if (c === 'auth/requires-recent-login') toast('पुन्हा लॉगिन करून प्रयत्न करा.', true);
+    else toast(emsg(err), true);
+  }
+});
 $('pf-logo').onchange = e => {
   const f = e.target.files[0]; if (!f) return;
   const r = new FileReader();
@@ -1505,6 +1548,7 @@ $('b-addstaff').onclick = e => busy(e.target, async () => {
   loadStaff();
 });
 
+let staffCache = {};
 async function loadStaff() {
   const body = $('s-list');
   body.innerHTML = '<tr><td colspan="6">लोड होत आहे…</td></tr>';
@@ -1512,6 +1556,7 @@ async function loadStaff() {
     const snap = await getDocs(query(collection(db, 'users'), where('schoolId', '==', me.schoolId)));
     const rows = snap.docs.map(d => ({ id: d.id, ...d.data() })).filter(u => !u.removed)
       .sort((a, b) => (a.role === b.role ? 0 : a.role === 'admin' ? -1 : 1));
+    staffCache = {}; rows.forEach(u => { staffCache[u.id] = u; });
     body.innerHTML = rows.map(u => {
       const off = u.active === false, staff = u.role === 'staff';
       return '<tr>' +
@@ -1526,6 +1571,7 @@ async function loadStaff() {
             (off
               ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>सक्रिय करा'
               : '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="7" y="5" width="3.5" height="14" rx="1"/><rect x="13.5" y="5" width="3.5" height="14" rx="1"/></svg>निष्क्रिय करा') + '</button>' +
+            '<button class="btn sm alt" data-act="edit" data-id="' + u.id + '" type="button">बदला</button>' +
             '<button class="btn sm alt" data-act="reset" data-em="' + esc(u.email) + '" type="button">' +
             '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v4h-4"/></svg>पासवर्ड Reset</button>' +
             (u.mobile
@@ -1538,9 +1584,82 @@ async function loadStaff() {
     }).join('');
   } catch (e) { body.innerHTML = ''; toast(emsg(e), true); }
 }
+function staffCred(boxId, em, mob, pw) {
+  const box = $(boxId);
+  box.innerHTML = 'बदल झाला. हे शिक्षकाला कळवा:<br><b>ई-मेल:</b> ' + esc(em) +
+    (mob ? '<br><b>मोबाईल:</b> ' + esc(mob) : '') + '<br><b>तात्पुरता पासवर्ड:</b> ' + esc(pw) +
+    '<div class="actions" style="margin-top:.7rem">' +
+    '<button class="btn alt sm" id="' + boxId + '-copy" type="button">कॉपी करा</button>' +
+    (mob ? '<button class="btn sm" id="' + boxId + '-wa" type="button">WhatsApp वर पाठवा</button>' : '') + '</div>';
+  box.classList.remove('hide');
+  const sn = (school && school.profile && school.profile.name) ? school.profile.name.trim() : 'Digischool';
+  const txt = sn + ' — Digischool\nLogin: https://zpguruji.github.io/digischool\nई-मेल: ' + em +
+    '\nतात्पुरता पासवर्ड: ' + pw + '\nपहिल्या Login ला पासवर्ड बदला.';
+  $(boxId + '-copy').onclick = async () => { try { await navigator.clipboard.writeText(txt); toast('कॉपी झालं.'); } catch (e) { toast('कॉपी करता आलं नाही.', true); } };
+  const wb = $(boxId + '-wa');
+  if (wb) wb.onclick = () => window.open('https://wa.me/91' + mob + '?text=' + encodeURIComponent(txt), '_blank');
+}
+let editStaffId = null;
+function openStaffEdit(id) {
+  const u = staffCache[id]; if (!u) return;
+  editStaffId = id;
+  $('e-name').value = u.name || '';
+  $('e-mob').value = u.mobile || '';
+  $('e-email').value = u.email || '';
+  $('e-pw').value = '';
+  $('e-cred').classList.add('hide');
+  $('e-note').textContent = u.mustChangePassword
+    ? 'ई-मेल बदलल्यास जुना लॉगिन बंद होईल आणि नवीन ई-मेलवर खातं तयार होईल — त्यासाठी नवीन तात्पुरता पासवर्ड लागेल.'
+    : 'यांनी आधीच लॉगिन केलं आहे — ई-मेल बदलता येत नाही (नाव व मोबाईल बदलता येईल).';
+  $('s-edit').classList.remove('hide');
+  $('s-edit').scrollIntoView({ block:'start' });
+}
+$('e-cancel').onclick = () => { editStaffId = null; $('s-edit').classList.add('hide'); };
+$('e-gen').onclick = () => { $('e-pw').value = genPw(); };
+$('e-save').onclick = e => busy(e.target, async () => {
+  const u = staffCache[editStaffId]; if (!u) return;
+  const nm2 = $('e-name').value.trim(), mob = $('e-mob').value.replace(/\D/g, ''), em = $('e-email').value.trim().toLowerCase();
+  if (!nm2) return toast('नाव भरा.', true);
+  if (mob && mob.length !== 10) return toast('मोबाईल नंबर १० अंकी भरा.', true);
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) return toast('ई-मेल बरोबर भरा.', true);
+  const emChanged = em !== (u.email || '').toLowerCase();
+  if (emChanged && !u.mustChangePassword) return toast('यांनी आधीच लॉगिन केलं आहे — ई-मेल बदलता येत नाही.', true);
+  if (!emChanged) {
+    await updateDoc(doc(db, 'users', u.id), { name: nm2, mobile: mob, email: em });
+    toast('बदल जतन झाले.');
+    $('s-edit').classList.add('hide'); editStaffId = null;
+    loadStaff(); return;
+  }
+  const pw = $('e-pw').value;
+  if (!pwOk(pw)) return toast(PWMSG, true);
+  if (!confirm('ई-मेल ' + em + ' वर बदलायचा?\nजुन्या ई-मेलचं लॉगिन बंद होईल.')) return;
+  let newUid = '';
+  const sec = initializeApp(firebaseConfig, 'ed' + Date.now());
+  try {
+    const sAuth = getAuth(sec);
+    const cred = await createUserWithEmailAndPassword(sAuth, em, pw);
+    newUid = cred.user.uid;
+    await signOut(sAuth);
+  } catch (err) {
+    await deleteApp(sec);
+    return toast(err && err.code === 'auth/email-already-in-use' ? 'हा ई-मेल आधीच वापरात आहे.' : emsg(err), true);
+  }
+  await deleteApp(sec);
+  try {
+    await setDoc(doc(db, 'users', newUid), {
+      schoolId: me.schoolId, role: 'staff', name: nm2, email: em, mobile: mob, active: true,
+      mustChangePassword: true, createdAt: serverTimestamp()
+    });
+    await updateDoc(doc(db, 'users', u.id), { active: false, removed: true });
+  } catch (err) { console.error(err); return toast(emsg(err), true); }
+  staffCred('e-cred', em, mob, pw);
+  loadStaff();
+});
+
 $('s-list').onclick = e => {
   const b = e.target.closest('button[data-act]'); if (!b) return;
   busy(b, async () => {
+    if (b.dataset.act === 'edit') { openStaffEdit(b.dataset.id); return; }
     if (b.dataset.act === 'toggle') {
       if (b.dataset.off === '0' && !confirm('हा शिक्षक निष्क्रिय करायचा?\nत्यांना Login करता येणार नाही. पुन्हा सक्रिय करता येईल.')) return;
       await updateDoc(doc(db, 'users', b.dataset.id), { active: b.dataset.off === '1' });
