@@ -649,7 +649,7 @@ td b{font-weight:600}
         <button type="button" class="eye" data-eye aria-label="पासवर्ड दाखवा">दाखवा</button></div></div>
       <button class="cta" id="b-login" type="button">Login करा</button>
       <div class="center"><button class="link" id="b-forgot" type="button">पासवर्ड विसरलात?</button></div>
-      <p class="switch">नवीन शाळा? <button class="link" id="go-reg" type="button">शाळा नोंदवा</button></p>
+      <p class="switch hide" id="go-reg-wrap">नवीन शाळा? <button class="link" id="go-reg" type="button">शाळा नोंदवा</button></p>
     </div>
 
     <div id="p-reg" class="hide">
@@ -746,6 +746,25 @@ td b{font-weight:600}
           <div class="quick">
             <button class="btn" id="q-adm" type="button"></button>
             <button class="btn alt" id="q-reg" type="button"></button>
+          </div>
+          <div class="panel hide" id="dev-panel">
+            <div class="bar"><h2>शाळा जोडा</h2></div>
+            <p class="hint">शाळा आणि मुख्याध्यापकाचं खातं एकाच वेळी तयार होईल. पहिल्या लॉगिनला ते स्वतःचा पासवर्ड ठरवतील.</p>
+            <div class="grid">
+              <div><label for="dv-name">शाळेचे नाव</label><input id="dv-name"></div>
+              <div><label for="dv-taluka">तालुका</label><input id="dv-taluka"></div>
+              <div><label for="dv-dist">जिल्हा</label><input id="dv-dist"></div>
+              <div><label for="dv-head">मुख्याध्यापकाचे नाव</label><input id="dv-head"></div>
+              <div><label for="dv-email">मुख्याध्यापकाचा ई-मेल</label><input id="dv-email" type="email" autocomplete="off"></div>
+              <div><label for="dv-pw">तात्पुरता पासवर्ड</label><input id="dv-pw" type="text" autocomplete="off"></div>
+            </div>
+            <div class="actions" style="margin-top:.9rem">
+              <button class="btn alt" id="dv-gen" type="button">पासवर्ड तयार करा</button>
+              <button class="btn" id="dv-go" type="button">शाळा तयार करा</button>
+            </div>
+            <div id="dv-cred" class="cred hide"></div>
+            <div class="bar" style="margin-top:16px"><h2>शाळा यादी</h2></div>
+            <div id="dv-list"></div>
           </div>
           <div class="panel" id="d-recent-wrap">
             <div class="bar"><h2>अलीकडील विद्यार्थी</h2></div>
@@ -1111,6 +1130,7 @@ const firebaseConfig = {
   appId: "1:1059987218127:web:68c0265a42fc95ad3d61ba"
 };
 
+const DEV_UID = 'mgizQpLoKkPSu8WoEybTBsz2oPP2';   // फक्त हेच खातं शाळा तयार करू शकतं
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = initializeFirestore(app, {
@@ -1293,6 +1313,8 @@ function enterApp() {
   $('nav').classList.toggle('four', !admin);
   fillProfile();
   setLang((school.profile && school.profile.docLang) || 'mr');
+  if ($('dev-panel')) $('dev-panel').classList.toggle('hide', !isDev());
+  if (isDev()) loadDevSchools();
   tab('dash');
   loadStudents().catch(() => {});
   show('app');
@@ -1365,6 +1387,69 @@ $('b-profile').onclick = e => busy(e.target, async () => {
   school.profile = p; $('h-school').textContent = p.name; $('sb-school').textContent = p.name;
   if ((p.docLang || 'mr') !== oldL) setLang(p.docLang);
   toast('प्रोफाइल जतन केले.');
+});
+
+/* ---------- developer: शाळा तयार करणे ---------- */
+const isDev = () => !!(me && me.uid === DEV_UID);
+function dvCred(em, pw, nm2) {
+  const box = $('dv-cred');
+  box.innerHTML = 'शाळा तयार झाली. हे मुख्याध्यापकांना कळवा:<br><b>शाळा:</b> ' + esc(nm2) +
+    '<br><b>ई-मेल:</b> ' + esc(em) + '<br><b>तात्पुरता पासवर्ड:</b> ' + esc(pw) +
+    '<div class="actions" style="margin-top:.7rem">' +
+    '<button class="btn alt sm" id="dv-copy" type="button">कॉपी करा</button>' +
+    '<button class="btn sm" id="dv-wa" type="button">WhatsApp वर पाठवा</button></div>';
+  box.classList.remove('hide');
+  const txt = nm2 + ' — Digischool\nLogin: https://zpguruji.github.io/digischool\nई-मेल: ' + em +
+    '\nतात्पुरता पासवर्ड: ' + pw + '\nपहिल्या लॉगिनला स्वतःचा पासवर्ड ठरवा.';
+  $('dv-copy').onclick = async () => { try { await navigator.clipboard.writeText(txt); toast('कॉपी झालं.'); } catch (e) { toast('कॉपी करता आलं नाही.', true); } };
+  $('dv-wa').onclick = () => window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank');
+}
+async function loadDevSchools() {
+  const box = $('dv-list');
+  if (!box || !isDev()) return;
+  box.innerHTML = '<p class="lrempty">…</p>';
+  try {
+    const snap = await getDocs(collection(db, 'schools'));
+    const rows = snap.docs.map(d => d.data()).filter(x => x && x.profile && x.profile.name);
+    if (!rows.length) { box.innerHTML = '<p class="lrempty">अजून शाळा नाही.</p>'; return; }
+    box.innerHTML = rows.map(x => '<div class="lrrow"><div class="lrm"><b>' + esc(x.profile.name) + '</b><small>' +
+      esc([x.profile.taluka ? 'ता. ' + x.profile.taluka : '', x.profile.district ? 'जि. ' + x.profile.district : '',
+        x.profile.head ? 'मु. ' + x.profile.head : ''].filter(Boolean).join(' · ')) + '</small></div></div>').join('');
+  } catch (e) { console.error(e); box.innerHTML = '<p class="lrempty">' + esc(emsg(e)) + '</p>'; }
+}
+$('dv-gen').onclick = () => { $('dv-pw').value = genPw(); };
+$('dv-go').onclick = e => busy(e.target, async () => {
+  if (!isDev()) return toast('हे फक्त निर्मात्याच्या खात्याला शक्य आहे.', true);
+  const nm2 = $('dv-name').value.trim(), tl = $('dv-taluka').value.trim(), ds = $('dv-dist').value.trim();
+  const hd = $('dv-head').value.trim(), em = $('dv-email').value.trim().toLowerCase(), pw = $('dv-pw').value;
+  if (!nm2) return toast('शाळेचे नाव भरा.', true);
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) return toast('ई-मेल बरोबर भरा.', true);
+  if (!pwOk(pw)) return toast(PWMSG, true);
+  let uid = '';
+  const sec = initializeApp(firebaseConfig, 'dv' + Date.now());
+  try {
+    const sAuth = getAuth(sec);
+    const cred = await createUserWithEmailAndPassword(sAuth, em, pw);
+    uid = cred.user.uid;
+    await signOut(sAuth);
+  } catch (err) {
+    await deleteApp(sec);
+    return toast(err && err.code === 'auth/email-already-in-use' ? 'हा ई-मेल आधीच वापरात आहे.' : emsg(err), true);
+  }
+  await deleteApp(sec);
+  try {
+    await setDoc(doc(db, 'schools', uid), {
+      profile: { name: nm2, taluka: tl, district: ds, state: 'महाराष्ट्र', head: hd, docLang: 'mr' },
+      createdAt: serverTimestamp(), createdBy: me.uid
+    });
+    await setDoc(doc(db, 'users', uid), {
+      schoolId: uid, role: 'admin', name: hd || nm2, email: em, active: true,
+      mustChangePassword: true, createdAt: serverTimestamp()
+    });
+  } catch (err) { console.error(err); return toast('खातं तयार झालं पण शाळा जोडता आली नाही: ' + emsg(err), true); }
+  dvCred(em, pw, nm2);
+  $('dv-name').value = $('dv-taluka').value = $('dv-dist').value = $('dv-head').value = $('dv-email').value = $('dv-pw').value = '';
+  loadDevSchools();
 });
 
 /* ---------- staff (admin) ---------- */
