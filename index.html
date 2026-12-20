@@ -902,7 +902,7 @@ td b{font-weight:600}
               <div><label for="me-newemail">नवीन ई-मेल</label><input id="me-newemail" type="email" inputmode="email" autocomplete="email"></div>
             </div>
             <button class="btn primary" id="b-email" type="button">लॉगिन ई-मेल बदला</button>
-            <p class="hint">याने फक्त लॉगिनचा ई-मेल बदलतो. शाळेचा संपर्क ई-मेल वेगळा आहे — तो वरच्या प्रोफाइलमध्ये बदला. खात्याचा ID बदलत नाही, त्यामुळे डेटा आणि शाळा जोडण्याचा अधिकार तसाच राहतो.</p>
+            <p class="hint">बटण दाबल्यावर <b>नवीन ई-मेलवर</b> Firebase कडून लिंक येईल — ती उघडून खात्री केल्यावरच ई-मेल बदलेल, मग नवीन ई-मेलने लॉगिन करा (पासवर्ड तोच). शाळेचा संपर्क ई-मेल वेगळा आहे — तो वरच्या प्रोफाइलमध्ये बदला. खात्याचा ID बदलत नाही, त्यामुळे डेटा आणि शाळा जोडण्याचा अधिकार तसाच राहतो.</p>
           </div>
           <div class="savebar flow" id="pf-savebar">
             <button class="btn primary" id="b-profile" type="button">प्रोफाइल जतन करा</button>
@@ -1137,7 +1137,7 @@ td b{font-weight:600}
 <script type="module">
 import { initializeApp, deleteApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword,
-  signOut, updatePassword, updateEmail, sendPasswordResetEmail, reauthenticateWithCredential, EmailAuthProvider
+  signOut, updatePassword, verifyBeforeUpdateEmail, sendPasswordResetEmail, reauthenticateWithCredential, EmailAuthProvider
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager, doc, getDoc, setDoc,
   updateDoc, deleteDoc, writeBatch, collection, query, where, getDocs, serverTimestamp
@@ -1301,6 +1301,10 @@ async function loadSession(u) {
     await signOut(auth); return;
   }
   me = { uid: u.uid, ...s.data() };
+  if (u.email && me.email && u.email !== me.email) {
+    me.email = u.email;
+    updateDoc(doc(db, 'users', u.uid), { email: u.email }).catch(() => {});
+  }
   if (me.mustChangePassword) { show('force'); return; }
   const sc = await getDoc(doc(db, 'schools', me.schoolId));
   school = sc.exists() ? sc.data() : { profile: {} };
@@ -1389,16 +1393,15 @@ $('b-email').onclick = e => busy(e.target, async () => {
   if (em.toLowerCase() === String(auth.currentUser.email || '').toLowerCase()) return toast('हाच ई-मेल आधीच वापरात आहे.', true);
   try {
     await reauthenticateWithCredential(auth.currentUser, EmailAuthProvider.credential(auth.currentUser.email, pw));
-    await updateEmail(auth.currentUser, em);
-    await updateDoc(doc(db, 'users', me.uid), { email: em });
-    me.email = em;
+    await verifyBeforeUpdateEmail(auth.currentUser, em);
     $('me-pw').value = ''; $('me-newemail').value = '';
-    fillProfile();
-    toast('ई-मेल बदलला. पुढच्या वेळी ' + em + ' ने लॉगिन करा.');
+    toast('लिंक पाठवली: ' + em + ' — ती उघडून खात्री करा, मग ई-मेल बदलेल.');
+    alert('पुढची पायरी:\n\n1) ' + em + ' चा inbox उघडा\n2) Firebase कडून आलेली लिंक क्लिक करा\n3) Logout करून नवीन ई-मेलने लॉगिन करा (पासवर्ड तोच)\n\nलिंक न मिळाली तर Spam फोल्डर पहा.');
   } catch (err) {
     const c = (err && err.code) || '';
     if (c === 'auth/wrong-password' || c === 'auth/invalid-credential') toast('पासवर्ड चुकीचा आहे.', true);
     else if (c === 'auth/email-already-in-use') toast('हा ई-मेल दुसऱ्या खात्यावर आहे.', true);
+    else if (c === 'auth/invalid-email') toast('ई-मेल बरोबर टाका.', true);
     else if (c === 'auth/requires-recent-login') toast('पुन्हा लॉगिन करून प्रयत्न करा.', true);
     else toast(emsg(err), true);
   }
