@@ -493,6 +493,8 @@ td b{font-weight:600}
 .lrrow .lrn{font-family:var(--num);font-weight:700;font-size:var(--fs-15);white-space:nowrap}
 .lrrow .lrd{font-size:var(--fs-13);color:var(--muted);text-align:right;white-space:nowrap}
 .lrempty{padding:18px 4px;color:var(--muted);font-size:var(--fs-14)}
+.idrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:2px 0 6px}
+.idrow code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:var(--fs-13);background:#eef2f9;border:1px solid var(--line);border-radius:8px;padding:7px 10px;word-break:break-all;flex:1;min-width:0}
 .lrhead{display:flex;gap:10px;padding:0 2px 6px;border-bottom:1px solid var(--rule);font-size:var(--fs-13);color:var(--muted);font-weight:600}
 .lrhead span:first-child{flex:1}
 .lrhead span:nth-child(2){width:64px;text-align:center}
@@ -870,6 +872,12 @@ td b{font-weight:600}
             <label class="btn alt" id="pf-logo-btn" for="pf-logo">शाळेचा लोगो निवडा</label>
             <input id="pf-logo" type="file" accept="image/*" class="srfile">
             <img id="pf-logo-prev" class="logo-prev hide" alt="शाळेचा लोगो">
+          </div>
+          <div class="panel">
+            <h2>खाते माहिती</h2>
+            <p class="hint">हा ID चुकीच्या ठिकाणी देऊ नका — याने खात्याचा दर्जा ठरतो.</p>
+            <div class="idrow"><code id="me-uid">—</code><button class="btn sm alt" id="me-copy" type="button">कॉपी</button></div>
+            <p class="hint" id="me-role"></p>
           </div>
           <div class="savebar flow" id="pf-savebar">
             <button class="btn primary" id="b-profile" type="button">प्रोफाइल जतन करा</button>
@@ -1316,7 +1324,19 @@ function fillProfile() {
   $('pf-savebar').classList.toggle('hide', !admin);
   $('pf-note').textContent = admin ? 'ही माहिती सर्व रिपोर्टमध्ये आपोआप येईल.' : 'फक्त मुख्याध्यापक (Admin) बदल करू शकतात.';
   const img = $('pf-logo-prev'); img.classList.toggle('hide', !logoData); if (logoData) img.src = logoData;
+  if ($('me-uid')) $('me-uid').textContent = me.uid;
+  if ($('me-role')) $('me-role').textContent = 'ई-मेल: ' + (me.email || '—') + ' · भूमिका: ' + (me.role === 'admin' ? 'मुख्याध्यापक (Admin)' : 'कर्मचारी');
 }
+$('me-copy').onclick = async () => {
+  const id = me && me.uid ? me.uid : '';
+  if (!id) return;
+  try { await navigator.clipboard.writeText(id); toast('ID कॉपी झाला.'); }
+  catch (e) {
+    const r = document.createRange(); r.selectNodeContents($('me-uid'));
+    const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+    toast('ID निवडला आहे — कॉपी करा.', false);
+  }
+};
 $('pf-logo').onchange = e => {
   const f = e.target.files[0]; if (!f) return;
   const r = new FileReader();
