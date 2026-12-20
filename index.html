@@ -63,8 +63,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 .switch .link{margin:0;font-weight:700}
 .card .sub{margin-bottom:1.1rem}
 @media(max-width:860px){
-  #auth,#force{grid-template-columns:1fr}
-  .brandpane{padding:1.2rem 1.25rem 1.5rem;border-radius:0 0 28px 28px;gap:1rem;justify-content:flex-start}
+  #auth,#force{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+  .brandpane{padding:1rem 1.25rem 1.1rem;border-radius:0 0 26px 26px;gap:.6rem;justify-content:flex-start}
   .scene,.points,.pitch p{display:none}
   .pitch h2{font-size:1.25rem;margin:0}
   .formpane{padding:1.4rem 1.1rem 2rem;align-items:start}
@@ -87,7 +87,8 @@ input:disabled{background:#eef2f5;color:var(--muted)}
 header.top{background:var(--ink);color:var(--white);display:flex;align-items:center;gap:.75rem;padding:.6rem 1rem;position:sticky;top:0;z-index:5}
 header.top .brand{display:flex;align-items:center;gap:.5rem;font-family:'Outfit',var(--body);font-size:1.3rem;font-weight:600}
 header.top .brand i{font-style:normal;color:var(--saffron)}
-header.top .who{margin-left:auto;font-size:.9rem;text-align:right;line-height:1.25}
+header.top .who{margin-left:auto;font-size:.9rem;text-align:right;line-height:1.25;min-width:0;flex:1}
+header.top .who span,header.top .who small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 header.top button{background:transparent;border:1px solid #8aa0b5;color:var(--white);padding:.3rem .7rem;border-radius:3px;cursor:pointer}
 nav.tabsbar{display:flex;gap:0;overflow-x:auto;background:var(--paper);border-bottom:2px solid var(--ink);padding:0 .5rem}
 nav.tabsbar button{border:0;background:transparent;padding:.7rem .9rem;cursor:pointer;white-space:nowrap;font-weight:600;color:var(--muted);border-bottom:4px solid transparent;margin-bottom:-2px}
@@ -166,6 +167,38 @@ textarea{resize:vertical}
   .pbar{display:none!important}
   .sheet{margin:0;box-shadow:none;zoom:1!important}
 }
+.cta{position:relative;overflow:hidden;transition:transform .12s,background .15s}
+.cta:active{transform:scale(.98)}
+.cta.loading::before{content:"";display:inline-block;width:1em;height:1em;margin-right:.6rem;border:2.5px solid currentColor;border-right-color:transparent;border-radius:50%;vertical-align:-2px;animation:spin .7s linear infinite}
+.ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.6);transform:scale(0);pointer-events:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes rip{to{transform:scale(2.6);opacity:0}}
+@media(prefers-reduced-motion:no-preference){
+  .ripple{animation:rip .6s ease-out}
+  .anim{animation:rise .45s cubic-bezier(.2,.7,.2,1)}
+  .hero{animation:rise .45s both}
+  .tile{animation:rise .5s both}.tile:nth-child(2){animation-delay:.06s}.tile:nth-child(3){animation-delay:.12s}.tile:nth-child(4){animation-delay:.18s}
+  .quick{animation:rise .5s .24s both}
+}
+.credit{display:flex;align-items:center;justify-content:center;gap:.5rem;margin:1.6rem auto .6rem;padding:.4rem .9rem;border:1px solid var(--rule);border-radius:999px;width:max-content;max-width:100%;font-size:.85rem;color:var(--muted);background:#fff}
+.credit b{color:var(--ink)}.credit em{font-style:normal;color:var(--accent);font-weight:600}
+.hero{position:relative;overflow:hidden;background:var(--deep);color:#fff;border-radius:16px;padding:1.2rem;display:flex;gap:1rem;align-items:center;margin-bottom:1rem}
+.hero::after{content:"";position:absolute;right:-60px;top:-70px;width:200px;height:200px;border-radius:50%;border:34px solid rgba(45,212,191,.1)}
+.hero-logo{width:58px;height:58px;flex:none;border-radius:14px;background:#fff;display:grid;place-items:center;overflow:hidden;position:relative;z-index:1}
+.hero-logo img{width:100%;height:100%;object-fit:contain}
+.hero>div{position:relative;z-index:1;min-width:0}
+.hero-hi{font-weight:700;font-size:1.35rem;line-height:1.25}
+.hero-sch{color:#b8c3e6;font-size:.95rem}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-bottom:1rem}
+@media(min-width:700px){.tiles{grid-template-columns:repeat(4,1fr)}}
+.tile{text-align:left;border:1px solid var(--rule);background:#fff;border-radius:14px;padding:.9rem 1rem .9rem 1.2rem;cursor:pointer;position:relative;overflow:hidden}
+.tile::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--accent)}
+.tile.t2::before{background:var(--saffron)}.tile.t3::before{background:var(--teal)}.tile.t4::before{background:var(--stamp)}
+.tile b{display:block;font-family:'Outfit',var(--body);font-size:2.1rem;font-weight:600;line-height:1.1}
+.tile span{color:var(--muted);font-size:.9rem}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+.quick .btn{margin:0;padding:.9rem 1rem;border-radius:12px}
 #toast{position:fixed;left:50%;bottom:calc(1rem + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--white);padding:.65rem 1rem;border-radius:3px;max-width:92%;z-index:20;box-shadow:0 2px 8px rgba(0,0,0,.3)}
 #toast.err{background:var(--stamp)}
 @media(prefers-reduced-motion:no-preference){.panel{transition:border-color .15s}}
@@ -255,6 +288,7 @@ textarea{resize:vertical}
       <button class="cta" id="b-reg" type="button">शाळा नोंदवा</button>
       <p class="switch">आधीच खाते आहे? <button class="link" id="go-login" type="button">Login करा</button></p>
     </div>
+    <div class="credit"><svg class="logo" width="22" height="22" aria-hidden="true"><use href="#logo"/></svg><span>संकल्पना व निर्मिती: <b>सोमनाथ गायकवाड</b> <em>(Digischool)</em></span></div>
   </div></div>
 </section>
 
@@ -274,14 +308,15 @@ textarea{resize:vertical}
       <div class="pw"><input id="f-pw2" type="password" autocomplete="new-password"><button type="button" class="eye" data-eye>दाखवा</button></div></div>
     <button class="cta" id="b-force" type="button">पासवर्ड बदला</button>
     <button class="cta alt" id="b-force-out" type="button">Logout</button>
+    <div class="credit"><svg class="logo" width="22" height="22" aria-hidden="true"><use href="#logo"/></svg><span>संकल्पना व निर्मिती: <b>सोमनाथ गायकवाड</b> <em>(Digischool)</em></span></div>
   </div></div>
 </section>
 
 <!-- App -->
 <section id="app" class="hide">
   <header class="top">
-    <span class="brand"><svg class="logo" width="30" height="30" aria-hidden="true"><use href="#logo"/></svg>Digi<i>school</i></span>
-    <span class="who"><span id="h-name"></span><br><small id="h-school"></small></span>
+    <span class="brand"><svg class="logo" width="30" height="30" aria-hidden="true"><use href="#logo"/></svg><span>Digi<i>school</i></span></span>
+    <span class="who"><span id="h-name"></span><small id="h-school"></small></span>
     <button id="b-logout" type="button">Logout</button>
   </header>
   <nav class="tabsbar" id="nav">
@@ -293,17 +328,19 @@ textarea{resize:vertical}
   </nav>
   <main>
     <div id="tab-dash">
-      <div class="panel">
-        <h2 id="d-hello"></h2>
-        <div class="stats">
-          <div class="stat"><b id="d-role">-</b>तुमची भूमिका</div>
-          <div class="stat"><b id="d-stu">0</b>विद्यार्थी</div>
-          <div class="stat"><b id="d-lc">0</b>दिलेले LC</div>
-        </div>
+      <div class="hero">
+        <div class="hero-logo" id="d-logo"></div>
+        <div><div class="hero-hi" id="d-hello"></div><div class="hero-sch" id="d-school"></div></div>
       </div>
-      <div class="panel">
-        <h3>पुढील टप्पे</h3>
-        <p class="hint">टप्पा २: विद्यार्थी Master (प्रवेश फॉर्म + रजिस्टर एंट्री, PEN क्रमांक). टप्पा ३: प्रवेश अर्ज, LC मराठी व English. टप्पा ४: निर्गम उतारा रजिस्टर.</p>
+      <div class="tiles">
+        <button class="tile" data-go="all" type="button"><b id="d-stu">0</b><span id="d-l-stu"></span></button>
+        <button class="tile t2" data-go="all" type="button"><b id="d-lc">0</b><span id="d-l-lc"></span></button>
+        <button class="tile t3" data-go="reg" type="button"><b id="d-reg">0</b><span id="d-l-reg"></span></button>
+        <button class="tile t4" data-go="lc" type="button"><b id="d-inc">0</b><span id="d-l-inc"></span></button>
+      </div>
+      <div class="quick">
+        <button class="btn" id="q-adm" type="button"></button>
+        <button class="btn alt" id="q-reg" type="button"></button>
       </div>
     </div>
 
@@ -409,6 +446,7 @@ textarea{resize:vertical}
         <button class="btn" id="b-chpw" type="button">पासवर्ड बदला</button>
       </div>
     </div>
+  <div class="credit"><svg class="logo" width="22" height="22" aria-hidden="true"><use href="#logo"/></svg><span>संकल्पना व निर्मिती: <b>सोमनाथ गायकवाड</b> <em>(Digischool)</em></span></div>
   </main>
 </section>
 
@@ -467,11 +505,22 @@ function toast(m, err) {
   const t = $('toast'); t.textContent = m; t.className = err ? 'err' : '';
   clearTimeout(toastT); toastT = setTimeout(() => t.classList.add('hide'), err ? 6000 : 3000);
 }
-function show(v) { ['splash','auth','force','app'].forEach(x => $(x).classList.toggle('hide', x !== v)); window.scrollTo(0, 0); }
+function show(v) {
+  ['splash','auth','force','app'].forEach(x => $(x).classList.toggle('hide', x !== v));
+  const el = $(v); el.classList.remove('anim'); void el.offsetWidth; el.classList.add('anim');
+  window.scrollTo(0, 0);
+}
+document.addEventListener('pointerdown', e => {
+  const b = e.target.closest('.cta'); if (!b || b.disabled) return;
+  const r = b.getBoundingClientRect(), d = Math.max(r.width, r.height), s = document.createElement('span');
+  s.className = 'ripple';
+  s.style.cssText = 'width:' + d + 'px;height:' + d + 'px;left:' + (e.clientX - r.left - d / 2) + 'px;top:' + (e.clientY - r.top - d / 2) + 'px';
+  b.appendChild(s); setTimeout(() => s.remove(), 650);
+});
 async function busy(btn, fn) {
-  btn.disabled = true;
+  btn.disabled = true; btn.classList.add('loading');
   try { await fn(); } catch (e) { console.error(e); toast(emsg(e), true); }
-  finally { btn.disabled = false; }
+  finally { btn.disabled = false; btn.classList.remove('loading'); }
 }
 const pwOk = p => p.length >= 8 && /[A-Za-z]/.test(p) && /\d/.test(p);
 const PWMSG = 'पासवर्ड किमान ८ अक्षरांचा असावा व त्यात अक्षर आणि अंक दोन्ही हवेत.';
@@ -583,8 +632,6 @@ function enterApp() {
   const p = school.profile || {};
   $('h-name').textContent = me.name || me.email;
   $('h-school').textContent = p.name || '';
-  $('d-hello').textContent = 'नमस्कार, ' + (me.name || '');
-  $('d-role').textContent = me.role === 'admin' ? 'Admin' : 'Staff';
   $('n-staff').classList.toggle('hide', me.role !== 'admin');
   fillProfile();
   setLang((school.profile && school.profile.docLang) || 'mr');
@@ -775,7 +822,8 @@ const T = {
     pv:{ adm:'प्रवेश अर्ज', lc:'LC' },
     langMsg:'तुम्ही मराठी भाषा निवडलेली आहे. सर्व फॉर्म व LC मराठीत दिसतील अथवा तयार होतील.',
     langChange:'भाषा बदलल्यास आधी भरलेली निवड-यादीतील माहिती (धर्म, वर्ग, लिंग, मातृभाषा इ.) पुन्हा निवडावी लागेल. भाषा बदलायची?',
-    nat:'भारतीय', state:'महाराष्ट्र'
+    nat:'भारतीय', state:'महाराष्ट्र',
+    hi:'नमस्कार', dStu:'विद्यार्थी', dLc:'दिलेले LC', dReg:'ज.नं. बाकी', dInc:'LC माहिती अपूर्ण'
   },
   en: {
     students:'Students', addAdm:'+ Admission form', addReg:'+ Register entry',
@@ -801,7 +849,8 @@ const T = {
     pv:{ adm:'Admission form', lc:'LC' },
     langMsg:'You have selected English. All forms and LCs will be shown and generated in English.',
     langChange:'Changing the language means previously saved drop-down values (religion, class, gender, mother tongue, etc.) must be selected again. Change the language?',
-    nat:'Indian', state:'Maharashtra'
+    nat:'Indian', state:'Maharashtra',
+    hi:'Hello', dStu:'Students', dLc:'LCs issued', dReg:'Reg. No. pending', dInc:'LC details incomplete'
   }
 };
 const t_ = () => T[LANG];
@@ -885,6 +934,16 @@ function applyLang() {
   $('sf-rep-h').textContent = t.printH; $('sf-rep-adm').textContent = t.repAdm; $('sf-rep-lc').textContent = t.repLc;
   $('pv-close').textContent = t.close;
   document.querySelector('#nav [data-tab="students"]').textContent = t.students;
+  renderDash();
+}
+function renderDash() {
+  if (!me) return;
+  const t = t_(), p = (school && school.profile) || {};
+  $('d-hello').textContent = t.hi + ', ' + (me.name || '');
+  $('d-school').textContent = p.name || '';
+  $('d-logo').innerHTML = p.logo ? '<img src="' + p.logo + '" alt="">' : '<svg width="40" height="40" aria-hidden="true"><use href="#logo"/></svg>';
+  $('d-l-stu').textContent = t.dStu; $('d-l-lc').textContent = t.dLc; $('d-l-reg').textContent = t.dReg; $('d-l-inc').textContent = t.dInc;
+  $('q-adm').textContent = t.addAdm; $('q-reg').textContent = t.addReg;
 }
 
 function fieldHTML(f) {
@@ -974,6 +1033,7 @@ async function loadStudents(force) {
 function renderStudents() {
   const t = t_(), all = Object.values(students);
   $('d-stu').textContent = all.length; $('d-lc').textContent = all.filter(s => s.lcIssued).length;
+  $('d-reg').textContent = all.filter(s => !s.generalRegNo).length; $('d-inc').textContent = all.filter(s => miss(s, LC_REQ).length).length;
   const cls = [...new Set(all.map(s => s.currentClass).filter(Boolean))];
   const sel = $('st-class'), cur = sel.value;
   sel.innerHTML = '<option value="">' + esc(t.allClass) + '</option>' + CL[I()].filter(c => cls.includes(c)).map(c => '<option>' + c + '</option>').join('');
@@ -1066,7 +1126,7 @@ $('pf-lang').onchange = () => showLangMsg('pf-lang-msg', $('pf-lang').value, tru
 $('r-lang').onchange = () => showLangMsg('r-lang-msg', $('r-lang').value, true);
 function resetStudents() {
   students = {}; stLoaded = false; editingId = null; stFilter = 'all'; sfPhoto = null; sfPhotoDirty = false; showPhoto(null);
-  $('st-rows').innerHTML = ''; $('st-count').textContent = ''; $('d-stu').textContent = '0'; $('d-lc').textContent = '0';
+  $('st-rows').innerHTML = ''; $('st-count').textContent = ''; $('d-stu').textContent = '0'; $('d-lc').textContent = '0'; $('d-reg').textContent = '0'; $('d-inc').textContent = '0';
   $('v-print').classList.add('hide'); curRep = null;
   $('r-lang').value = 'mr'; $('r-lang-msg').classList.add('hide');
   setLang('mr'); $('pf-lang-msg').classList.add('hide');
@@ -1086,7 +1146,7 @@ function reportLcMr(s, p) {
   const D = (l, a, b) => '<tr><th rowspan="2">' + l + '</th><td class="sb">अंकी :</td><td>' + dash(a) + '</td></tr><tr><td class="sb">अक्षरी :</td><td>' + dash(b) + '</td></tr>';
   const place = 'गाव/शहर: ' + esc(s.birthPlace || '') + '&nbsp;&nbsp; तालुका: ' + esc(s.birthTaluka || '') + '&nbsp;&nbsp; जिल्हा: ' + esc(s.birthDistrict || '') + '&nbsp;&nbsp; राज्य: ' + esc(s.birthState || '');
   const cls = s.currentClass || '';
-  const prev = s.prevSchool ? s.prevSchool + (s.prevClass ? ', इयत्ता- ' + mcls(s.prevClass) : '') : 'नवीन';
+  const prev = (s.prevSchool || 'नवीन') + (s.prevClass ? ', इयत्ता- ' + mcls(s.prevClass) : '');
   return '<div class="hd"><div class="lg">' + logoImg(p) + '</div><div class="hc"><div class="sn">' + dash(p.name) + '</div><div class="ss">ता. ' + dash(p.taluka) + ' &nbsp;जि. ' + dash(p.district) + '</div></div></div>' +
     '<div class="mt"><div>फोन नंबर : ' + dash(p.phone) + '<br>UDISE CODE : ' + dash(p.udise) + '<br>RTE मान्यता क्र. : ' + (dash(p.rte) || '---') + '</div>' +
     '<div>ई - मेल : ' + dash(p.email) + '<br>जनरल रजि. नंबर : ' + dash(s.generalRegNo) + ' &nbsp; बुक नंबर- ' + dash(s.bookNo) + '<br>Serial No : ' + dash(s.lcSerial) + '</div></div>' +
@@ -1127,8 +1187,8 @@ function reportLcEn(s, p) {
     R(6, 'Race, Caste and sub - Caste', [s.religion, s.caste, s.subCaste].filter(Boolean).join(' - ')) +
     R(7, 'Place of Birth<br><span style="font-weight:400">(Place, Taluka, District, State, Country)</span>', place) +
     '<tr><td class="n" rowspan="2">8</td><th rowspan="2">Date of Birth</th><td>In figures</td><td colspan="3">' + dash(fmtD(s.dob)) + '</td></tr><tr><td>In Words</td><td colspan="3">' + dash(s.dobWords || dobWords(s.dob)[1]) + '</td></tr>' +
-    R2(9, 'Last School Attended', s.prevSchool || 'New', 'Standard', s.prevSchool ? s.prevClass : '-') +
-    R2(10, 'Admission Date &amp; STD.', fmtD(s.admissionDate), 'Standard', s.admClass) +
+    R(9, 'Last School Attended &amp; STD.', (s.prevSchool || 'New') + (s.prevClass ? ', ' + s.prevClass : '')) +
+    R(10, 'Admission Date', fmtD(s.admissionDate)) +
     R(11, 'Progress', s.progress) + R(12, 'Conduct', s.conduct) + R(13, 'Date of Leaving School', fmtD(s.leaveDate)) +
     R(14, 'Standard in which Studing &amp; since when', cls + (s.sinceDate ? ' Standard, since ' + fmtD(s.sinceDate) : '')) +
     R(15, 'Reason of leaving School', s.leaveReason) + R(16, 'Remarks', s.remarks || 'No alteration or erasure has been made in this record.') + '</table>' +
@@ -1219,6 +1279,13 @@ $('pv-print').onclick = e => busy(e.target, async () => {
   }
   window.print();
 });
+document.querySelectorAll('.tile').forEach(b => { b.onclick = () => {
+  stFilter = b.dataset.go;
+  document.querySelectorAll('#st-chips button').forEach(x => x.classList.toggle('on', x.dataset.f === stFilter));
+  tab('students');
+}; });
+$('q-adm').onclick = () => { tab('students'); loadStudents().then(() => openForm('adm')).catch(e => toast(emsg(e), true)); };
+$('q-reg').onclick = () => { tab('students'); loadStudents().then(() => openForm('reg')).catch(e => toast(emsg(e), true)); };
 setLang('mr');
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
