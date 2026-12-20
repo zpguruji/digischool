@@ -482,6 +482,20 @@ td b{font-weight:600}
 #xl-panel .hint{margin:6px 0 0;line-height:1.45}
 .xlhelp{margin:0 0 var(--sp-3)}
 .xlhelp summary{cursor:pointer;font-size:var(--fs-14);color:var(--accent);font-weight:600;padding:2px 0}
+.chk{display:flex;align-items:center;gap:8px;font-size:var(--fs-14);margin:2px 0 var(--sp-3);cursor:pointer}
+.chk input{width:18px;height:18px;accent-color:var(--accent)}
+.lrrow{display:flex;gap:10px;align-items:flex-start;padding:10px 2px;border-bottom:1px solid var(--line)}
+.lrrow:last-child{border-bottom:0}
+.lrrow .lrm{flex:1;min-width:0}
+.lrrow b{display:block;font-size:var(--fs-15);font-weight:600}
+.lrrow small{display:block;color:var(--muted);font-size:var(--fs-13);line-height:1.4}
+.lrrow .lrn{font-family:var(--num);font-weight:700;font-size:var(--fs-15);white-space:nowrap}
+.lrrow .lrd{font-size:var(--fs-13);color:var(--muted);text-align:right;white-space:nowrap}
+.lrempty{padding:18px 4px;color:var(--muted);font-size:var(--fs-14)}
+.lrhead{display:flex;gap:10px;padding:0 2px 6px;border-bottom:1px solid var(--rule);font-size:var(--fs-13);color:var(--muted);font-weight:600}
+.lrhead span:first-child{flex:1}
+.lrhead span:nth-child(2){width:64px;text-align:center}
+.lrhead span:nth-child(3){width:104px;text-align:right}
 .xlsum{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 var(--sp-3)}
 .xlpill{border-radius:999px;padding:6px 12px;font-size:var(--fs-13);font-weight:700;background:#eef2f9;color:var(--ink);font-family:var(--num)}
 .xlpill.ok{background:#e6f6ec;color:#1f7a45}
@@ -720,7 +734,7 @@ td b{font-weight:600}
           </div>
           <div class="tiles">
             <button class="tile" data-go="all" type="button"><span class="ic"><svg aria-hidden="true"><use href="#i-stu"/></svg></span><b id="d-stu">0</b><span id="d-l-stu"></span></button>
-            <button class="tile t2" data-go="all" type="button"><span class="ic"><svg aria-hidden="true"><use href="#i-lc"/></svg></span><b id="d-lc">0</b><span id="d-l-lc"></span></button>
+            <button class="tile t2" data-go="lcreg" type="button"><span class="ic"><svg aria-hidden="true"><use href="#i-lc"/></svg></span><b id="d-lc">0</b><span id="d-l-lc"></span></button>
             <button class="tile t3" data-go="reg" type="button"><span class="ic"><svg aria-hidden="true"><use href="#i-reg"/></svg></span><b id="d-reg">0</b><span id="d-l-reg"></span></button>
             <button class="tile t4" data-go="lc" type="button"><span class="ic"><svg aria-hidden="true"><use href="#i-inc"/></svg></span><b id="d-inc">0</b><span id="d-l-inc"></span></button>
             <button class="tile t5 link" id="t-contact" type="button"><span class="ic"><svg aria-hidden="true"><use href="#i-chat"/></svg></span><b>संपर्क साधा</b><span>WhatsApp वर संदेश</span></button>
@@ -733,6 +747,16 @@ td b{font-weight:600}
           <div class="panel" id="d-recent-wrap">
             <div class="bar"><h2>अलीकडील विद्यार्थी</h2></div>
             <div id="d-recent"></div>
+          </div>
+        </div>
+
+        <!-- LC नोंदवही -->
+        <div id="tab-lcreg" class="hide">
+          <div class="panel">
+            <div class="bar"><h2 id="lr-h">LC नोंदवही</h2></div>
+            <p class="hint" id="lr-hint"></p>
+            <div id="lr-rows"></div>
+            <button class="btn alt" id="lr-back" type="button" style="margin-top:14px">← डॅशबोर्ड</button>
           </div>
         </div>
 
@@ -775,10 +799,16 @@ td b{font-weight:600}
               <button class="btn alt" id="xl-exp" type="button">⬇︎ Excel एक्सपोर्ट</button>
               <button class="btn alt" id="xl-tpl" type="button">⬇︎ रिकामा नमुना</button>
             </div>
+            <label class="chk"><input type="checkbox" id="xl-aad"><span id="xl-aad-l">आधार क्रमांक समाविष्ट करा</span></label>
             <div class="xlrow one">
               <button class="btn primary" id="xl-imp" type="button">⬆︎ Excel आयात करा</button>
             </div>
+            <div class="xlrow">
+              <button class="btn alt" id="bk-exp" type="button">⬇︎ पूर्ण बॅकअप (फोटोसह)</button>
+              <button class="btn alt" id="bk-imp" type="button">⬆︎ बॅकअप परत आणा</button>
+            </div>
             <input type="file" id="xl-file" accept=".xlsx,.xls,.csv" class="hide" aria-hidden="true" tabindex="-1">
+            <input type="file" id="bk-file" accept=".json,application/json" class="hide" aria-hidden="true" tabindex="-1">
           </div>
           <div id="st-form" class="hide">
             <div class="panel">
@@ -897,6 +927,7 @@ td b{font-weight:600}
   <div class="pbar">
     <button class="btn sm alt" id="pv-close" type="button">← परत</button>
     <span id="pv-title"></span>
+    <button class="btn sm alt hide" id="pv-lcnote" type="button">LC दिला नोंदवा</button>
     <button class="btn sm on-dark" id="pv-print" type="button">प्रिंट / PDF</button>
   </div>
   <p class="pnote hide" id="pv-note">LC प्रिंट फक्त मुख्याध्यापक (Admin) करू शकतात. तुम्ही preview पाहू शकता.</p>
@@ -1257,14 +1288,15 @@ function enterApp() {
   loadStudents().catch(() => {});
   show('app');
 }
-const TITLES = { dash:'डॅशबोर्ड', students:'विद्यार्थी', profile:'शाळा प्रोफाइल', staff:'कर्मचारी', pw:'पासवर्ड' };
+const TITLES = { dash:'डॅशबोर्ड', students:'विद्यार्थी', lcreg:'LC नोंदवही', profile:'शाळा प्रोफाइल', staff:'कर्मचारी', pw:'पासवर्ड' };
 function tab(t) {
   document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === t));
-  ['dash','students','profile','staff','pw'].forEach(x => $('tab-' + x).classList.toggle('hide', x !== t));
+  ['dash','students','lcreg','profile','staff','pw'].forEach(x => $('tab-' + x).classList.toggle('hide', x !== t));
   $('pg-title').textContent = TITLES[t] || '';
   $('add-menu').classList.add('hide');
   if (t === 'staff') loadStaff();
   if (t === 'students') loadStudents().catch(e => toast(emsg(e), true));
+  if (t === 'lcreg') loadLcReg();
   window.scrollTo(0, 0);
 }
 $('nav').onclick = e => { const b = e.target.closest('button[data-tab]'); if (b) tab(b.dataset.tab); };
@@ -1522,6 +1554,18 @@ const T = {
     lcAsk:n => 'LC क्रमांक ' + n + ' प्रिंट करायचा?',
     lcAskDone:'LC प्रिंट झाला का?\n\n"ठीक" दाबल्यास "LC दिला" अशी नोंद होईल.',
     lcNoteDone:'LC दिल्याची नोंद झाली.',
+    lrTitle:'LC नोंदवही',
+    lrHint:'कोणाला, कधी आणि कोणत्या क्रमांकाने LC दिला याची नोंद.',
+    lrEmpty:'अजून एकही LC दिलेला नाही.',
+    lrErr:'नोंदी आणल्या जाऊ शकल्या नाहीत.',
+    lrBy:'दिले',
+    aadChk:'आधार क्रमांक समाविष्ट करा',
+    bkExp:'⬇︎ पूर्ण बॅकअप (फोटोसह)',
+    bkImp:'⬆︎ बॅकअप परत आणा',
+    bkDone:'बॅकअप डाउनलोड झाला.',
+    bkBad:'ही फाईल Digischool बॅकअप नाही.',
+    bkQ:n => n + ' विद्यार्थ्यांचा बॅकअप परत आणायचा?\nसध्याची माहिती त्यावर लिहिली जाईल.',
+    bkOk:'बॅकअप परत आणला.',
     penDup: n => 'हा PEN दुसऱ्या विद्यार्थ्याकडे आहे: ' + n, regDup: n => 'हा जनरल रजि. नं. दुसऱ्या विद्यार्थ्याकडे आहे: ' + n,
     merge: (n, r) => 'हा विद्यार्थी आधीच यादीत आहे: ' + n + (r ? ' (ज.नं. ' + r + ')' : '') + '.\nनवीन माहिती त्यात एकत्र करायची?\n(रिकामी माहिती जुनी माहिती पुसणार नाही.)',
     merged:'माहिती एकत्र केली.', saved:'विद्यार्थी जतन केला.', deleted:'विद्यार्थी हटवला.', delQ: n => n + ' हा विद्यार्थी कायमचा हटवायचा?',
@@ -1595,6 +1639,18 @@ const T = {
     lcAsk:n => 'Print LC No. ' + n + '?',
     lcAskDone:'Was the LC printed?\n\nTap OK to record it as issued.',
     lcNoteDone:'LC recorded as issued.',
+    lrTitle:'LC register',
+    lrHint:'A record of who received an LC, when, and with which number.',
+    lrEmpty:'No LC has been issued yet.',
+    lrErr:'The records could not be loaded.',
+    lrBy:'Issued',
+    aadChk:'Include Aadhaar numbers',
+    bkExp:'⬇︎ Full backup (with photos)',
+    bkImp:'⬆︎ Restore backup',
+    bkDone:'Backup downloaded.',
+    bkBad:'This file is not a Digischool backup.',
+    bkQ:n => 'Restore ' + n + ' students from this backup?\nCurrent details will be overwritten.',
+    bkOk:'Backup restored.',
     penDup: n => 'This PEN belongs to another student: ' + n, regDup: n => 'This General Register No. belongs to another student: ' + n,
     merge: (n, r) => 'This student is already in the list: ' + n + (r ? ' (Reg. No. ' + r + ')' : '') + '.\nMerge the new details into that record?\n(Blank fields will not erase existing details.)',
     merged:'Details merged.', saved:'Student saved.', deleted:'Student deleted.', delQ: n => 'Delete ' + n + ' permanently?',
@@ -1657,6 +1713,7 @@ const FDEF = [
   { s:'id', k:'pen', l:['PEN क्रमांक','PEN No.'], x:20 },
   { s:'id', k:'generalRegNo', l:['जनरल रजि. क्रमांक','General Register No.'], m:'numeric', x:8 },
   { s:'id', k:'aadhaar', l:['विद्यार्थी आधार क्रमांक','Student Aadhaar No.'], m:'numeric', x:14 },
+  { s:'id', k:'saralId', l:['SARAL वरील Student ID','SARAL Student ID'], x:14 },
   { s:'id', k:'admissionDate', l:['दाखल तारीख','Date of admission'], t:'date' },
   { s:'id', k:'admClass', l:['प्रवेश दिलेला वर्ग','Class admitted'], t:'select', o:CL },
   { s:'id', k:'academicYear', l:['शैक्षणिक वर्ष (उदा. 2026-27)','Academic year (e.g. 2026-27)'], x:9 },
@@ -1877,6 +1934,86 @@ function backToList(force) {
   $('st-form').classList.add('hide'); $('st-list').classList.remove('hide'); renderStudents(); window.scrollTo(0, 0);
 }
 
+const fmtDT = d => { if (!d) return ''; const p = n => String(n).padStart(2, '0'); return p(d.getDate()) + '/' + p(d.getMonth() + 1) + '/' + d.getFullYear() + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()); };
+function lrRender(list) {
+  const t = t_(), box = $('lr-rows');
+  if (!list || !list.length) { box.innerHTML = '<p class="lrempty">' + esc(t.lrEmpty) + '</p>'; return; }
+  box.innerHTML = '<div class="lrhead"><span>विद्यार्थी</span><span>LC क्र.</span><span>दिनांक</span></div>' + list.map(r => {
+    const sub = [r.generalRegNo ? 'ज.नं. ' + r.generalRegNo : '', r.bookNo ? 'पुस्तक ' + r.bookNo : '',
+      r.by ? t.lrBy + ': ' + r.by : ''].filter(Boolean).join(' · ');
+    return '<div class="lrrow"><div class="lrm"><b>' + esc(r.name || '—') + '</b>' +
+      (sub ? '<small>' + esc(sub) + '</small>' : '') + '</div>' +
+      '<div class="lrn">' + esc(r.lcSerial || '—') + '</div>' +
+      '<div class="lrd">' + esc(fmtDT(r.when)) + '</div></div>';
+  }).join('');
+}
+async function loadLcReg() {
+  const t = t_(), box = $('lr-rows');
+  box.innerHTML = '<p class="lrempty">…</p>';
+  try {
+    const snap = await getDocs(collection(db, 'schools', me.schoolId, 'lcRecords'));
+    const names = {};
+    if (me.role === 'admin') {
+      try {
+        const us = await getDocs(query(collection(db, 'users'), where('schoolId', '==', me.schoolId)));
+        us.forEach(u => { const d = u.data(); names[u.id] = d.name || d.email || ''; });
+      } catch (e) { /* नावांशिवाय चालेल */ }
+    }
+    const list = snap.docs.map(d => {
+      const r = d.data();
+      const w = r.issuedAt && r.issuedAt.toDate ? r.issuedAt.toDate() : null;
+      return { name:r.name, lcSerial:r.lcSerial, bookNo:r.bookNo, generalRegNo:r.generalRegNo, when:w, by:names[r.issuedBy] || '' };
+    }).sort((a, b) => (b.when ? b.when.getTime() : 0) - (a.when ? a.when.getTime() : 0));
+    lrRender(list);
+  } catch (e) { console.error(e); box.innerHTML = '<p class="lrempty">' + esc(t.lrErr) + '</p>'; }
+}
+async function bkExport() {
+  const t = t_();
+  try {
+    await loadStudents(true);
+    const list = Object.values(students);
+    const photos = {};
+    for (const st of list) {
+      if (!st.hasPhoto) continue;
+      try { const d = await getDoc(doc(db, 'schools', me.schoolId, 'photos', st.id)); if (d.exists()) photos[st.id] = d.data().data || ''; } catch (e) { /* फोटो सोडा */ }
+    }
+    const data = { app:'digischool', v:1, at:new Date().toISOString(), profile:(school && school.profile) || {}, students:list, photos };
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(data)], { type:'application/json' }));
+    a.download = 'digischool-backup-' + new Date().toLocaleDateString('en-CA') + '.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 8000);
+    toast(t.bkDone);
+  } catch (e) { console.error(e); toast(emsg(e), true); }
+}
+async function bkRestore(file) {
+  const t = t_();
+  let data = null;
+  try { data = JSON.parse(await file.text()); } catch (e) { return toast(t.bkBad, true); }
+  if (!data || data.app !== 'digischool' || !Array.isArray(data.students)) return toast(t.bkBad, true);
+  if (!confirm(t.bkQ(data.students.length))) return;
+  try {
+    let batch = writeBatch(db), n = 0;
+    const flush = async () => { if (n) { await batch.commit(); batch = writeBatch(db); n = 0; } };
+    for (const st of data.students) {
+      if (!st || !st.id) continue;
+      const rest = Object.assign({}, st);
+      delete rest.id; delete rest.createdAt; delete rest.updatedAt;
+      rest.updatedAt = serverTimestamp(); rest.updatedBy = me.uid;
+      batch.set(doc(db, 'schools', me.schoolId, 'students', st.id), rest, { merge:true }); n++;
+      if (n >= 400) await flush();
+    }
+    for (const [sid, durl] of Object.entries(data.photos || {})) {
+      if (!durl) continue;
+      batch.set(doc(db, 'schools', me.schoolId, 'photos', sid), { data:durl, updatedAt: serverTimestamp() }, { merge:true }); n++;
+      if (n >= 400) await flush();
+    }
+    await flush();
+    if (data.profile && me.role === 'admin') await updateDoc(doc(db, 'schools', me.schoolId), { profile:data.profile });
+    await loadStudents(true);
+    toast(t.bkOk);
+  } catch (e) { console.error(e); toast(emsg(e), true); }
+}
 async function loadStudents(force) {
   if (stLoaded && !force) return;
   const snap = await getDocs(collection(db, 'schools', me.schoolId, 'students'));
@@ -2162,7 +2299,7 @@ function reportIdCard(s, p, photo) {
     '<tr>' + l('४. जन्मतारीख (अंकी व अक्षरी)') + v(s.dob ? fmtD(s.dob) + ' (' + dobWords(s.dob)[0] + ')' : '') + '</tr>' +
     '<tr>' + l('५. जनरल रजिस्टर नंबर (G.R. No.)') + v(s.generalRegNo, ' colspan="2"') + '</tr>' +
     '<tr>' + l('६. UDISE वरील PEN No.') + v(s.pen, ' colspan="2"') + '</tr>' +
-    '<tr>' + l('७. SARAL वरील Student ID') + v('', ' colspan="2"') + '</tr>' +
+    '<tr>' + l('७. SARAL वरील Student ID') + v(s.saralId, ' colspan="2"') + '</tr>' +
     '<tr>' + l('८. आधारकार्ड क्रमांक (Aadhaar No.)') + v(s.aadhaar ? fmtAad(s.aadhaar) : '', ' colspan="2"') + '</tr>' +
     '<tr>' + l('९. खेळाडूची जन्मखूण (Identification Mark)') + v('', ' colspan="2"') + '</tr>' +
     '<tr>' + l('१०. सहभागी कला / क्रीडा प्रकार') + v('', ' colspan="2"') + '</tr>' +
@@ -2274,6 +2411,7 @@ async function openReport(kind) {
   $('pg-size').textContent = '@page{size:A4 ' + (kind === 'ng' ? 'landscape' : 'portrait') + ';margin:0}';
   $('v-print').style.setProperty('--z', Math.min(1, (window.innerWidth - 20) / pw));
   // फक्त मुख्याध्यापक (admin) LC प्रिंट करू शकतात
+  $('pv-lcnote').classList.toggle('hide', !(kind === 'lc' && me.role === 'admin' && !s.lcIssued));
   const lock = (lc || kind === 'ng') && me.role !== 'admin';
   $('pv-print').classList.toggle('hide', lock);
   $('pv-note').classList.toggle('hide', !lock);
@@ -2306,6 +2444,12 @@ async function lcNoteIssued(studentId) {
     toast(t_().lcNoteDone);
   } catch (err) { console.error(err); toast(emsg(err), true); }
 }
+$('pv-lcnote').onclick = e => busy(e.target, async () => {
+  if (!curRep || curRep.kind !== 'lc') return;
+  if (!confirm(t_().lcAskDone)) return;
+  await lcNoteIssued(curRep.id);
+  $('pv-lcnote').classList.add('hide');
+});
 function askLcIssued(studentId) {
   if (!students[studentId]) return;
   setTimeout(() => { if (confirm(t_().lcAskDone)) lcNoteIssued(studentId); }, 250);
@@ -2328,6 +2472,7 @@ $('pv-print').onclick = e => busy(e.target, async () => {
   }
 });
 document.querySelectorAll('.tile[data-go]').forEach(b => { b.onclick = () => {
+  if (b.dataset.go === 'lcreg') { tab('lcreg'); return; }
   stFilter = b.dataset.go;
   document.querySelectorAll('#st-chips button').forEach(x => x.classList.toggle('on', x.dataset.f === stFilter));
   tab('students');
@@ -2618,6 +2763,10 @@ function xlBuildWorkbook(d) {
 }
 async function xlExport(blank) {
   const t = t_().xl, d = xlSheetRows(blank);
+  if (!($('xl-aad') && $('xl-aad').checked)) {
+    const ia = d.cols.findIndex(c => c.k === 'aadhaar'), ip = d.cols.findIndex(c => c.k === 'parentAadhaar');
+    if (ia >= 0 || ip >= 0) d.rows = d.rows.map((r, i) => i < 2 ? r : r.map((v, j) => (j === ia || j === ip) ? '' : v));
+  }
   try {
     const buf = xlBuildWorkbook(d);
     const blob = new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
@@ -2781,7 +2930,24 @@ function xlLabels() {
   if ($('xl-title')) $('xl-title').textContent = t.xl.impTitle;
   if ($('xl-go')) $('xl-go').textContent = t.xl.go;
   if ($('xl-cancel')) $('xl-cancel').textContent = t.xl.cancel;
+  const g = t_();
+  if ($('xl-aad-l')) $('xl-aad-l').textContent = g.aadChk;
+  if ($('bk-exp')) $('bk-exp').textContent = g.bkExp;
+  if ($('bk-imp')) $('bk-imp').textContent = g.bkImp;
+  if ($('lr-h')) $('lr-h').textContent = g.lrTitle;
+  if ($('lr-hint')) $('lr-hint').textContent = g.lrHint;
 }
+$('lr-back').onclick = () => tab('dash');
+$('bk-exp').onclick = e => busy(e.target, bkExport);
+$('bk-imp').onclick = () => {
+  if (!me || me.role !== 'admin') return toast(t_().xl.adminOnly, true);
+  $('bk-file').click();
+};
+$('bk-file').onchange = async e => {
+  const f = e.target.files && e.target.files[0];
+  e.target.value = '';
+  if (f) await bkRestore(f);
+};
 $('xl-exp').onclick = e => busy(e.target, async () => { await loadStudents(); await xlExport(false); });
 $('xl-tpl').onclick = e => busy(e.target, () => xlExport(true));
 $('xl-imp').onclick = () => {
