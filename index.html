@@ -243,16 +243,20 @@ main{max-width:100%;padding:var(--sp-4) var(--sp-4) calc(92px + env(safe-area-in
 .hero>div{position:relative;z-index:1;min-width:0}
 .hero-hi{font-weight:700;font-size:var(--fs-20);line-height:1.25}
 .hero-sch{color:#b8c3e6;font-size:var(--fs-15)}
-.tiles{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-3);margin-bottom:var(--sp-4)}
-@media(min-width:700px){.tiles{grid-template-columns:repeat(4,1fr)}}
-.tile{display:flex;flex-direction:column;gap:6px;text-align:left;border:0;background:#fff;border-radius:var(--r-card);padding:var(--sp-4);cursor:pointer;box-shadow:var(--shadow)}
-.tile .ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:#eef2f9;color:var(--accent)}
-.tile .ic svg{width:20px;height:20px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:var(--sp-4)}
+@media(min-width:700px){.tiles{grid-template-columns:repeat(3,1fr)}}
+.tile{display:flex;flex-direction:column;gap:3px;text-align:left;border:0;background:#fff;border-radius:var(--r-card);padding:11px 13px;cursor:pointer;box-shadow:var(--shadow);min-width:0;text-decoration:none;color:var(--ink)}
+.tile .ic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:#eef2f9;color:var(--accent);margin-bottom:3px}
+.tile .ic svg{width:17px;height:17px}
 .tile.t2 .ic{background:#fff4e0;color:#a26a00}
 .tile.t3 .ic{background:#e6faf7;color:#0f7a6b}
 .tile.t4 .ic{background:#fdeeec;color:var(--stamp)}
-.tile b{display:block;font-family:var(--num);font-size:var(--fs-32);font-weight:600;line-height:1.05}
-.tile span{color:var(--muted);font-size:var(--fs-13);line-height:1.35}
+.tile.t5 .ic{background:#e8f7ef;color:#0b7a4b}
+.tile.t6 .ic{background:#eaeefb;color:var(--brand)}
+.tile b{display:block;font-family:var(--num);font-size:var(--fs-24);font-weight:600;line-height:1.15}
+.tile span{color:var(--muted);font-size:var(--fs-13);line-height:1.3}
+.tile.link b{font-family:var(--body);font-size:var(--fs-16);font-weight:700;line-height:1.2;color:var(--ink)}
+.tile.link span{font-size:12.5px}
 .quick{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-3);margin-bottom:var(--sp-4)}
 .quick .btn{min-height:48px}
 #d-recent-wrap{display:none}
@@ -380,6 +384,58 @@ td b{font-weight:600}
   .anim{animation:rise .35s cubic-bezier(.2,.7,.2,1)}
   @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 }
+
+/* ============ 11. पॅनेल: App गाईड व संपर्क ============ */
+.sheetwrap{position:fixed;inset:0;z-index:70;background:rgba(18,28,61,.55);display:flex;align-items:flex-end;justify-content:center;padding:0}
+@media(min-width:700px){.sheetwrap{align-items:center;padding:var(--sp-5)}}
+.sheetbox{background:var(--paper);width:100%;max-width:600px;height:auto;max-height:92vh;display:flex;flex-direction:column;overflow:hidden;border-radius:20px 20px 0 0;box-shadow:0 -8px 30px rgba(18,28,61,.3)}
+.sheetbox:focus{outline:none}
+@media(min-width:700px){.sheetbox{max-height:min(88vh,820px);border-radius:var(--r-card);box-shadow:0 24px 60px rgba(18,28,61,.4)}}
+.shead{flex:none;display:flex;align-items:center;gap:var(--sp-3);background:var(--ink);color:#fff;padding:10px var(--sp-4);padding-top:calc(10px + env(safe-area-inset-top));min-height:56px}
+.shead h2{margin:0;font-size:var(--fs-20);flex:1;min-width:0;line-height:1.25}
+.sclose{flex:none;width:40px;height:40px;border-radius:10px;border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;font-size:17px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.sclose:hover{background:rgba(255,255,255,.14)}
+.sbody{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:var(--sp-4);padding-bottom:calc(var(--sp-6) + env(safe-area-inset-bottom))}
+.slead{margin:0 0 var(--sp-3);color:var(--muted);font-size:var(--fs-15);line-height:1.5}
+.cwho{display:flex;align-items:center;gap:12px;margin:0 0 var(--sp-3)}
+.cwho .cav{width:56px;height:56px;border-radius:50%;flex:none;overflow:hidden;background:#e6edf7;display:grid;place-items:center;border:1px solid var(--rule);color:#2b3f9e;font-weight:700;font-size:20px}
+.cwho .cav img{width:100%;height:100%;object-fit:cover;display:block}
+.cwho b{display:block;font-size:var(--fs-16);color:var(--ink)}
+.cwho span{display:block;font-size:var(--fs-13);color:var(--muted)}
+/* गाईड: क्रमांक + चिन्ह + शीर्षक + उपशीर्षक, उघडणारे शरीर */
+.glist{display:flex;flex-direction:column;gap:10px}
+.gstep{background:#fff;border-radius:14px;box-shadow:var(--shadow-sm);overflow:hidden}
+.ghead{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;padding:12px;cursor:pointer;color:var(--ink)}
+.gnum{flex:none;width:30px;height:30px;border-radius:9px;background:#e6faf7;color:#0f7a6b;font-family:var(--num);font-weight:600;font-size:var(--fs-15);display:grid;place-items:center}
+.gic{flex:none;width:30px;height:30px;border-radius:9px;background:#eef2f9;color:var(--accent);display:grid;place-items:center}
+.gic svg{width:17px;height:17px}
+.gtxt{flex:1;min-width:0}
+.gtxt b{display:block;font-size:var(--fs-15);font-weight:700;line-height:1.3}
+.gtxt small{display:block;color:var(--muted);font-size:12.5px;line-height:1.3;font-family:var(--num);font-weight:400}
+.gcar{flex:none;width:20px;height:20px;position:relative;color:var(--muted);transition:transform .18s}
+.gcar::before{content:"";position:absolute;left:6px;top:5px;width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg)}
+.gstep.open .gcar{transform:rotate(180deg)}
+.gbody{display:none;padding:0 14px 14px 52px;font-size:var(--fs-15);line-height:1.55;color:var(--ink)}
+.gstep.open .gbody{display:block}
+.gbody p{margin:0 0 8px}
+.gbody p:last-child{margin-bottom:0}
+.gbody b{font-weight:700}
+/* संपर्क: विषय-चिप्स, संदेश, WhatsApp बटण */
+.chips3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 var(--sp-4)}
+.chip{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:78px;padding:8px 6px;border:1.5px solid var(--rule);background:#fff;border-radius:12px;color:var(--ink);font-size:13px;font-weight:600;line-height:1.25;text-align:center;cursor:pointer}
+.chip em{font-style:normal;font-size:20px;line-height:1}
+.chip .cic{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#eef2f9;color:#2b3f9e;transition:box-shadow .15s ease,transform .15s ease}
+.chip .cic svg{width:25px;height:25px;stroke-width:2}
+.chip.t-like .cic{background:#e6f6ec;color:#1f9d55}
+.chip.t-idea .cic{background:#fff4dd;color:#c98200}
+.chip.t-help .cic{background:#e8edfb;color:#2b3f9e}
+.chip.on .cic{box-shadow:0 0 0 2px #fff,0 0 0 4px currentColor;transform:scale(1.04)}
+.chip.on{border-color:var(--accent);background:#e8f4f8;box-shadow:inset 0 0 0 1px var(--accent)}
+#c-msg{margin:0}
+.btn.wa{width:100%;margin-top:var(--sp-4);background:#e8f7ef;color:#0b7a4b;border:1.5px solid #a9dcc1}
+.btn.wa:hover{background:#daf1e5}
+.calt{margin:var(--sp-4) 0 0;padding-top:var(--sp-3);border-top:1px solid var(--line);font-size:var(--fs-13);color:var(--muted);text-align:center}
+.calt a{color:var(--accent);font-weight:600;word-break:break-all}
 </style>
 </head>
 <body>
@@ -398,6 +454,12 @@ td b{font-weight:600}
 <symbol id="i-lc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></symbol>
 <symbol id="i-inc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 21h16"/></symbol>
 <symbol id="i-reg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h13l3 3v13a1 1 0 0 1-1 1H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.5L3.5 21l2-5.2A8.5 8.5 0 1 1 21 11.5z"/><circle cx="8.6" cy="11.6" r=".9"/><circle cx="12" cy="11.6" r=".9"/><circle cx="15.4" cy="11.6" r=".9"/></symbol>
+<symbol id="i-guide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5V5.5"/><path d="M8.5 7h6.5M8.5 11h4.5"/></symbol>
+<symbol id="i-wa" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 1.8a8.2 8.2 0 0 1 0 16.4 8.1 8.1 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 0 1 12 3.8zm-3.1 4c-.2 0-.5.1-.7.4-.3.3-.9.9-.9 2 0 1.2.9 2.3 1 2.5.1.2 1.7 2.7 4.2 3.7 2 .8 2.5.7 2.9.6.5 0 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3l-1.7-.8c-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.2-.1-1-.4-1.9-1.2-.7-.6-1.2-1.4-1.3-1.6-.1-.2 0-.3.1-.4l.4-.5c.1-.2.2-.3.3-.5 0-.2 0-.3-.1-.5l-.7-1.7c-.2-.4-.4-.4-.5-.4z"/></symbol>
+<symbol id="i-like" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21V10l4.6-7.2a1.9 1.9 0 0 1 3.2 1.9L13.5 9h4.9a2.5 2.5 0 0 1 2.4 3.1l-1.6 6.6A2.5 2.5 0 0 1 16.8 21H7z"/><rect x="2" y="10" width="4" height="11" rx="1.6"/></symbol>
+<symbol id="i-bulb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 18h5"/><path d="M10.5 21h3"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.5.4.9 1 .9 1.6v.6h5.4v-.6c0-.6.4-1.2.9-1.6A6 6 0 0 0 12 3z"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.7 9.3a2.4 2.4 0 1 1 3.5 2.2c-.7.4-1.2 1-1.2 1.8v.3"/><circle cx="12" cy="17.2" r=".9"/></symbol>
 </svg>
 
 <div id="splash">
@@ -556,6 +618,8 @@ td b{font-weight:600}
             <button class="tile t2" data-go="all" type="button"><span class="ic"><svg aria-hidden="true"><use href="#i-lc"/></svg></span><b id="d-lc">0</b><span id="d-l-lc"></span></button>
             <button class="tile t3" data-go="reg" type="button"><span class="ic"><svg aria-hidden="true"><use href="#i-reg"/></svg></span><b id="d-reg">0</b><span id="d-l-reg"></span></button>
             <button class="tile t4" data-go="lc" type="button"><span class="ic"><svg aria-hidden="true"><use href="#i-inc"/></svg></span><b id="d-inc">0</b><span id="d-l-inc"></span></button>
+            <button class="tile t5 link" id="t-contact" type="button"><span class="ic"><svg aria-hidden="true"><use href="#i-chat"/></svg></span><b>संपर्क साधा</b><span>WhatsApp वर संदेश</span></button>
+            <button class="tile t6 link" id="t-guide" type="button"><span class="ic"><svg aria-hidden="true"><use href="#i-guide"/></svg></span><b>App गाईड</b><span>वापरण्याच्या पायऱ्या</span></button>
           </div>
           <div class="quick">
             <button class="btn" id="q-adm" type="button"></button>
@@ -719,6 +783,113 @@ td b{font-weight:600}
 </div>
 
 <div id="toast" class="hide" role="status" aria-live="polite"></div>
+
+<!-- ============ App गाईड ============ -->
+<div id="v-guide" class="sheetwrap hide" role="dialog" aria-modal="true" aria-labelledby="g-title">
+  <div class="sheetbox" tabindex="-1">
+    <div class="shead">
+      <h2 id="g-title">App गाईड</h2>
+      <button class="sclose" id="g-close" type="button" aria-label="बंद करा">✕</button>
+    </div>
+    <div class="sbody">
+      <p class="slead">Digischool वापरण्याच्या पायऱ्या. प्रत्येक पायरीवर टॅप करून सविस्तर वाचा.</p>
+      <div class="glist" id="g-list">
+
+        <div class="gstep open">
+          <button class="ghead" type="button" aria-expanded="true">
+            <span class="gnum">1</span>
+            <span class="gic"><svg aria-hidden="true"><use href="#i-sch"/></svg></span>
+            <span class="gtxt"><b>शाळा प्रोफाइल भरा</b><small>School profile</small></span>
+            <span class="gcar" aria-hidden="true"></span>
+          </button>
+          <div class="gbody">
+            <p><b>प्रोफाइल</b> टॅब उघडा. शाळेचे नाव, UDISE क्रमांक, फोन नंबर, ई-मेल, गाव, तालुका, जिल्हा, मुख्याध्यापक आणि माध्यम ही माहिती भरा.</p>
+            <p>खाली <b>कागदपत्रांची भाषा</b> निवडा — मराठी किंवा English. ही माहिती सर्व कागदपत्रांवर जशी आहे तशीच छापली जाते.</p>
+            <p>शेवटी <b>प्रोफाइल जतन करा</b> दाबा. हे फक्त मुख्याध्यापक (Admin) बदलू शकतात.</p>
+          </div>
+        </div>
+
+        <div class="gstep">
+          <button class="ghead" type="button" aria-expanded="false">
+            <span class="gnum">2</span>
+            <span class="gic"><svg aria-hidden="true"><use href="#i-stu"/></svg></span>
+            <span class="gtxt"><b>विद्यार्थी जोडा</b><small>Add a student</small></span>
+            <span class="gcar" aria-hidden="true"></span>
+          </button>
+          <div class="gbody">
+            <p><b>विद्यार्थी</b> टॅब उघडा आणि <b>+ नवीन विद्यार्थी</b> दाबा.</p>
+            <p>नवीन प्रवेशासाठी <b>प्रवेश फॉर्म</b> निवडा. जुना विद्यार्थी (LC साठी) असल्यास <b>रजिस्टर एंट्री</b> निवडा.</p>
+          </div>
+        </div>
+
+        <div class="gstep">
+          <button class="ghead" type="button" aria-expanded="false">
+            <span class="gnum">3</span>
+            <span class="gic"><svg aria-hidden="true"><use href="#i-reg"/></svg></span>
+            <span class="gtxt"><b>माहिती भरा व जतन करा</b><small>Fill details and save</small></span>
+            <span class="gcar" aria-hidden="true"></span>
+          </button>
+          <div class="gbody">
+            <p>ओळख, विद्यार्थ्याची माहिती, शैक्षणिक माहिती, LC माहिती आणि पालकांची माहिती असे विभाग क्रमाने भरा. फोटोही निवडू शकता.</p>
+            <p>प्रवेशाच्या वेळी PEN किंवा जनरल रजि. क्रमांक नसेल तर ते रिकामे ठेवा आणि नंतर भरा.</p>
+            <p><b>जतन करा</b> दाबल्यावर विद्यार्थ्याची नोंद साठवली जाते.</p>
+          </div>
+        </div>
+
+        <div class="gstep">
+          <button class="ghead" type="button" aria-expanded="false">
+            <span class="gnum">4</span>
+            <span class="gic"><svg aria-hidden="true"><use href="#i-lc"/></svg></span>
+            <span class="gtxt"><b>प्रवेश अर्ज व LC छापा</b><small>Print forms and LC</small></span>
+            <span class="gcar" aria-hidden="true"></span>
+          </button>
+          <div class="gbody">
+            <p>विद्यार्थ्याची नोंद उघडा आणि खाली <b>कागदपत्रे</b> विभागात जा.</p>
+            <p><b>प्रवेश अर्ज पहा / छापा</b> किंवा <b>LC पहा / प्रिंट करा</b> निवडा.</p>
+            <p>उघडलेल्या पानावर <b>प्रिंट / PDF</b> दाबून छपाई करा किंवा PDF साठवा.</p>
+          </div>
+        </div>
+
+        <div class="gstep">
+          <button class="ghead" type="button" aria-expanded="false">
+            <span class="gnum">5</span>
+            <span class="gic"><svg aria-hidden="true"><use href="#i-pw"/></svg></span>
+            <span class="gtxt"><b>LC प्रिंटचा अधिकार</b><small>LC printing rights</small></span>
+            <span class="gcar" aria-hidden="true"></span>
+          </button>
+          <div class="gbody">
+            <p>LC चा <b>प्रिंट</b> पर्याय फक्त मुख्याध्यापक (Admin) खात्याला मिळतो.</p>
+            <p>कर्मचारी (Staff) खाते LC फक्त पाहू शकते (preview); तेथे प्रिंटचे बटण दिसत नाही.</p>
+            <p>LC प्रिंट झाल्यावर त्या विद्यार्थ्याची <b>LC दिला</b> अशी नोंद आपोआप होते.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ संपर्क साधा ============ -->
+<div id="v-contact" class="sheetwrap hide" role="dialog" aria-modal="true" aria-labelledby="c-title">
+  <div class="sheetbox" tabindex="-1">
+    <div class="shead">
+      <h2 id="c-title">Appबद्दल अभिप्राय / सूचना पाठवा</h2>
+      <button class="sclose" id="c-close" type="button" aria-label="बंद करा">✕</button>
+    </div>
+    <div class="sbody">
+      <div class="cwho"><span class="cav" id="c-av">सो</span><div><b>सोमनाथ गायकवाड</b><span>Digischool चे निर्माते</span></div></div>
+      <p class="slead">तुमचा अभिप्राय किंवा नवीन सुविधेबद्दलची सूचना खालील विषय निवडून थेट WhatsApp वर पाठवा:</p>
+      <div class="chips3" id="c-topics" role="group" aria-label="विषय निवडा">
+        <button class="chip t-like on" data-topic="App खूप आवडले" type="button" aria-pressed="true"><span class="cic"><svg aria-hidden="true"><use href="#i-like"/></svg></span>App खूप आवडले</button>
+        <button class="chip t-idea" data-topic="नवीन सूचना" type="button" aria-pressed="false"><span class="cic"><svg aria-hidden="true"><use href="#i-bulb"/></svg></span>नवीन सूचना</button>
+        <button class="chip t-help" data-topic="तांत्रिक मदत" type="button" aria-pressed="false"><span class="cic"><svg aria-hidden="true"><use href="#i-help"/></svg></span>तांत्रिक मदत</button>
+      </div>
+      <textarea id="c-msg" rows="4" placeholder="येथे तुमचा संदेश किंवा सूचना लिहा (ऐच्छिक)..." aria-label="संदेश"></textarea>
+      <button class="btn wa" id="c-send" type="button"><svg width="20" height="20" aria-hidden="true"><use href="#i-wa"/></svg>अभिप्राय WhatsApp वर पाठवा</button>
+      <p class="calt">किंवा ई-मेल करा: <a href="mailto:gsom56@gmail.com">gsom56@gmail.com</a></p>
+    </div>
+  </div>
+</div>
 
 <script type="module">
 import { initializeApp, deleteApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
@@ -1718,13 +1889,70 @@ $('pv-print').onclick = e => busy(e.target, async () => {
   }
   window.print();
 });
-document.querySelectorAll('.tile').forEach(b => { b.onclick = () => {
+document.querySelectorAll('.tile[data-go]').forEach(b => { b.onclick = () => {
   stFilter = b.dataset.go;
   document.querySelectorAll('#st-chips button').forEach(x => x.classList.toggle('on', x.dataset.f === stFilter));
   tab('students');
 }; });
 $('q-adm').onclick = () => { tab('students'); loadStudents().then(() => openForm('adm')).catch(e => toast(emsg(e), true)); };
 $('q-reg').onclick = () => { tab('students'); loadStudents().then(() => openForm('reg')).catch(e => toast(emsg(e), true)); };
+
+/* ---------- पॅनेल: App गाईड व संपर्क साधा ---------- */
+const WA_NUM = '917020302223';
+let panelBack = null;
+function openPanel(id) {
+  panelBack = document.activeElement;
+  const el = $(id); if (!el) return;
+  el.classList.remove('hide');
+  const b = el.querySelector('.sbody'); if (b) b.scrollTop = 0;
+  document.body.style.overflow = 'hidden';
+  const c = el.querySelector('.sheetbox'); if (c) c.focus({ preventScroll: true });
+}
+function closePanel() {
+  const open = document.querySelector('.sheetwrap:not(.hide)');
+  if (!open) return;
+  open.classList.add('hide');
+  document.body.style.overflow = '';
+  if (panelBack && panelBack.focus) panelBack.focus();
+  panelBack = null;
+}
+document.querySelectorAll('.sheetwrap').forEach(el => {
+  el.addEventListener('click', e => { if (e.target === el) closePanel(); });
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closePanel(); });
+$('t-guide').onclick = () => openPanel('v-guide');
+$('t-contact').onclick = () => openPanel('v-contact');
+$('g-close').onclick = closePanel;
+$('c-close').onclick = closePanel;
+$('g-list').addEventListener('click', e => {
+  const h = e.target.closest('.ghead'); if (!h) return;
+  const step = h.parentElement, open = step.classList.toggle('open');
+  h.setAttribute('aria-expanded', String(open));
+});
+let cTopic = 'App खूप आवडले';
+$('c-topics').addEventListener('click', e => {
+  const b = e.target.closest('.chip'); if (!b) return;
+  cTopic = b.dataset.topic;
+  document.querySelectorAll('#c-topics .chip').forEach(x => {
+    const on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', String(on));
+  });
+});
+function waLink() {
+  const msg = $('c-msg').value.trim();
+  const sn = (school && school.profile && school.profile.name) ? school.profile.name.trim() : '';
+  const text = (sn ? 'शाळा: ' + sn + '\n' : '') + 'विषय: ' + cTopic + (msg ? '\n\n' + msg : '');
+  return 'https://wa.me/' + WA_NUM + '?text=' + encodeURIComponent(text);
+}
+/* संपर्क पानावर फोटो; फाईल नसेल तर आद्याक्षरे दिसतात */
+(function () {
+  const av = $('c-av'); if (!av) return;
+  const img = new Image();
+  img.alt = 'सोमनाथ गायकवाड';
+  img.onload = () => { av.textContent = ''; av.appendChild(img); };
+  img.src = 'Somnath.jpg';
+})();
+$('c-send').onclick = () => { window.open(waLink(), '_blank', 'noopener'); };
+
 setLang('mr');
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
