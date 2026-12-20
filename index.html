@@ -1294,8 +1294,22 @@ onAuthStateChanged(auth, async u => {
   catch (e) { console.error(e); toast(emsg(e), true); await signOut(auth); }
 });
 
-async function loadSession(u) {
-  const s = await getDoc(doc(db, 'users', u.uid));
+async function loadSession(u, boot) {
+  let s = await getDoc(doc(db, 'users', u.uid));
+  // developer खातं पण प्रोफाइल नाही → आपोआप तयार करा
+  if (!s.exists() && !boot && DEV_UIDS.includes(u.uid)) {
+    const b = writeBatch(db);
+    b.set(doc(db, 'users', u.uid), {
+      schoolId: u.uid, role: 'admin', name: 'Developer', email: u.email || '', active: true,
+      mustChangePassword: false, createdAt: serverTimestamp()
+    });
+    b.set(doc(db, 'schools', u.uid), {
+      profile: { name: '', email: u.email || '', docLang: 'mr', state: 'महाराष्ट्र', medium: 'मराठी' },
+      createdAt: serverTimestamp()
+    }, { merge: true });
+    await b.commit();
+    return loadSession(u, true);
+  }
   if (!s.exists() || s.data().active === false) {
     toast('हे खाते सक्रिय नाही. मुख्याध्यापकांशी संपर्क करा.', true);
     await signOut(auth); return;
