@@ -479,7 +479,9 @@ td b{font-weight:600}
 .xlrow.one{grid-template-columns:1fr;margin-top:10px}
 .xlrow .btn{width:100%;justify-content:center;text-align:center;min-height:46px;padding:0 10px;line-height:1.3;white-space:normal}
 @media(max-width:359px){.xlrow{grid-template-columns:1fr}}
-#xl-panel .hint{margin:0 0 var(--sp-3);line-height:1.45}
+#xl-panel .hint{margin:6px 0 0;line-height:1.45}
+.xlhelp{margin:0 0 var(--sp-3)}
+.xlhelp summary{cursor:pointer;font-size:var(--fs-14);color:var(--accent);font-weight:600;padding:2px 0}
 .xlsum{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 var(--sp-3)}
 .xlpill{border-radius:999px;padding:6px 12px;font-size:var(--fs-13);font-weight:700;background:#eef2f9;color:var(--ink);font-family:var(--num)}
 .xlpill.ok{background:#e6f6ec;color:#1f7a45}
@@ -768,7 +770,7 @@ td b{font-weight:600}
 
           <div class="panel" id="xl-panel">
             <div class="bar"><h2 id="xl-h">Excel — माहिती आयात / एक्सपोर्ट</h2></div>
-            <p class="hint" id="xl-hint"></p>
+            <details class="xlhelp"><summary><span id="xl-help-t">कसे भरायचे?</span></summary><p class="hint" id="xl-hint"></p></details>
             <div class="xlrow">
               <button class="btn alt" id="xl-exp" type="button">⬇︎ Excel एक्सपोर्ट</button>
               <button class="btn alt" id="xl-tpl" type="button">⬇︎ रिकामा नमुना</button>
@@ -1517,6 +1519,9 @@ const T = {
     mLc:'LC साठी बाकी:', mAdm:'प्रवेश माहिती बाकी:',
     fill: l => l + ' भरा.', penBad:'PEN क्रमांक बरोबर नाही.', aad12:'विद्यार्थ्याचा आधार १२ अंकी असावा.', paad12:'पालकाचा आधार १२ अंकी असावा.',
     mob10:'मोबाईल नंबर १० अंकी असावा.', dobFut:'जन्म तारीख भविष्यातील असू शकत नाही.',
+    lcAsk:n => 'LC क्रमांक ' + n + ' प्रिंट करायचा?',
+    lcAskDone:'LC प्रिंट झाला का?\n\n"ठीक" दाबल्यास "LC दिला" अशी नोंद होईल.',
+    lcNoteDone:'LC दिल्याची नोंद झाली.',
     penDup: n => 'हा PEN दुसऱ्या विद्यार्थ्याकडे आहे: ' + n, regDup: n => 'हा जनरल रजि. नं. दुसऱ्या विद्यार्थ्याकडे आहे: ' + n,
     merge: (n, r) => 'हा विद्यार्थी आधीच यादीत आहे: ' + n + (r ? ' (ज.नं. ' + r + ')' : '') + '.\nनवीन माहिती त्यात एकत्र करायची?\n(रिकामी माहिती जुनी माहिती पुसणार नाही.)',
     merged:'माहिती एकत्र केली.', saved:'विद्यार्थी जतन केला.', deleted:'विद्यार्थी हटवला.', delQ: n => n + ' हा विद्यार्थी कायमचा हटवायचा?',
@@ -1540,7 +1545,8 @@ const T = {
       title:'Excel — माहिती आयात / एक्सपोर्ट',
       hint:'सर्व विद्यार्थ्यांची माहिती Excel मध्ये घ्या, त्यात भरा आणि परत आयात करा. पहिल्या दोन ओळी (शीर्षके) बदलू नका.',
       exp:'⬇︎ Excel एक्सपोर्ट', tpl:'⬇︎ रिकामा नमुना', imp:'⬆︎ Excel आयात करा',
-      expDone:'Excel फाईल डाउनलोड झाली.',
+      help:'कसे भरायचे?',
+    expDone:'Excel फाईल डाउनलोड झाली.',
       csvDone:'Excel लायब्ररी लोड झाली नाही, म्हणून CSV फाईल दिली. ती Excel मध्ये उघडून वापरा.',
       impTitle:'Excel आयात',
       adminOnly:'Excel आयात फक्त मुख्याध्यापक (Admin) करू शकतात.',
@@ -1586,6 +1592,9 @@ const T = {
     mLc:'Pending for LC:', mAdm:'Admission details pending:',
     fill: l => 'Enter ' + l + '.', penBad:'PEN number is not valid.', aad12:"Student's Aadhaar must be 12 digits.", paad12:"Parent's Aadhaar must be 12 digits.",
     mob10:'Mobile number must be 10 digits.', dobFut:'Date of birth cannot be in the future.',
+    lcAsk:n => 'Print LC No. ' + n + '?',
+    lcAskDone:'Was the LC printed?\n\nTap OK to record it as issued.',
+    lcNoteDone:'LC recorded as issued.',
     penDup: n => 'This PEN belongs to another student: ' + n, regDup: n => 'This General Register No. belongs to another student: ' + n,
     merge: (n, r) => 'This student is already in the list: ' + n + (r ? ' (Reg. No. ' + r + ')' : '') + '.\nMerge the new details into that record?\n(Blank fields will not erase existing details.)',
     merged:'Details merged.', saved:'Student saved.', deleted:'Student deleted.', delQ: n => 'Delete ' + n + ' permanently?',
@@ -1609,6 +1618,7 @@ const T = {
       title:'Excel — import / export',
       hint:'Take all student details into Excel, fill them in and import them back. Do not change the first two rows (headings).',
       exp:'⬇︎ Excel export', tpl:'⬇︎ Blank template', imp:'⬆︎ Import Excel',
+      help:'How to fill?',
       expDone:'Excel file downloaded.',
       csvDone:'The Excel library did not load, so a CSV file was downloaded. Open it in Excel.',
       impTitle:'Excel import',
@@ -1930,7 +1940,7 @@ async function saveStudent(opts = {}) {
   if (v.aadhaar && v.aadhaar.length !== 12) return toast(t.aad12, true);
   if (v.parentAadhaar && v.parentAadhaar.length !== 12) return toast(t.paad12, true);
   if (v.mobile && !/^\d{10}$/.test(v.mobile)) return toast(t.mob10, true);
-  if (new Date(v.dob) > new Date()) return toast(t.dobFut, true);
+  if (v.dob && v.dob > dgToday()) return toast(t.dobFut, true);
   const others = Object.values(students).filter(s => s.id !== editingId);
   const nk = s => [s.surname, s.firstName, s.fatherName].map(x => (x || '').replace(/\s+/g, '').toLowerCase()).join('|') + '|' + (s.dob || '');
   const byPen = v.pen && others.find(s => s.pen === v.pen);
@@ -2013,6 +2023,8 @@ let curRep = null;
 function boxes(str, n) { return '<span class="boxes">' + Array.from({ length: n }, (_, i) => '<i>' + esc((str || '')[i] || '') + '</i>').join('') + '</span>'; }
 function logoImg(p) { return p.logo ? '<img src="' + p.logo + '" alt="">' : ''; }
 const dash = v => esc(v || '');
+const dgToday = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+const plMr = p => [p && p.taluka ? 'ता. ' + esc(p.taluka) : '', p && p.district ? 'जि. ' + esc(p.district) : ''].filter(Boolean).join(' &nbsp;');
 
 function reportLcMr(s, p) {
   const since = dobWords(s.sinceDate);
@@ -2021,7 +2033,7 @@ function reportLcMr(s, p) {
   const place = 'गाव/शहर: ' + esc(s.birthPlace || '') + '&nbsp;&nbsp; तालुका: ' + esc(s.birthTaluka || '') + '&nbsp;&nbsp; जिल्हा: ' + esc(s.birthDistrict || '') + '&nbsp;&nbsp; राज्य: ' + esc(s.birthState || '');
   const cls = s.currentClass || '';
   const prev = (s.prevSchool || 'नवीन') + (s.prevClass ? ', इयत्ता- ' + mcls(s.prevClass) : '');
-  return '<div class="hd"><div class="lg">' + logoImg(p) + '</div><div class="hc"><div class="sn">' + dash(p.name) + '</div><div class="ss">ता. ' + dash(p.taluka) + ' &nbsp;जि. ' + dash(p.district) + '</div></div></div>' +
+  return '<div class="hd"><div class="lg">' + logoImg(p) + '</div><div class="hc"><div class="sn">' + dash(p.name) + '</div><div class="ss">' + plMr(p) + '</div></div></div>' +
     '<div class="mt"><div>फोन नंबर : ' + dash(p.phone) + '<br>UDISE CODE : ' + dash(p.udise) + '<br>RTE मान्यता क्र. : ' + (dash(p.rte) || '---') + '</div>' +
     '<div>ई - मेल : ' + dash(p.email) + '<br>जनरल रजि. नंबर : ' + dash(s.generalRegNo) + ' &nbsp; बुक नंबर- ' + dash(s.bookNo) + '<br>Serial No : ' + dash(s.lcSerial) + '</div></div>' +
     '<div class="pill">शाळा सोडल्याचे प्रमाणपत्र</div>' +
@@ -2174,7 +2186,7 @@ function reportBonafide(s, p, photo) {
   const place = p.village || p.taluka || '';
   return '<div class="bf">' +
     '<div class="hd"><div class="lg">' + logoImg(p) + '</div><div><div class="sn">' + dash(p.name) + '</div>' +
-    '<div class="ss">ता. ' + dash(p.taluka) + ' &nbsp;जि. ' + dash(p.district) + (p.udise ? ' &nbsp;| &nbsp;UDISE : ' + esc(p.udise) : '') + '</div></div><div></div></div>' +
+    '<div class="ss">' + plMr(p) + (p.udise ? ' &nbsp;| &nbsp;UDISE : ' + esc(p.udise) : '') + '</div></div><div></div></div>' +
     '<div class="ttl">बोनाफाईड प्रमाणपत्र</div>' +
     '<div class="sub">(BONAFIDE CERTIFICATE)</div>' +
     '<div class="top"><div class="meta">जनरल रजिस्टर क्र. : ' + (dash(s.generalRegNo) || '—') + '<br>शैक्षणिक वर्ष : ' + yr + '</div>' +
@@ -2183,14 +2195,15 @@ function reportBonafide(s, p, photo) {
     '<div class="body">' +
     '<p>येणेकरून प्रमाणित करण्यात येते की, ' + W('श्री./कु. ' + F(nm(s), 'lg')) + ' ' + W('यांचे वडिलांचे नाव श्री. ' + F(s.fatherName)) +
     ' ' + W('व आईचे नाव सौ. ' + F(s.motherName)) + ' ' + W('असून, ते राहणार ' + F(s.address, 'lg')) +
-    ', ' + W('ता. ' + F(p.taluka, 'sm')) + ', ' + W('जि. ' + F(p.district, 'sm')) + ', ' + W('राज्य ' + F(p.state, 'sm')) +
+    (p.taluka ? ', ' + W('ता. ' + F(p.taluka, 'sm')) : '') + (p.district ? ', ' + W('जि. ' + F(p.district, 'sm')) : '') +
+    (p.state ? ', ' + W('राज्य ' + F(p.state, 'sm')) : '') +
     ' येथील रहिवासी आहेत. ' + W('त्यांची जात ' + jcSpan) + ' आहे.</p>' +
     '<p>सदर विद्यार्थी या शाळेमध्ये ' + W('इयत्ता ' + F(s.currentClass, 'sm')) + ' ' + W('मध्ये दि. ' + F(since, 'sm')) + ' पासून ' + studying +
     '. ' + W('त्यांची जन्मतारीख ' + F(s.dob ? fmtD(s.dob) : '', 'sm')) + ' ' + W('(अक्षरी : ' + F(s.dob ? dobWords(s.dob)[0] : '', 'lg') + ')') +
     ' आहे. ' + W('त्यांचा जनरल रजिस्टर क्रमांक ' + F(s.generalRegNo, 'sm')) + ' ' + W('असून PEN क्रमांक ' + F(s.pen, 'sm')) + ' आहे.</p>' +
     '<p>हे प्रमाणपत्र विद्यार्थ्याच्या मागणीनुसार व शाळेच्या अभिलेखावरून देण्यात येत आहे.</p>' +
     '</div>' +
-    '<div class="sg"><div><b>दिनांक :</b> ' + F('', 'sm') + '<br><b>ठिकाण :</b> ' + dash(place) + '</div>' +
+    '<div class="sg"><div><b>दिनांक :</b> ' + F('', 'sm') + '<br><b>ठिकाण :</b> ' + (place ? esc(place) : '<span class="f sm">&nbsp;</span>') + '</div>' +
     '<div class="r"><b>मुख्याध्यापक</b><span class="sc">' + dash(p.head) + '</span>' +
     '<span class="sc">' + dash(p.name) + '</span><span class="stamp">शाळेचा शिक्का</span></div></div>' +
     '<div class="ft"><span>प्राथमिक शिक्षण विभाग, जिल्हा परिषद' + (p.district ? ', ' + esc(p.district) : '') + '</span><span>Digischool</span></div>' +
@@ -2275,21 +2288,44 @@ $('sf-rep-ng').onclick = e => busy(e.target, () => openReport('ng'));
 $('sf-rep-id').onclick = e => busy(e.target, () => openReport('id'));
 $('sf-rep-bf').onclick = e => busy(e.target, () => openReport('bf'));
 $('pv-close').onclick = () => { $('v-print').classList.add('hide'); $('pg-size').textContent = '@page{size:A4 portrait;margin:0}'; };
+async function lcNoteIssued(studentId) {
+  const s = students[studentId];
+  if (!s || !me) return;
+  try {
+    const rid = 'lc_' + studentId + '_' + (s.lcSerial || 'na');   // स्थिर आयडी → दुहेरी नोंद होत नाही
+    const b = writeBatch(db);
+    b.set(doc(db, 'schools', me.schoolId, 'lcRecords', rid), {
+      studentId, name: nm(s), lang: LANG, lcSerial: s.lcSerial || '', bookNo: s.bookNo || '',
+      generalRegNo: s.generalRegNo || '', leaveDate: s.leaveDate || '',
+      issuedAt: serverTimestamp(), issuedBy: me.uid
+    });
+    if (!s.lcIssued) b.update(doc(db, 'schools', me.schoolId, 'students', studentId), { lcIssued: true });
+    await b.commit();
+    s.lcIssued = true;
+    renderStudents();
+    toast(t_().lcNoteDone);
+  } catch (err) { console.error(err); toast(emsg(err), true); }
+}
+function askLcIssued(studentId) {
+  if (!students[studentId]) return;
+  setTimeout(() => { if (confirm(t_().lcAskDone)) lcNoteIssued(studentId); }, 250);
+}
 $('pv-print').onclick = e => busy(e.target, async () => {
   if (curRep && curRep.kind === 'lc' && me.role !== 'admin') return toast('LC प्रिंट फक्त मुख्याध्यापक करू शकतात.', true);
   if (curRep && curRep.kind === 'ng' && me.role !== 'admin') return toast(t_().ngLockToast, true);
-  if (curRep && curRep.kind === 'lc') {
+  const isLc = !!(curRep && curRep.kind === 'lc');
+  if (isLc) {
     const s0 = students[curRep.id];
-    if (!confirm('LC क्रमांक ' + (s0.lcSerial || '—') + ' प्रिंट करायचा?\nप्रिंट केल्यावर "LC दिला" अशी नोंद होईल.')) return;
-    const s = students[curRep.id];
-    await setDoc(doc(collection(db, 'schools', me.schoolId, 'lcRecords')), {
-      studentId: curRep.id, name: nm(s), lang: LANG, lcSerial: s.lcSerial || '', bookNo: s.bookNo || '',
-      generalRegNo: s.generalRegNo || '', leaveDate: s.leaveDate || '', issuedAt: serverTimestamp(), issuedBy: me.uid
-    });
-    if (!s.lcIssued) { await updateDoc(doc(db, 'schools', me.schoolId, 'students', curRep.id), { lcIssued: true }); s.lcIssued = true; }
-    renderStudents();
+    if (!confirm(t_().lcAsk(s0.lcSerial || '—'))) return;
   }
   window.print();
+  if (isLc) {
+    const sid = curRep.id;
+    let done = false;
+    const once = () => { if (done) return; done = true; askLcIssued(sid); };
+    window.addEventListener('afterprint', once, { once: true });
+    setTimeout(() => { if (!done) once(); }, 5000);
+  }
 });
 document.querySelectorAll('.tile[data-go]').forEach(b => { b.onclick = () => {
   stFilter = b.dataset.go;
@@ -2658,6 +2694,7 @@ function xlPlan(aoa) {
     if (badDate) { plan.errors.push(t.rowErr(ln, t.badDate(badDate))); continue; }
     const need = ['surname', 'firstName', 'fatherName', 'dob'].filter(k => !v[k]);
     if (need.length) { plan.errors.push(t.rowErr(ln, t.reqMiss(need.map(k => lab[k]).join(', ')))); continue; }
+    if (v.dob && v.dob > dgToday()) { plan.errors.push(t.rowErr(ln, t_().dobFut)); continue; }
     ['aadhaar', 'parentAadhaar', 'mobile'].forEach(k => { v[k] = String(v[k] || '').replace(/\D/g, ''); });
     if (v.pen && !/^[A-Za-z0-9]{6,20}$/.test(v.pen)) { plan.errors.push(t.rowErr(ln, t.badPen)); continue; }
     if (v.aadhaar && v.aadhaar.length !== 12) { plan.errors.push(t.rowErr(ln, t.badAad)); continue; }
@@ -2715,7 +2752,7 @@ async function xlApply() {
   for (const p of plan.create) {
     const ref = doc(collection(db, 'schools', me.schoolId, 'students'));
     const d = clean(p.data);
-    d.hasAdmission = true;
+    d.hasRegister = true;   // Excel मधून आलेला = रजिस्टर नोंद (प्रवेश फॉर्म नाही)
     d.createdAt = serverTimestamp(); d.createdBy = me.uid;
     d.updatedAt = serverTimestamp(); d.updatedBy = me.uid;
     batch.set(ref, d); n++; made++;
@@ -2737,6 +2774,7 @@ function xlLabels() {
   const t = t_(); if (!t.xl) return;
   if ($('xl-h')) $('xl-h').textContent = t.xl.title;
   if ($('xl-hint')) $('xl-hint').textContent = t.xl.hint;
+  if ($('xl-help-t')) $('xl-help-t').textContent = t.xl.help;
   if ($('xl-exp')) $('xl-exp').textContent = t.xl.exp;
   if ($('xl-tpl')) $('xl-tpl').textContent = t.xl.tpl;
   if ($('xl-imp')) $('xl-imp').textContent = t.xl.imp;
