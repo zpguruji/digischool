@@ -1296,14 +1296,17 @@ onAuthStateChanged(auth, async u => {
 
 async function loadSession(u, boot) {
   let s = await getDoc(doc(db, 'users', u.uid));
-  // developer खातं पण प्रोफाइल नाही → आपोआप तयार करा
-  if (!s.exists() && !boot && DEV_UIDS.includes(u.uid)) {
+  // developer खातं: प्रोफाइल नसेल किंवा बंद असेल तर आपोआप सुरू करा
+  const cur = s.exists() ? s.data() : null;
+  if (!boot && DEV_UIDS.includes(u.uid) && (!cur || cur.active === false)) {
     const b = writeBatch(db);
-    b.set(doc(db, 'users', u.uid), {
-      schoolId: u.uid, role: 'admin', name: 'Developer', email: u.email || '', active: true,
-      mustChangePassword: false, createdAt: serverTimestamp()
+    const payload = { active: true, email: u.email || (cur && cur.email) || '' };
+    if (!cur) Object.assign(payload, {
+      schoolId: u.uid, role: 'admin', name: 'Developer', mustChangePassword: false,
+      createdAt: serverTimestamp()
     });
-    b.set(doc(db, 'schools', u.uid), {
+    b.set(doc(db, 'users', u.uid), payload, { merge: true });
+    if (!cur) b.set(doc(db, 'schools', u.uid), {
       profile: { name: '', email: u.email || '', docLang: 'mr', state: 'महाराष्ट्र', medium: 'मराठी' },
       createdAt: serverTimestamp()
     }, { merge: true });
