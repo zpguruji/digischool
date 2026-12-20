@@ -477,6 +477,7 @@ td b{font-weight:600}
 /* ---------- Excel आयात / एक्सपोर्ट ---------- */
 .xlrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0}
 .xlrow.one{grid-template-columns:1fr;margin-top:10px}
+.xlrow.bkrow{margin-top:12px}
 .xlrow .btn{width:100%;justify-content:center;text-align:center;min-height:46px;padding:0 10px;line-height:1.3;white-space:normal}
 @media(max-width:359px){.xlrow{grid-template-columns:1fr}}
 #xl-panel .hint{margin:6px 0 0;line-height:1.45}
@@ -803,7 +804,7 @@ td b{font-weight:600}
             <div class="xlrow one">
               <button class="btn primary" id="xl-imp" type="button">⬆︎ Excel आयात करा</button>
             </div>
-            <div class="xlrow">
+            <div class="xlrow bkrow">
               <button class="btn alt" id="bk-exp" type="button">⬇︎ पूर्ण बॅकअप (फोटोसह)</button>
               <button class="btn alt" id="bk-imp" type="button">⬆︎ बॅकअप परत आणा</button>
             </div>
