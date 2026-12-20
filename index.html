@@ -10,125 +10,277 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&family=Outfit:wght@600;700&family=Tiro+Devanagari+Marathi&display=swap" rel="stylesheet">
 <style>
+/* ============ 1. एकच ठरलेली मूल्ये (tokens) ============ */
 :root{
-  --ink:#1c2b45; --paper:#f3f6f9; --bg:#e4eaf0; --rule:#c5d3e0; --accent:#1f6f8b;
-  --stamp:#b3392f; --ok:#2e7d4f; --muted:#5b6b82; --white:#fff;
-  --head:'Tiro Devanagari Marathi','Noto Serif Devanagari',serif;
+  /* रंग */
+  --ink:#1c2b45; --deep:#121c3d; --brand:#2b3f9e;
+  --paper:#f3f6f9; --bg:#e4eaf0; --white:#fff;
+  --rule:#c5d3e0; --line:#dde5ee; --field:#6b7f96;
+  --accent:#1f6f8b; --saffron:#f5a524; --teal:#2dd4bf;
+  --stamp:#b3392f; --danger:#c0392b; --ok:#2e7d4f; --muted:#5b6b82;
+  /* फॉन्ट: UI साठी फक्त Mukta, आकडे/wordmark साठी Outfit */
   --body:'Mukta','Noto Sans Devanagari',system-ui,sans-serif;
+  --num:'Outfit',var(--body);
+  --serif:'Tiro Devanagari Marathi','Noto Serif Devanagari',serif;
+  /* अक्षर आकार */
+  --fs-13:13px; --fs-15:15px; --fs-16:16px; --fs-20:20px; --fs-24:24px; --fs-32:32px;
+  /* radius */
+  --r-in:10px; --r-card:16px; --r-pill:999px;
+  /* अंतर */
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:24px; --sp-6:32px;
+  /* सावली */
+  --shadow:0 1px 2px rgba(28,43,69,.05),0 6px 18px rgba(28,43,69,.07);
+  --shadow-sm:0 1px 2px rgba(28,43,69,.09);
 }
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%}
-body{font-family:var(--body);color:var(--ink);background:var(--bg);font-size:16px;line-height:1.5;
-  padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+body{font-family:var(--body);color:var(--ink);background:var(--bg);font-size:var(--fs-16);line-height:1.55;
+  padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);-webkit-text-size-adjust:100%}
 .hide{display:none!important}
-h1,h2,h3{font-family:var(--head);font-weight:400;margin:0 0 .5rem}
+h1,h2,h3{font-family:var(--body);font-weight:700;margin:0 0 var(--sp-2);line-height:1.3;letter-spacing:-.01em}
+h1{font-size:var(--fs-24)} h2{font-size:var(--fs-20)} h3{font-size:var(--fs-16)}
+p{margin:0 0 var(--sp-3)}
 button,input,select,textarea{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.num{font-family:var(--num)}
+.srfile{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 
 /* splash */
-#splash{display:grid;place-items:center;min-height:100vh;font-family:var(--head);font-size:1.4rem;color:var(--muted)}
+#splash{display:grid;place-items:center;min-height:100vh;font-family:var(--body);font-size:var(--fs-20);color:var(--muted)}
 
-/* auth: split screen */
-:root{--saffron:#f5a524;--deep:#121c3d;--teal:#2dd4bf}
+/* ============ 2. लॉगिन / नोंदणी ============ */
 #auth,#force{min-height:100vh;display:grid;grid-template-columns:1.05fr 1fr}
 .brandpane{position:relative;overflow:hidden;background:var(--deep);color:#fff;padding:2.2rem 3rem;
   display:flex;flex-direction:column;justify-content:space-between;gap:1.2rem}
 .brandpane::before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;
   right:-220px;top:-200px;border:60px solid rgba(45,212,191,.07);pointer-events:none}
 .logo-row{display:flex;align-items:center;gap:.7rem;position:relative}
-.wordmark{font-family:'Outfit',var(--body);font-size:1.7rem;font-weight:600;letter-spacing:.01em}
+.wordmark{font-family:var(--num);font-size:1.7rem;font-weight:600;letter-spacing:.01em}
 .wordmark i{font-style:normal;color:var(--saffron)}
 .pitch{position:relative}
 .pitch h2{font-family:var(--body);font-weight:700;font-size:clamp(1.6rem,2.8vw,2.4rem);line-height:1.3;margin:0 0 .6rem}
 .pitch p{color:#b8c3e6;margin:0;max-width:34ch}
 .scene{width:100%;max-width:500px;margin:0 auto;display:block}
-.points{list-style:none;margin:0;padding:0;display:grid;gap:.45rem;color:#d5ddf5;font-size:.95rem;position:relative}
+.points{list-style:none;margin:0;padding:0;display:grid;gap:.45rem;color:#d5ddf5;font-size:var(--fs-15);position:relative}
 .points li{display:flex;gap:.6rem;align-items:center}
 .points li::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--teal);flex:none}
-.formpane{display:grid;place-items:center;padding:2rem 1.25rem;background:#fbfcfe}
-.card{width:100%;max-width:420px}
-.card h1{font-family:var(--body);font-weight:700;font-size:1.9rem;line-height:1.25;margin:0}
-.card .sub{color:var(--muted);margin:.25rem 0 0}
-.field input{height:50px;border-radius:12px;border:1.5px solid #d3dbea;padding:0 .95rem;background:#fff}
-.field input:focus{border-color:var(--accent);outline:3px solid rgba(31,111,139,.2);outline-offset:0}
-.pw{position:relative}
-.pw input{padding-right:4.6rem}
-.eye{position:absolute;right:.4rem;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--accent);font-weight:600;cursor:pointer;padding:.4rem .6rem}
-.cta{width:100%;height:52px;border:0;border-radius:12px;background:var(--saffron);color:#1a1405;font-weight:700;font-size:1.05rem;margin-top:1.2rem;cursor:pointer}
-.cta:hover{background:#ffb637}
+.formpane{display:grid;place-items:center;padding:var(--sp-6) var(--sp-5);background:var(--bg)}
+.card{width:100%;max-width:440px;background:#fff;border-radius:var(--r-card);box-shadow:var(--shadow);padding:var(--sp-5)}
+.card h1{font-family:var(--body);font-weight:700;font-size:var(--fs-32);line-height:1.2;margin:0}
+.card .sub{color:var(--muted);margin:.35rem 0 0}
+.cta{width:100%;min-height:52px;border:0;border-radius:var(--r-in);background:var(--ink);color:#fff;font-weight:700;font-size:var(--fs-16);margin-top:var(--sp-4);cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:.5rem;transition:background .15s,transform .12s}
+.cta:hover{background:#243a5c}
+.cta:active{transform:scale(.99)}
 .cta:disabled{opacity:.6;cursor:wait}
-.cta.alt{background:transparent;border:1.5px solid #c5d0e3;color:var(--ink);margin-top:.6rem}
+.cta.alt{background:#eef2f9;color:var(--ink);margin-top:var(--sp-2)}
+.cta.alt:hover{background:#e3eaf5}
+.cta.loading::before{content:"";display:inline-block;width:1em;height:1em;margin-right:.6rem;border:2.5px solid currentColor;border-right-color:transparent;border-radius:50%;vertical-align:-2px;animation:spin .7s linear infinite}
 .center{text-align:center}
-.switch{margin:1.4rem 0 0;padding-top:1rem;border-top:1px solid #e1e7f1;text-align:center;color:var(--muted)}
-.switch .link{margin:0;font-weight:700}
-.card .sub{margin-bottom:1.1rem}
+.switch{margin:var(--sp-4) 0 0;padding-top:var(--sp-3);border-top:1px solid var(--line);text-align:center;color:var(--muted)}
+.link{background:none;border:0;color:var(--accent);text-decoration:underline;cursor:pointer;padding:0 .35rem;min-height:44px;font-weight:600}
+.field{position:relative}
+label{display:block;font-weight:600;font-size:var(--fs-15);margin:var(--sp-3) 0 6px}
+input,select,textarea{width:100%;min-height:44px;padding:8px 12px;border:1.5px solid var(--field);border-radius:var(--r-in);background:var(--white);font-size:var(--fs-16)}
+textarea{min-height:76px;padding:10px 12px;resize:vertical}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+  background-position:calc(100% - 18px) 20px,calc(100% - 13px) 20px;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:34px}
+input:disabled,select:disabled,textarea:disabled{background:#eef2f5;color:var(--muted);border-color:var(--rule);cursor:not-allowed}
+input:focus,select:focus,textarea:focus{border-color:var(--accent);outline:3px solid rgba(31,111,139,.18);outline-offset:0}
+.pw{position:relative}
+.pw input{padding-right:78px}
+.eye{position:absolute;right:4px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--accent);font-weight:600;cursor:pointer;
+  min-height:44px;min-width:64px;padding:0 8px;border-radius:8px}
+.hint{font-size:var(--fs-13);color:var(--muted);margin:6px 0 0}
+.ferr{font-size:var(--fs-13);color:var(--danger);font-weight:600;margin:6px 0 0}
+.bad input,.bad select,.bad textarea{border-color:var(--danger);background:#fff8f7}
+.fgroup{border:1px solid var(--line);border-radius:12px;padding:0 var(--sp-3) var(--sp-2);margin:var(--sp-4) 0 0}
+.fgroup legend{padding:0 6px;font-weight:700;font-size:var(--fs-13);color:var(--muted);letter-spacing:.04em}
 @media(max-width:860px){
   #auth,#force{grid-template-columns:1fr;grid-template-rows:auto 1fr}
   .brandpane{padding:1rem 1.25rem 1.1rem;border-radius:0 0 26px 26px;gap:.6rem;justify-content:flex-start}
   .scene,.points,.pitch p{display:none}
   .pitch h2{font-size:1.25rem;margin:0}
-  .formpane{padding:1.4rem 1.1rem 2rem;align-items:start}
+  .formpane{padding:var(--sp-4) var(--sp-3) var(--sp-6);align-items:start;background:var(--bg)}
+  .card{padding:var(--sp-4);box-shadow:var(--shadow-sm)}
+  .card h1{font-size:var(--fs-24)}
 }
 @media(prefers-reduced-motion:no-preference){
   .fl1{animation:fl 7s ease-in-out infinite}.fl2{animation:fl 8s ease-in-out -2s infinite}.fl3{animation:fl 9s ease-in-out -4s infinite}
   @keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
 }
-label{display:block;font-weight:600;margin:.55rem 0 .15rem}
-input,select,textarea{width:100%;padding:.55rem .6rem;border:1px solid #8aa0b5;border-radius:3px;background:var(--white)}
-input:disabled{background:#eef2f5;color:var(--muted)}
-.btn{display:inline-block;padding:.6rem 1.1rem;border:0;border-radius:3px;background:var(--ink);color:var(--white);font-weight:600;cursor:pointer;margin-top:.9rem}
-.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--ink)}
-.btn.sm{padding:.3rem .65rem;margin:0;font-size:.9rem}
-.btn:disabled{opacity:.55;cursor:wait}
-.link{background:none;border:0;color:var(--accent);text-decoration:underline;cursor:pointer;padding:0;margin-top:.7rem}
-.hint{font-size:.9rem;color:var(--muted);margin:.25rem 0 0}
 
-/* app */
-header.top{background:var(--ink);color:var(--white);display:flex;align-items:center;gap:.75rem;padding:.6rem 1rem;position:sticky;top:0;z-index:5}
-header.top .brand{display:flex;align-items:center;gap:.5rem;font-family:'Outfit',var(--body);font-size:1.3rem;font-weight:600}
+/* ============ 3. बटणांची एकच पद्धत ============ */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;
+  border:0;border-radius:var(--r-in);background:var(--ink);color:#fff;font-weight:600;font-size:var(--fs-15);
+  cursor:pointer;line-height:1.25;text-align:center;transition:background .15s,transform .12s;position:relative}
+.btn:hover{background:#243a5c}
+.btn:active{transform:scale(.99)}
+.btn:disabled{opacity:.55;cursor:wait}
+.btn.alt{background:#eef2f9;color:var(--ink)}
+.btn.alt:hover{background:#e3eaf5}
+.btn.danger{background:#fff;color:var(--danger);border:1px solid #f0c8c3}
+.btn.danger:hover{background:#fdf3f2}
+.btn.on-dark{background:#fff;color:var(--ink)}
+.btn.on-dark:hover{background:#eef2f9}
+.btn.sm{min-height:40px;padding:0 14px;font-size:14px;gap:6px}
+.btn.loading{pointer-events:none}
+.btn.loading::before{content:"";display:inline-block;width:1em;height:1em;border:2.5px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .7s linear infinite}
+.btn.loading>*{visibility:hidden}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(min-width:1000px){.btn{min-height:40px;padding:0 18px}}
+
+/* ============ 4. ॲपची रचना: मोबाइलला खाली nav, डेस्कटॉपला sidebar ============ */
+#app{min-height:100vh}
+.app-shell{display:grid;grid-template-columns:minmax(0,1fr);min-height:100vh}
+.app-main{min-width:0}
+.sidebar{display:contents}
+.side-brand{display:none}
+.side-foot{display:none}
+header.top{position:sticky;top:0;z-index:8;background:var(--ink);color:#fff;display:flex;align-items:center;gap:var(--sp-3);padding:10px var(--sp-4);min-height:56px}
+header.top .brand{display:flex;align-items:center;gap:8px;font-family:var(--num);font-size:var(--fs-20);font-weight:600;white-space:nowrap}
 header.top .brand i{font-style:normal;color:var(--saffron)}
-header.top .who{margin-left:auto;font-size:.9rem;text-align:right;line-height:1.25;min-width:0;flex:1}
+header.top .who{margin-left:auto;font-size:var(--fs-13);text-align:right;line-height:1.3;min-width:0;flex:1}
 header.top .who span,header.top .who small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-header.top button{background:transparent;border:1px solid #8aa0b5;color:var(--white);padding:.3rem .7rem;border-radius:3px;cursor:pointer}
-nav.tabsbar{display:flex;gap:0;overflow-x:auto;background:var(--paper);border-bottom:2px solid var(--ink);padding:0 .5rem}
-nav.tabsbar button{border:0;background:transparent;padding:.7rem .9rem;cursor:pointer;white-space:nowrap;font-weight:600;color:var(--muted);border-bottom:4px solid transparent;margin-bottom:-2px}
-nav.tabsbar button.on{color:var(--ink);border-bottom-color:var(--stamp)}
-main{max-width:860px;margin:0 auto;padding:1rem}
-.panel{background:var(--paper);border:1px solid var(--rule);border-radius:4px;padding:1rem 1.1rem;margin-bottom:1rem}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 1rem}
-@media(max-width:600px){.grid{grid-template-columns:1fr}}
-table{width:100%;border-collapse:collapse;font-size:.95rem}
-th,td{text-align:left;padding:.45rem .5rem;border-bottom:1px solid var(--rule);vertical-align:middle}
-th{border-bottom:2px solid var(--ink)}
-.tag{font-size:.8rem;padding:.05rem .45rem;border:1px solid currentColor;border-radius:2px}
-.tag.ok{color:var(--ok)} .tag.off{color:var(--stamp)} .tag.n{color:var(--accent)}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.75rem}
-.stat{border-left:4px solid var(--accent);background:var(--white);padding:.6rem .8rem}
-.stat b{display:block;font-family:var(--head);font-size:1.5rem;font-weight:400}
-.logo-prev{max-height:80px;max-width:160px;display:block;margin:.4rem 0;border:1px solid var(--rule);background:var(--white)}
-.cred{background:var(--white);border:2px dashed var(--accent);padding:.7rem;margin-top:.8rem;word-break:break-all}
-.bar{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
-.bar h2{margin:0}.bar small{font-family:var(--body);font-size:.9rem;color:var(--muted)}
-.actions{display:flex;flex-wrap:wrap;gap:.5rem}
-.actions .btn{margin-top:.4rem}
-.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:.7rem 0}
-.chips button{border:1px solid var(--ink);background:transparent;border-radius:999px;padding:.25rem .8rem;cursor:pointer;font-weight:600;font-size:.9rem}
-.chips button.on{background:var(--ink);color:#fff}
-.chips select{width:auto;padding:.25rem .6rem;border-radius:999px}
-.srow{display:flex;justify-content:space-between;align-items:center;gap:.6rem;width:100%;text-align:left;background:var(--white);border:1px solid var(--rule);border-left:4px solid var(--accent);border-radius:4px;padding:.6rem .8rem;margin-top:.5rem;cursor:pointer}
-.srow b{display:block}
-.srow .meta{font-size:.85rem;color:var(--muted)}.srow .meta span{margin-right:.8rem}
-.srow .tags{display:flex;flex-wrap:wrap;gap:.25rem;justify-content:flex-end}
-.warn{background:#fff6e5;border:1px solid var(--saffron);border-radius:4px;padding:.6rem .8rem;margin-top:.6rem;font-size:.92rem}
+header.top .who span{font-weight:600}
+header.top .who small{color:#b8c3e6}
+header.top .logout{background:transparent;border:1px solid #8aa0b5;color:#fff;border-radius:var(--r-in);min-height:40px;padding:0 12px;font-weight:600;font-size:14px;cursor:pointer;white-space:nowrap}
+header.top .ptitle{display:none}
+main{max-width:100%;padding:var(--sp-4) var(--sp-4) calc(92px + env(safe-area-inset-bottom))}
+#nav{position:fixed;left:0;right:0;bottom:0;z-index:9;display:grid;grid-template-columns:repeat(5,1fr);
+  background:#fff;border-top:1px solid var(--line);box-shadow:0 -2px 12px rgba(28,43,69,.08);padding-bottom:env(safe-area-inset-bottom)}
+#nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:62px;
+  border:0;background:none;color:var(--muted);font-size:var(--fs-13);font-weight:600;cursor:pointer;padding:6px 2px;line-height:1.2}
+#nav button svg{width:22px;height:22px;flex:none}
+#nav.four{grid-template-columns:repeat(4,1fr)}
+#nav button.on{color:var(--ink);box-shadow:inset 0 3px 0 var(--accent);background:#f7fafd}
+#nav button.on svg{color:var(--accent)}
+@media(min-width:1000px){
+  .app-shell{grid-template-columns:240px minmax(0,1fr)}
+  .sidebar{display:flex;flex-direction:column;gap:var(--sp-4);position:sticky;top:0;height:100vh;background:var(--ink);color:#fff;padding:var(--sp-4) var(--sp-3)}
+  .side-brand{display:flex;align-items:center;gap:8px;font-family:var(--num);font-size:var(--fs-20);font-weight:600;padding:0 8px}
+  .side-brand i{font-style:normal;color:var(--saffron)}
+  #nav{position:static;display:flex;flex-direction:column;gap:4px;background:none;border:0;box-shadow:none;padding:0}
+  #nav button{flex-direction:row;justify-content:flex-start;gap:12px;min-height:44px;padding:0 12px;border-radius:10px;color:#c9d3e6;font-size:var(--fs-15);box-shadow:none}
+  #nav button svg{width:20px;height:20px}
+  #nav button.on{background:rgba(255,255,255,.12);color:#fff;box-shadow:inset 3px 0 0 var(--saffron)}
+  #nav button.on svg{color:var(--saffron)}
+  .side-foot{margin-top:auto;display:block;padding:var(--sp-3) 8px 0;border-top:1px solid rgba(255,255,255,.12)}
+  .side-foot .who{font-size:var(--fs-13);color:#c9d3e6;margin-bottom:10px;line-height:1.35;word-break:break-word}
+  .side-foot .who b{display:block;color:#fff;font-size:var(--fs-15);font-weight:600}
+  .side-foot .logout{width:100%;background:transparent;border:1px solid #8aa0b5;color:#fff;border-radius:10px;min-height:40px;font-weight:600;font-size:14px;cursor:pointer}
+  header.top{position:sticky;top:0;background:#fff;color:var(--ink);border-bottom:1px solid var(--line);padding:0 var(--sp-5);min-height:64px;gap:0}
+  header.top .brand,header.top .who,header.top .logout{display:none}
+  header.top .ptitle{display:block;margin:0;font-size:var(--fs-20);font-weight:700}
+  main{max-width:1120px;margin:0 auto;padding:var(--sp-5) var(--sp-5) var(--sp-6)}
+}
+
+/* ============ 5. कार्ड, विभाग, फील्ड ============ */
+.panel{background:#fff;border-radius:var(--r-card);padding:var(--sp-4);box-shadow:var(--shadow);margin-bottom:var(--sp-4)}
+.panel h2,.panel h3{margin-bottom:var(--sp-3)}
+#sf-secs .panel{margin-bottom:var(--sp-5)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);margin-bottom:var(--sp-3)}
+.bar h2{margin:0}
+.bar small{font-family:var(--body);font-size:var(--fs-13);color:var(--muted);font-weight:600}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.actions .btn{margin:0}
+.grid{display:grid;grid-template-columns:1fr;gap:var(--sp-3)}
+@media(min-width:700px){.grid{grid-template-columns:1fr 1fr;gap:.75rem 1rem}}
 .full{grid-column:1/-1}
-textarea{resize:vertical}
-.photo{display:flex;gap:.9rem;align-items:center;margin-bottom:.6rem}
-.photo img,.photo .ph{width:96px;height:120px;object-fit:cover;border:1px solid var(--rule);background:#fff;flex:none}
-.photo .ph{display:grid;place-items:center;text-align:center;color:var(--muted);font-size:.85rem}
+.warn{background:#fff6e5;border-left:4px solid var(--saffron);border-radius:10px;padding:10px 12px;margin:var(--sp-3) 0 0;font-size:var(--fs-15)}
+.warn b{font-weight:700}
+.cred{background:#f7f9fc;border:1.5px dashed var(--accent);border-radius:12px;padding:var(--sp-3);margin-top:var(--sp-3);word-break:break-all;font-size:var(--fs-15)}
+.logo-prev{max-height:80px;max-width:160px;display:block;margin:var(--sp-3) 0;border:1px solid var(--rule);border-radius:10px;background:#fff}
+.photo{display:flex;gap:var(--sp-4);align-items:center;margin-bottom:var(--sp-4)}
+.photo img,.photo .ph{width:88px;height:110px;object-fit:cover;border:1.5px dashed var(--rule);border-radius:10px;background:#f7f9fc;flex:none}
+.photo .ph{display:grid;place-items:center;text-align:center;color:var(--muted);font-size:var(--fs-13);padding:4px}
+.savebar{position:sticky;bottom:calc(70px + env(safe-area-inset-bottom));z-index:7;display:flex;gap:10px;
+  background:rgba(255,255,255,.97);border-radius:var(--r-card);box-shadow:0 -2px 16px rgba(28,43,69,.14);padding:10px;margin:0 0 var(--sp-4)}
+.savebar .btn{flex:1}
+.savebar .btn.primary{flex:2}
+@media(min-width:1000px){.savebar{bottom:0;justify-content:flex-end}.savebar .btn{flex:0 0 auto}.savebar .btn.primary{flex:0 0 auto;min-width:180px}}
+
+/* ============ 6. डॅशबोर्ड ============ */
+.hero{position:relative;overflow:hidden;background:var(--deep);color:#fff;border-radius:var(--r-card);padding:var(--sp-4);display:flex;gap:var(--sp-4);align-items:center;margin-bottom:var(--sp-4)}
+.hero::after{content:"";position:absolute;right:-60px;top:-70px;width:200px;height:200px;border-radius:50%;border:34px solid rgba(45,212,191,.1)}
+.hero-logo{width:56px;height:56px;flex:none;border-radius:14px;background:#fff;display:grid;place-items:center;overflow:hidden;position:relative;z-index:1}
+.hero-logo img{width:100%;height:100%;object-fit:contain}
+.hero>div{position:relative;z-index:1;min-width:0}
+.hero-hi{font-weight:700;font-size:var(--fs-20);line-height:1.25}
+.hero-sch{color:#b8c3e6;font-size:var(--fs-15)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-3);margin-bottom:var(--sp-4)}
+@media(min-width:700px){.tiles{grid-template-columns:repeat(4,1fr)}}
+.tile{display:flex;flex-direction:column;gap:6px;text-align:left;border:0;background:#fff;border-radius:var(--r-card);padding:var(--sp-4);cursor:pointer;box-shadow:var(--shadow)}
+.tile .ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:#eef2f9;color:var(--accent)}
+.tile .ic svg{width:20px;height:20px}
+.tile.t2 .ic{background:#fff4e0;color:#a26a00}
+.tile.t3 .ic{background:#e6faf7;color:#0f7a6b}
+.tile.t4 .ic{background:#fdeeec;color:var(--stamp)}
+.tile b{display:block;font-family:var(--num);font-size:var(--fs-32);font-weight:600;line-height:1.05}
+.tile span{color:var(--muted);font-size:var(--fs-13);line-height:1.35}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-3);margin-bottom:var(--sp-4)}
+.quick .btn{min-height:48px}
+#d-recent-wrap{display:none}
+@media(min-width:1000px){#d-recent-wrap{display:block}}
+.rrow{display:flex;justify-content:space-between;align-items:center;gap:var(--sp-3);width:100%;text-align:left;background:#f7f9fc;border:0;border-radius:10px;padding:10px 12px;margin-top:8px;cursor:pointer}
+.rrow:hover{background:#eef2f9}
+.rrow b{display:block;font-size:var(--fs-15)}
+.rrow span{font-size:var(--fs-13);color:var(--muted);white-space:nowrap}
+
+/* ============ 7. विद्यार्थी यादी ============ */
+.addwrap{position:relative;display:inline-block}
+.menu{position:absolute;z-index:6;top:calc(100% + 6px);left:0;display:flex;flex-direction:column;gap:8px;background:#fff;padding:10px;border-radius:12px;box-shadow:0 8px 28px rgba(28,43,69,.2);min-width:230px}
+.menu .btn{width:100%;justify-content:flex-start}
+#st-q{margin-top:var(--sp-3)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:var(--sp-3) 0}
+.chips button{min-height:44px;padding:0 16px;border:1px solid var(--rule);background:#fff;border-radius:var(--r-pill);cursor:pointer;font-weight:600;font-size:14px;color:var(--ink)}
+.chips button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.chips select{width:auto;min-height:44px;border-radius:var(--r-pill);padding:0 34px 0 14px;font-weight:600;background-position:calc(100% - 18px) 20px,calc(100% - 13px) 20px}
+#st-thead{display:none}
+@media(min-width:1000px){
+  #st-thead{display:grid;grid-template-columns:1.8fr .7fr .7fr 1.3fr 24px;gap:var(--sp-3);padding:0 14px 8px;font-size:var(--fs-13);color:var(--muted);font-weight:700;border-bottom:1px solid var(--line);margin-top:var(--sp-2)}
+}
+.srow{display:grid;grid-template-columns:1fr auto;gap:4px var(--sp-3);width:100%;text-align:left;background:#fff;border:0;border-radius:14px;box-shadow:var(--shadow-sm);padding:12px 14px;margin-top:10px;cursor:pointer}
+.srow:hover{background:#f7fafd}
+.srow .c-name b{display:block;font-size:var(--fs-16);line-height:1.35}
+.srow .c-meta{display:block;font-size:var(--fs-13);color:var(--muted)}
+.srow .c-reg,.srow .c-cls{display:none}
+.srow .c-tags{grid-column:2;grid-row:1/3;display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end;align-self:center}
+.srow .c-go{display:none}
+@media(min-width:1000px){
+  .srow{grid-template-columns:1.8fr .7fr .7fr 1.3fr 24px;align-items:center;gap:var(--sp-3);border-radius:0;margin-top:0;border-bottom:1px solid var(--line);box-shadow:none;padding:11px 14px}
+  .srow .c-meta{display:none}
+  .srow .c-reg,.srow .c-cls{display:block;font-size:var(--fs-15)}
+  .srow .c-tags{grid-column:auto;grid-row:auto;justify-content:flex-start}
+  .srow .c-go{display:block;color:var(--muted);font-size:var(--fs-20);line-height:1}
+}
+.tag{display:inline-block;font-size:14px;padding:1px 9px;border-radius:var(--r-pill);border:1px solid currentColor;font-weight:600;line-height:1.5;white-space:nowrap}
+.tag.ok{color:var(--ok)} .tag.off{color:var(--stamp)} .tag.n{color:var(--accent)}
+
+/* ============ 8. कर्मचारी ============ */
+table{width:100%;border-collapse:collapse;font-size:var(--fs-15)}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:var(--fs-13);color:var(--muted);font-weight:700;border-bottom:1px solid var(--rule)}
+td b{font-weight:600}
+.c-act{text-align:right;white-space:nowrap}
+.c-act .btn{margin:2px 0}
+@media(max-width:999px){
+  #staff-table thead{display:none}
+  #staff-table,#staff-table tbody,#staff-table tr,#staff-table td{display:block;width:100%}
+  #staff-table tr{background:#f9fbfd;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:10px}
+  #staff-table td{border:0;padding:3px 0;display:flex;justify-content:space-between;gap:var(--sp-3);align-items:center}
+  #staff-table td::before{content:attr(data-l);color:var(--muted);font-size:var(--fs-13);font-weight:600;flex:none}
+  #staff-table td.c-act{display:flex;flex-wrap:wrap;justify-content:stretch;gap:8px;margin-top:8px}
+  #staff-table td.c-act::before{display:none}
+  #staff-table td.c-act .btn{flex:1;min-width:130px}
+}
+
+/* ============ 9. छपाई (LC / प्रवेश अर्ज) ============ */
 #v-print{position:fixed;inset:0;background:#d9dee6;overflow:auto;z-index:50}
-.pbar{position:sticky;top:0;z-index:2;display:flex;gap:.5rem;align-items:center;padding:.5rem .8rem;background:var(--ink);color:#fff}
-.pbar span{flex:1;font-weight:600}
+.pbar{position:sticky;top:0;z-index:2;display:flex;gap:8px;align-items:center;padding:8px 12px;background:var(--ink);color:#fff;flex-wrap:wrap}
+.pbar span#pv-title{flex:1;font-weight:600;min-width:120px}
 .pbar .btn{margin:0}
+.pnote{margin:0;padding:8px 12px;background:#fff4e0;color:#7a4a00;font-size:var(--fs-13);font-weight:600;text-align:center}
 .sheet{background:#fff;width:210mm;height:297mm;margin:10px auto;box-shadow:0 2px 10px rgba(0,0,0,.3);padding:10mm 12mm;box-sizing:border-box;zoom:var(--z,1);color:#000;font-family:'Mukta','Noto Sans Devanagari',sans-serif;font-size:13px;line-height:1.35;overflow:hidden;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .sheet table{border-collapse:collapse;width:100%}
 .sheet th,.sheet td{border:1px solid #222;padding:3px 7px;text-align:left;font-weight:400;vertical-align:middle}
@@ -159,49 +311,26 @@ textarea{resize:vertical}
 .af .r{display:flex;gap:12px;align-items:flex-end;margin:9px 0}.af .r>div{display:flex;gap:6px;align-items:flex-end;white-space:nowrap}
 .af .r .v{flex:1;border-bottom:1px solid #444;min-height:19px;white-space:normal;padding:0 4px}
 .af .boxes{display:inline-flex}.af .boxes i{display:inline-block;width:19px;height:21px;border:1px solid #333;margin-left:-1px;text-align:center;font-style:normal;line-height:19px;font-size:12px}
+.af .boxes i.wide{width:auto;min-width:84px;padding:0 8px;text-align:left}
 .af .decl{margin-top:12px}.af .sgs{display:flex;justify-content:space-between;margin-top:26px}
 @media print{
   @page{size:A4 portrait;margin:0}
   body>*:not(#v-print){display:none!important}
   #v-print{position:static;background:#fff;overflow:visible}
-  .pbar{display:none!important}
+  .pbar,.pnote{display:none!important}
   .sheet{margin:0;box-shadow:none;zoom:1!important}
+  #v-print .sheet.lock{display:none!important}
 }
-.cta{position:relative;overflow:hidden;transition:transform .12s,background .15s}
-.cta:active{transform:scale(.98)}
-.cta.loading::before{content:"";display:inline-block;width:1em;height:1em;margin-right:.6rem;border:2.5px solid currentColor;border-right-color:transparent;border-radius:50%;vertical-align:-2px;animation:spin .7s linear infinite}
-.ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.6);transform:scale(0);pointer-events:none}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-@keyframes rip{to{transform:scale(2.6);opacity:0}}
-@media(prefers-reduced-motion:no-preference){
-  .ripple{animation:rip .6s ease-out}
-  .anim{animation:rise .45s cubic-bezier(.2,.7,.2,1)}
-  .hero{animation:rise .45s both}
-  .tile{animation:rise .5s both}.tile:nth-child(2){animation-delay:.06s}.tile:nth-child(3){animation-delay:.12s}.tile:nth-child(4){animation-delay:.18s}
-  .quick{animation:rise .5s .24s both}
-}
-.credit{display:flex;align-items:center;justify-content:center;gap:.5rem;margin:1.6rem auto .6rem;padding:.4rem .9rem;border:1px solid var(--rule);border-radius:999px;width:max-content;max-width:100%;font-size:.85rem;color:var(--muted);background:#fff}
-.credit b{color:var(--ink)}.credit em{font-style:normal;color:var(--accent);font-weight:600}
-.hero{position:relative;overflow:hidden;background:var(--deep);color:#fff;border-radius:16px;padding:1.2rem;display:flex;gap:1rem;align-items:center;margin-bottom:1rem}
-.hero::after{content:"";position:absolute;right:-60px;top:-70px;width:200px;height:200px;border-radius:50%;border:34px solid rgba(45,212,191,.1)}
-.hero-logo{width:58px;height:58px;flex:none;border-radius:14px;background:#fff;display:grid;place-items:center;overflow:hidden;position:relative;z-index:1}
-.hero-logo img{width:100%;height:100%;object-fit:contain}
-.hero>div{position:relative;z-index:1;min-width:0}
-.hero-hi{font-weight:700;font-size:1.35rem;line-height:1.25}
-.hero-sch{color:#b8c3e6;font-size:.95rem}
-.tiles{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-bottom:1rem}
-@media(min-width:700px){.tiles{grid-template-columns:repeat(4,1fr)}}
-.tile{text-align:left;border:1px solid var(--rule);background:#fff;border-radius:14px;padding:.9rem 1rem .9rem 1.2rem;cursor:pointer;position:relative;overflow:hidden}
-.tile::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--accent)}
-.tile.t2::before{background:var(--saffron)}.tile.t3::before{background:var(--teal)}.tile.t4::before{background:var(--stamp)}
-.tile b{display:block;font-family:'Outfit',var(--body);font-size:2.1rem;font-weight:600;line-height:1.1}
-.tile span{color:var(--muted);font-size:.9rem}
-.quick{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
-.quick .btn{margin:0;padding:.9rem 1rem;border-radius:12px}
-#toast{position:fixed;left:50%;bottom:calc(1rem + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--white);padding:.65rem 1rem;border-radius:3px;max-width:92%;z-index:20;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+
+/* ============ 10. इतर ============ */
+#toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 16px;border-radius:10px;max-width:92%;z-index:60;box-shadow:0 4px 18px rgba(0,0,0,.28);font-size:var(--fs-15)}
 #toast.err{background:var(--stamp)}
-@media(prefers-reduced-motion:no-preference){.panel{transition:border-color .15s}}
+.credit{display:flex;align-items:center;justify-content:center;gap:.5rem;margin:var(--sp-5) auto var(--sp-2);padding:6px 14px;border:1px solid var(--line);border-radius:var(--r-pill);width:max-content;max-width:100%;font-size:var(--fs-13);color:var(--muted);background:#fff}
+.credit b{color:var(--ink)}.credit em{font-style:normal;color:var(--accent);font-weight:600}
+@media(prefers-reduced-motion:no-preference){
+  .anim{animation:rise .35s cubic-bezier(.2,.7,.2,1)}
+  @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+}
 </style>
 </head>
 <body>
@@ -211,11 +340,20 @@ textarea{resize:vertical}
 <path d="M12 27 Q22 22 32 28 V50 Q22 44 12 49 Z" fill="#fff"/><path d="M52 27 Q42 22 32 28 V50 Q42 44 52 49 Z" fill="#cfe0ff"/>
 <path d="M32 28 V50" stroke="#2b3f9e" stroke-width="2"/><circle cx="32" cy="15" r="4.5" fill="#f5a524"/>
 <rect x="18" y="12" width="5" height="5" rx="1.2" fill="#2dd4bf"/><rect x="41" y="9" width="5" height="5" rx="1.2" fill="#2dd4bf" opacity=".7"/>
-<rect x="46" y="17" width="3.5" height="3.5" rx="1" fill="#f5a524" opacity=".8"/></symbol></svg>
+<rect x="46" y="17" width="3.5" height="3.5" rx="1" fill="#f5a524" opacity=".8"/></symbol>
+<symbol id="i-dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
+<symbol id="i-stu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20v-1a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v1"/><circle cx="9.5" cy="7.5" r="3.5"/><path d="M21 20v-1a4 4 0 0 0-3-3.8"/><path d="M16.5 4.2a3.5 3.5 0 0 1 0 6.6"/></symbol>
+<symbol id="i-sch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V9l7-5 7 5v12"/><path d="M9 21v-6h6v6"/></symbol>
+<symbol id="i-staff" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="11" r="2.2"/><path d="M5.8 16.2a3.6 3.6 0 0 1 6.4 0"/><path d="M15 10h3M15 14h3"/></symbol>
+<symbol id="i-pw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.4"/></symbol>
+<symbol id="i-lc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></symbol>
+<symbol id="i-inc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 21h16"/></symbol>
+<symbol id="i-reg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h13l3 3v13a1 1 0 0 1-1 1H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></symbol>
+</svg>
 
 <div id="splash">Digischool सुरू होत आहे…</div>
 
-<!-- Login / Registration -->
+<!-- ============ लॉगिन / नोंदणी ============ -->
 <section id="auth" class="hide">
   <div class="brandpane">
     <div class="logo-row"><svg class="logo" width="46" height="46" aria-hidden="true"><use href="#logo"/></svg><span class="wordmark">Digi<i>school</i></span></div>
@@ -266,25 +404,34 @@ textarea{resize:vertical}
         <input id="l-email" type="email" autocomplete="username" inputmode="email"></div>
       <div class="field"><label for="l-pw">पासवर्ड</label>
         <div class="pw"><input id="l-pw" type="password" autocomplete="current-password">
-        <button type="button" class="eye" data-eye>दाखवा</button></div></div>
+        <button type="button" class="eye" data-eye aria-label="पासवर्ड दाखवा">दाखवा</button></div></div>
       <button class="cta" id="b-login" type="button">Login करा</button>
       <div class="center"><button class="link" id="b-forgot" type="button">पासवर्ड विसरलात?</button></div>
       <p class="switch">नवीन शाळा? <button class="link" id="go-reg" type="button">शाळा नोंदवा</button></p>
     </div>
 
     <div id="p-reg" class="hide">
-      <div class="field"><label for="r-school">शाळेचे नाव</label><input id="r-school" autocomplete="organization"></div>
-      <div class="field"><label for="r-udise">UDISE क्रमांक</label><input id="r-udise" inputmode="numeric" maxlength="11"></div>
-      <div class="field"><label for="r-name">तुमचे नाव (मुख्याध्यापक)</label><input id="r-name" autocomplete="name"></div>
-      <div class="field"><label for="r-email">ई-मेल</label><input id="r-email" type="email" autocomplete="email" inputmode="email"></div>
-      <div class="field"><label for="r-lang">कागदपत्रांची भाषा / Document language</label>
-        <select id="r-lang"><option value="mr">मराठी</option><option value="en">English</option></select>
-        <p class="hint hide" id="r-lang-msg"></p></div>
-      <div class="field"><label for="r-pw">पासवर्ड</label>
-        <div class="pw"><input id="r-pw" type="password" autocomplete="new-password"><button type="button" class="eye" data-eye>दाखवा</button></div></div>
-      <div class="field"><label for="r-pw2">पासवर्ड पुन्हा</label>
-        <div class="pw"><input id="r-pw2" type="password" autocomplete="new-password"><button type="button" class="eye" data-eye>दाखवा</button></div></div>
-      <p class="hint">किमान ८ अक्षरे, त्यात अक्षर व अंक दोन्ही हवेत.</p>
+      <fieldset class="fgroup"><legend>शाळेची माहिती</legend>
+        <div class="field"><label for="r-school">शाळेचे नाव</label><input id="r-school" autocomplete="organization"></div>
+        <div class="field"><label for="r-udise">UDISE क्रमांक</label><input id="r-udise" inputmode="numeric" maxlength="11" aria-describedby="r-udise-hint">
+          <p class="hint" id="r-udise-hint">११ अंकी क्रमांक</p>
+          <p class="ferr hide" id="r-udise-err">UDISE क्रमांक ११ अंकी असावा.</p></div>
+        <div class="field"><label for="r-lang">कागदपत्रांची भाषा / Document language</label>
+          <select id="r-lang"><option value="mr">मराठी</option><option value="en">English</option></select>
+          <p class="hint hide" id="r-lang-msg"></p></div>
+      </fieldset>
+      <fieldset class="fgroup"><legend>तुमचे खाते</legend>
+        <div class="field"><label for="r-name">तुमचे नाव (मुख्याध्यापक)</label><input id="r-name" autocomplete="name"></div>
+        <div class="field"><label for="r-email">ई-मेल</label><input id="r-email" type="email" autocomplete="email" inputmode="email">
+          <p class="ferr hide" id="r-email-err">ई-मेल पत्ता बरोबर नाही.</p></div>
+        <div class="field"><label for="r-pw">पासवर्ड</label>
+          <div class="pw"><input id="r-pw" type="password" autocomplete="new-password"><button type="button" class="eye" data-eye aria-label="पासवर्ड दाखवा">दाखवा</button></div>
+          <p class="hint">किमान ८ अक्षरे, त्यात अक्षर व अंक दोन्ही हवेत.</p>
+          <p class="ferr hide" id="r-pw-err">पासवर्ड किमान ८ अक्षरांचा असावा व त्यात अक्षर आणि अंक दोन्ही हवेत.</p></div>
+        <div class="field"><label for="r-pw2">पासवर्ड पुन्हा</label>
+          <div class="pw"><input id="r-pw2" type="password" autocomplete="new-password"><button type="button" class="eye" data-eye aria-label="पासवर्ड दाखवा">दाखवा</button></div>
+          <p class="ferr hide" id="r-pw2-err">दोन्ही पासवर्ड जुळत नाहीत.</p></div>
+      </fieldset>
       <button class="cta" id="b-reg" type="button">शाळा नोंदवा</button>
       <p class="switch">आधीच खाते आहे? <button class="link" id="go-login" type="button">Login करा</button></p>
     </div>
@@ -292,7 +439,7 @@ textarea{resize:vertical}
   </div></div>
 </section>
 
-<!-- Forced password change -->
+<!-- ============ पहिल्या लॉगिनला पासवर्ड बदल ============ -->
 <section id="force" class="hide">
   <div class="brandpane">
     <div class="logo-row"><svg class="logo" width="46" height="46" aria-hidden="true"><use href="#logo"/></svg><span class="wordmark">Digi<i>school</i></span></div>
@@ -303,159 +450,207 @@ textarea{resize:vertical}
     <h1>नवीन पासवर्ड ठेवा</h1>
     <p class="sub">सुरक्षेसाठी हे एकदा आवश्यक आहे.</p>
     <div class="field" style="margin-top:1rem"><label for="f-pw">नवीन पासवर्ड</label>
-      <div class="pw"><input id="f-pw" type="password" autocomplete="new-password"><button type="button" class="eye" data-eye>दाखवा</button></div></div>
+      <div class="pw"><input id="f-pw" type="password" autocomplete="new-password"><button type="button" class="eye" data-eye aria-label="पासवर्ड दाखवा">दाखवा</button></div>
+      <p class="hint">किमान ८ अक्षरे, त्यात अक्षर व अंक दोन्ही हवेत.</p></div>
     <div class="field"><label for="f-pw2">नवीन पासवर्ड पुन्हा</label>
-      <div class="pw"><input id="f-pw2" type="password" autocomplete="new-password"><button type="button" class="eye" data-eye>दाखवा</button></div></div>
+      <div class="pw"><input id="f-pw2" type="password" autocomplete="new-password"><button type="button" class="eye" data-eye aria-label="पासवर्ड दाखवा">दाखवा</button></div></div>
     <button class="cta" id="b-force" type="button">पासवर्ड बदला</button>
     <button class="cta alt" id="b-force-out" type="button">Logout</button>
     <div class="credit"><svg class="logo" width="22" height="22" aria-hidden="true"><use href="#logo"/></svg><span>संकल्पना व निर्मिती: <b>सोमनाथ गायकवाड</b> <em>(Digischool)</em></span></div>
   </div></div>
 </section>
 
-<!-- App -->
+<!-- ============ ॲप ============ -->
 <section id="app" class="hide">
-  <header class="top">
-    <span class="brand"><svg class="logo" width="30" height="30" aria-hidden="true"><use href="#logo"/></svg><span>Digi<i>school</i></span></span>
-    <span class="who"><span id="h-name"></span><small id="h-school"></small></span>
-    <button id="b-logout" type="button">Logout</button>
-  </header>
-  <nav class="tabsbar" id="nav">
-    <button data-tab="dash" class="on">डॅशबोर्ड</button>
-    <button data-tab="students">विद्यार्थी</button>
-    <button data-tab="profile">शाळा प्रोफाइल</button>
-    <button data-tab="staff" id="n-staff">कर्मचारी</button>
-    <button data-tab="pw">पासवर्ड</button>
-  </nav>
-  <main>
-    <div id="tab-dash">
-      <div class="hero">
-        <div class="hero-logo" id="d-logo"></div>
-        <div><div class="hero-hi" id="d-hello"></div><div class="hero-sch" id="d-school"></div></div>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="side-brand"><svg class="logo" width="30" height="30" aria-hidden="true"><use href="#logo"/></svg><span>Digi<i>school</i></span></div>
+      <nav id="nav" aria-label="मुख्य मेनू">
+        <button data-tab="dash" class="on" type="button"><svg aria-hidden="true"><use href="#i-dash"/></svg><span class="nl">डॅशबोर्ड</span></button>
+        <button data-tab="students" type="button"><svg aria-hidden="true"><use href="#i-stu"/></svg><span class="nl">विद्यार्थी</span></button>
+        <button data-tab="profile" type="button"><svg aria-hidden="true"><use href="#i-sch"/></svg><span class="nl">प्रोफाइल</span></button>
+        <button data-tab="staff" id="n-staff" type="button"><svg aria-hidden="true"><use href="#i-staff"/></svg><span class="nl">कर्मचारी</span></button>
+        <button data-tab="pw" type="button"><svg aria-hidden="true"><use href="#i-pw"/></svg><span class="nl">पासवर्ड</span></button>
+      </nav>
+      <div class="side-foot">
+        <div class="who"><b id="sb-name"></b><span id="sb-school"></span><br><span id="sb-role"></span></div>
+        <button class="logout" id="b-logout-side" type="button">Logout</button>
       </div>
-      <div class="tiles">
-        <button class="tile" data-go="all" type="button"><b id="d-stu">0</b><span id="d-l-stu"></span></button>
-        <button class="tile t2" data-go="all" type="button"><b id="d-lc">0</b><span id="d-l-lc"></span></button>
-        <button class="tile t3" data-go="reg" type="button"><b id="d-reg">0</b><span id="d-l-reg"></span></button>
-        <button class="tile t4" data-go="lc" type="button"><b id="d-inc">0</b><span id="d-l-inc"></span></button>
-      </div>
-      <div class="quick">
-        <button class="btn" id="q-adm" type="button"></button>
-        <button class="btn alt" id="q-reg" type="button"></button>
-      </div>
-    </div>
+    </aside>
 
-    <div id="tab-students" class="hide">
-      <div id="st-list">
-        <div class="panel">
-          <div class="bar"><h2><span id="st-h">विद्यार्थी</span> <small id="st-count"></small></h2></div>
-          <div class="actions">
-            <button class="btn" id="b-add-adm" type="button">+ प्रवेश फॉर्म</button>
-            <button class="btn alt" id="b-add-reg" type="button">+ रजिस्टर एंट्री</button>
-          </div>
-          <p class="hint" id="st-hint"></p>
-          <input id="st-q" type="search" style="margin-top:.6rem">
-          <div class="chips" id="st-chips">
-            <button data-f="all" class="on" type="button"></button>
-            <button data-f="reg" type="button"></button>
-            <button data-f="lc" type="button"></button>
-            <button data-f="adm" type="button"></button>
-            <select id="st-class" aria-label="class"><option value=""></option></select>
-          </div>
-          <div id="st-rows"></div>
-        </div>
-      </div>
+    <div class="app-main">
+      <header class="top">
+        <span class="brand"><svg class="logo" width="28" height="28" aria-hidden="true"><use href="#logo"/></svg><span>Digi<i>school</i></span></span>
+        <h1 class="ptitle" id="pg-title">डॅशबोर्ड</h1>
+        <span class="who"><span id="h-name"></span><small id="h-school"></small></span>
+        <button class="logout" id="b-logout" type="button">Logout</button>
+      </header>
 
-      <div id="st-form" class="hide">
-        <div class="panel">
-          <div class="bar"><h2 id="sf-title"></h2><button class="btn alt sm" id="sf-back" type="button"></button></div>
-          <div id="sf-missing" class="warn hide"></div>
-        </div>
-        <div id="sf-secs"></div>
-        <div class="panel actions">
-          <button class="btn" id="sf-save" type="button"></button>
-          <button class="btn alt" id="sf-del" type="button"></button>
-        </div>
-        <div class="panel" id="sf-reports">
-          <h3 id="sf-rep-h"></h3>
-          <div class="actions">
-            <button class="btn" id="sf-rep-adm" type="button"></button>
-            <button class="btn" id="sf-rep-lc" type="button"></button>
+      <main>
+        <!-- डॅशबोर्ड -->
+        <div id="tab-dash">
+          <div class="hero">
+            <div class="hero-logo" id="d-logo"></div>
+            <div><div class="hero-hi" id="d-hello"></div><div class="hero-sch" id="d-school"></div></div>
+          </div>
+          <div class="tiles">
+            <button class="tile" data-go="all" type="button"><span class="ic"><svg aria-hidden="true"><use href="#i-stu"/></svg></span><b id="d-stu">0</b><span id="d-l-stu"></span></button>
+            <button class="tile t2" data-go="all" type="button"><span class="ic"><svg aria-hidden="true"><use href="#i-lc"/></svg></span><b id="d-lc">0</b><span id="d-l-lc"></span></button>
+            <button class="tile t3" data-go="reg" type="button"><span class="ic"><svg aria-hidden="true"><use href="#i-reg"/></svg></span><b id="d-reg">0</b><span id="d-l-reg"></span></button>
+            <button class="tile t4" data-go="lc" type="button"><span class="ic"><svg aria-hidden="true"><use href="#i-inc"/></svg></span><b id="d-inc">0</b><span id="d-l-inc"></span></button>
+          </div>
+          <div class="quick">
+            <button class="btn" id="q-adm" type="button"></button>
+            <button class="btn alt" id="q-reg" type="button"></button>
+          </div>
+          <div class="panel" id="d-recent-wrap">
+            <div class="bar"><h2>अलीकडील विद्यार्थी</h2></div>
+            <div id="d-recent"></div>
           </div>
         </div>
-      </div>
-    </div>
 
-    <div id="tab-profile" class="hide">
-      <div class="panel">
-        <h2>शाळा प्रोफाइल</h2>
-        <p class="hint" id="pf-note"></p>
-        <div class="grid">
-          <div><label for="pf-name">शाळेचे नाव</label><input id="pf-name"></div>
-          <div><label for="pf-udise">UDISE क्रमांक</label><input id="pf-udise" inputmode="numeric" maxlength="11"></div>
-          <div><label for="pf-phone">फोन नंबर</label><input id="pf-phone" inputmode="tel"></div>
-          <div><label for="pf-email">शाळेचा ई-मेल</label><input id="pf-email" type="email"></div>
-          <div><label for="pf-village">गाव</label><input id="pf-village"></div>
-          <div><label for="pf-taluka">तालुका</label><input id="pf-taluka"></div>
-          <div><label for="pf-dist">जिल्हा</label><input id="pf-dist"></div>
-          <div><label for="pf-state">राज्य</label><input id="pf-state" value="महाराष्ट्र"></div>
-          <div><label for="pf-head">मुख्याध्यापक</label><input id="pf-head"></div>
-          <div><label for="pf-medium">माध्यम</label><input id="pf-medium" value="मराठी"></div>
-          <div><label for="pf-rte">RTE मान्यता क्र.</label><input id="pf-rte"></div>
-          <div><label for="pf-recog">शाळा मान्यता क्र.</label><input id="pf-recog"></div>
-          <div><label for="pf-lang">कागदपत्रांची भाषा / Document language</label>
-            <select id="pf-lang"><option value="mr">मराठी</option><option value="en">English</option></select></div>
+        <!-- विद्यार्थी -->
+        <div id="tab-students" class="hide">
+          <div id="st-list">
+            <div class="panel">
+              <div class="bar"><h2><span id="st-h">विद्यार्थी</span> <small id="st-count"></small></h2></div>
+              <div class="addwrap">
+                <button class="btn" id="b-add" type="button" aria-expanded="false" aria-controls="add-menu">+ नवीन विद्यार्थी</button>
+                <div class="menu hide" id="add-menu">
+                  <button class="btn alt" id="b-add-adm" type="button">+ प्रवेश फॉर्म</button>
+                  <button class="btn alt" id="b-add-reg" type="button">+ रजिस्टर एंट्री</button>
+                </div>
+              </div>
+              <p class="hint" id="st-hint"></p>
+              <input id="st-q" type="search" aria-label="विद्यार्थी शोधा">
+              <div class="chips" id="st-chips">
+                <button data-f="all" class="on" type="button"></button>
+                <button data-f="reg" type="button"></button>
+                <button data-f="lc" type="button"></button>
+                <button data-f="adm" type="button"></button>
+                <select id="st-class" aria-label="वर्ग"><option value=""></option></select>
+              </div>
+              <div id="st-thead" aria-hidden="true"><span>नाव</span><span>ज.नं.</span><span>वर्ग</span><span>स्थिती</span><span></span></div>
+              <div id="st-rows"></div>
+            </div>
+          </div>
+
+          <div id="st-form" class="hide">
+            <div class="panel">
+              <div class="bar"><h2 id="sf-title"></h2><button class="btn alt sm" id="sf-back-top" type="button">← यादी</button></div>
+              <div id="sf-missing" class="warn hide"></div>
+            </div>
+            <div id="sf-secs"></div>
+            <div class="savebar">
+              <button class="btn alt" id="sf-back" type="button">← यादी</button>
+              <button class="btn primary" id="sf-save" type="button">जतन करा</button>
+            </div>
+            <div class="panel" id="sf-reports">
+              <h3 id="sf-rep-h"></h3>
+              <div class="actions">
+                <button class="btn alt" id="sf-rep-adm" type="button"></button>
+                <button class="btn alt" id="sf-rep-lc" type="button"></button>
+              </div>
+            </div>
+            <div class="panel" id="sf-danger">
+              <h3>धोकादायक</h3>
+              <p class="hint">विद्यार्थी हटवल्यास त्याची सर्व माहिती व फोटो कायमचे जाते.</p>
+              <button class="btn danger" id="sf-del" type="button">विद्यार्थी हटवा</button>
+            </div>
+          </div>
         </div>
-        <p class="warn" id="pf-lang-msg"></p>
-        <p class="hint">शाळेचे नाव, पत्ता, गाव इत्यादी वरील माहिती निवडलेल्या भाषेतच लिहा, कारण ती सर्व कागदपत्रांवर जशी आहे तशी छापली जाते.</p>
-        <label for="pf-logo">शाळेचा लोगो</label>
-        <input id="pf-logo" type="file" accept="image/*">
-        <img id="pf-logo-prev" class="logo-prev hide" alt="लोगो">
-        <button class="btn" id="b-profile" type="button">प्रोफाइल जतन करा</button>
-      </div>
-    </div>
 
-    <div id="tab-staff" class="hide">
-      <div class="panel">
-        <h2>कर्मचारी जोडा</h2>
-        <div class="grid">
-          <div><label for="s-name">शिक्षकाचे नाव</label><input id="s-name"></div>
-          <div><label for="s-email">ई-मेल</label><input id="s-email" type="email" inputmode="email"></div>
+        <!-- शाळा प्रोफाइल -->
+        <div id="tab-profile" class="hide">
+          <div class="panel">
+            <h2>शाळा प्रोफाइल</h2>
+            <p class="hint" id="pf-note"></p>
+            <div class="grid">
+              <div><label for="pf-name">शाळेचे नाव</label><input id="pf-name"></div>
+              <div><label for="pf-udise">UDISE क्रमांक</label><input id="pf-udise" inputmode="numeric" maxlength="11"></div>
+              <div><label for="pf-phone">फोन नंबर</label><input id="pf-phone" inputmode="tel"></div>
+              <div><label for="pf-email">शाळेचा ई-मेल</label><input id="pf-email" type="email"></div>
+              <div><label for="pf-village">गाव</label><input id="pf-village"></div>
+              <div><label for="pf-taluka">तालुका</label><input id="pf-taluka"></div>
+              <div><label for="pf-dist">जिल्हा</label><input id="pf-dist"></div>
+              <div><label for="pf-state">राज्य</label><input id="pf-state" value="महाराष्ट्र"></div>
+              <div><label for="pf-head">मुख्याध्यापक</label><input id="pf-head"></div>
+              <div><label for="pf-medium">माध्यम</label><input id="pf-medium" value="मराठी"></div>
+              <div><label for="pf-rte">RTE मान्यता क्र.</label><input id="pf-rte"></div>
+              <div><label for="pf-recog">शाळा मान्यता क्र.</label><input id="pf-recog"></div>
+              <div class="full"><label for="pf-lang">कागदपत्रांची भाषा / Document language</label>
+                <select id="pf-lang"><option value="mr">मराठी</option><option value="en">English</option></select></div>
+            </div>
+            <p class="warn hide" id="pf-lang-msg"></p>
+            <p class="hint">शाळेचे नाव, पत्ता, गाव इत्यादी वरील माहिती निवडलेल्या भाषेतच लिहा, कारण ती सर्व कागदपत्रांवर जशी आहे तशी छापली जाते.</p>
+            <label class="btn alt" id="pf-logo-btn" for="pf-logo">शाळेचा लोगो निवडा</label>
+            <input id="pf-logo" type="file" accept="image/*" class="srfile">
+            <img id="pf-logo-prev" class="logo-prev hide" alt="शाळेचा लोगो">
+          </div>
+          <div class="savebar" id="pf-savebar">
+            <button class="btn primary" id="b-profile" type="button">प्रोफाइल जतन करा</button>
+          </div>
+          <div class="credit"><svg class="logo" width="22" height="22" aria-hidden="true"><use href="#logo"/></svg><span>संकल्पना व निर्मिती: <b>सोमनाथ गायकवाड</b> <em>(Digischool)</em></span></div>
         </div>
-        <label for="s-pw">तात्पुरता पासवर्ड</label>
-        <input id="s-pw" type="text" autocomplete="off">
-        <p class="hint">शिक्षक पहिल्या Login ला हा पासवर्ड बदलतील.</p>
-        <button class="btn alt" id="b-gen" type="button">पासवर्ड तयार करा</button>
-        <button class="btn" id="b-addstaff" type="button">कर्मचारी जोडा</button>
-        <div id="s-cred" class="cred hide"></div>
-      </div>
-      <div class="panel">
-        <h2>कर्मचारी यादी</h2>
-        <div style="overflow-x:auto"><table>
-          <thead><tr><th>नाव</th><th>ई-मेल</th><th>भूमिका</th><th>स्थिती</th><th></th></tr></thead>
-          <tbody id="s-list"></tbody>
-        </table></div>
-      </div>
-    </div>
 
-    <div id="tab-pw" class="hide">
-      <div class="panel" style="max-width:460px">
-        <h2>पासवर्ड बदला</h2>
-        <label for="c-old">सध्याचा पासवर्ड</label><input id="c-old" type="password" autocomplete="current-password">
-        <label for="c-new">नवीन पासवर्ड</label><input id="c-new" type="password" autocomplete="new-password">
-        <label for="c-new2">नवीन पासवर्ड पुन्हा</label><input id="c-new2" type="password" autocomplete="new-password">
-        <button class="btn" id="b-chpw" type="button">पासवर्ड बदला</button>
-      </div>
+        <!-- कर्मचारी -->
+        <div id="tab-staff" class="hide">
+          <div class="panel">
+            <h2>कर्मचारी जोडा</h2>
+            <div class="grid">
+              <div><label for="s-name">शिक्षकाचे नाव</label><input id="s-name"></div>
+              <div><label for="s-email">ई-मेल</label><input id="s-email" type="email" inputmode="email"></div>
+            </div>
+            <label for="s-pw">तात्पुरता पासवर्ड</label>
+            <input id="s-pw" type="text" autocomplete="off">
+            <p class="hint">शिक्षक पहिल्या Login ला हा पासवर्ड बदलतील. किमान ८ अक्षरे, अक्षर व अंक दोन्ही हवेत.</p>
+            <div class="actions" style="margin-top:.9rem">
+              <button class="btn alt" id="b-gen" type="button">पासवर्ड तयार करा</button>
+              <button class="btn" id="b-addstaff" type="button">कर्मचारी जोडा</button>
+            </div>
+            <div id="s-cred" class="cred hide"></div>
+          </div>
+          <div class="panel">
+            <h2>कर्मचारी यादी</h2>
+            <table id="staff-table">
+              <thead><tr><th>नाव</th><th>ई-मेल</th><th>भूमिका</th><th>स्थिती</th><th></th></tr></thead>
+              <tbody id="s-list"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- पासवर्ड -->
+        <div id="tab-pw" class="hide">
+          <div class="panel" style="max-width:480px">
+            <h2>पासवर्ड बदला</h2>
+            <label for="c-old">सध्याचा पासवर्ड</label>
+            <div class="pw"><input id="c-old" type="password" autocomplete="current-password"><button type="button" class="eye" data-eye aria-label="पासवर्ड दाखवा">दाखवा</button></div>
+            <label for="c-new">नवीन पासवर्ड</label>
+            <div class="pw"><input id="c-new" type="password" autocomplete="new-password"><button type="button" class="eye" data-eye aria-label="पासवर्ड दाखवा">दाखवा</button></div>
+            <p class="hint">किमान ८ अक्षरे, त्यात अक्षर व अंक दोन्ही हवेत.</p>
+            <label for="c-new2">नवीन पासवर्ड पुन्हा</label>
+            <div class="pw"><input id="c-new2" type="password" autocomplete="new-password"><button type="button" class="eye" data-eye aria-label="पासवर्ड दाखवा">दाखवा</button></div>
+            <button class="btn" id="b-chpw" type="button" style="margin-top:1rem">पासवर्ड बदला</button>
+          </div>
+        </div>
+      </main>
     </div>
-  <div class="credit"><svg class="logo" width="22" height="22" aria-hidden="true"><use href="#logo"/></svg><span>संकल्पना व निर्मिती: <b>सोमनाथ गायकवाड</b> <em>(Digischool)</em></span></div>
-  </main>
+  </div>
 </section>
 
-<div id="v-print" class="hide">
-  <div class="pbar"><button class="btn alt sm" id="pv-close" type="button" style="color:#fff;border-color:#8aa0b5">← परत</button><span id="pv-title"></span><button class="btn sm" id="pv-print" type="button" style="background:var(--saffron);color:#1a1405">Print / PDF</button></div>
+<!-- ============ छपाई / PDF ============ -->
+<div id="v-print" class="hide" role="dialog" aria-modal="true" aria-labelledby="pv-title">
+  <div class="pbar">
+    <button class="btn sm alt" id="pv-close" type="button">← परत</button>
+    <span id="pv-title"></span>
+    <button class="btn sm alt" id="pv-zoom" type="button">मोठे करा</button>
+    <button class="btn sm on-dark" id="pv-print" type="button">प्रिंट / PDF</button>
+  </div>
+  <p class="pnote hide" id="pv-note">LC प्रिंट फक्त मुख्याध्यापक (Admin) करू शकतात. तुम्ही preview पाहू शकता.</p>
   <div class="sheet" id="pv-sheet"></div>
 </div>
 
-<div id="toast" class="hide" role="status"></div>
+<div id="toast" class="hide" role="status" aria-live="polite"></div>
 
 <script type="module">
 import { initializeApp, deleteApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
@@ -510,39 +705,42 @@ function show(v) {
   const el = $(v); el.classList.remove('anim'); void el.offsetWidth; el.classList.add('anim');
   window.scrollTo(0, 0);
 }
-document.addEventListener('pointerdown', e => {
-  const b = e.target.closest('.cta'); if (!b || b.disabled) return;
-  const r = b.getBoundingClientRect(), d = Math.max(r.width, r.height), s = document.createElement('span');
-  s.className = 'ripple';
-  s.style.cssText = 'width:' + d + 'px;height:' + d + 'px;left:' + (e.clientX - r.left - d / 2) + 'px;top:' + (e.clientY - r.top - d / 2) + 'px';
-  b.appendChild(s); setTimeout(() => s.remove(), 650);
-});
 async function busy(btn, fn) {
+  if (!btn) return fn();
   btn.disabled = true; btn.classList.add('loading');
   try { await fn(); } catch (e) { console.error(e); toast(emsg(e), true); }
   finally { btn.disabled = false; btn.classList.remove('loading'); }
 }
 const pwOk = p => p.length >= 8 && /[A-Za-z]/.test(p) && /\d/.test(p);
 const PWMSG = 'पासवर्ड किमान ८ अक्षरांचा असावा व त्यात अक्षर आणि अंक दोन्ही हवेत.';
+const fieldErr = (id, on) => {
+  const el = $(id); if (!el) return;
+  el.classList.toggle('hide', !on);
+  const f = el.closest('.field'); if (f) f.classList.toggle('bad', !!on);
+};
 
 /* ---------- auth tabs ---------- */
 function authTab(reg) {
   $('p-login').classList.toggle('hide', reg); $('p-reg').classList.toggle('hide', !reg);
   $('a-title').textContent = reg ? 'तुमची शाळा नोंदवा' : 'पुन्हा स्वागत';
   $('a-sub').textContent = reg ? 'मुख्याध्यापक एकदा नोंदणी करतात.' : 'तुमच्या खात्यात Login करा.';
+  ['r-udise-err','r-email-err','r-pw-err','r-pw2-err'].forEach(id => fieldErr(id, false));
 }
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-eye]'); if (!b) return;
   const i = b.parentElement.querySelector('input'), on = i.type === 'password';
   i.type = on ? 'text' : 'password'; b.textContent = on ? 'लपवा' : 'दाखवा';
+  b.setAttribute('aria-label', on ? 'पासवर्ड लपवा' : 'पासवर्ड दाखवा');
 });
 // Logout नंतर सर्व फील्ड व स्क्रीन स्वच्छ करा
 function resetUI() {
   document.querySelectorAll('input').forEach(i => { i.value = i.type === 'file' ? '' : i.defaultValue; });
   document.querySelectorAll('.pw input').forEach(i => { i.type = 'password'; });
-  document.querySelectorAll('.eye').forEach(b => { b.textContent = 'दाखवा'; });
+  document.querySelectorAll('.eye').forEach(b => { b.textContent = 'दाखवा'; b.setAttribute('aria-label','पासवर्ड दाखवा'); });
   $('s-cred').classList.add('hide'); $('s-list').innerHTML = '';
   $('pf-logo-prev').classList.add('hide'); logoData = '';
+  $('add-menu').classList.add('hide');
+  $('v-print').classList.remove('big');
   resetStudents();
   authTab(false);
 }
@@ -568,10 +766,11 @@ $('b-reg').onclick = e => busy(e.target, async () => {
   const v = id => $(id).value.trim();
   const school_ = v('r-school'), udise = v('r-udise'), name = v('r-name'), em = v('r-email');
   const pw = $('r-pw').value, pw2 = $('r-pw2').value;
+  ['r-udise-err','r-email-err','r-pw-err','r-pw2-err'].forEach(id => fieldErr(id, false));
   if (!school_ || !name || !em) return toast('सर्व माहिती भरा.', true);
-  if (udise && !/^\d{11}$/.test(udise)) return toast('UDISE क्रमांक ११ अंकी असावा.', true);
-  if (!pwOk(pw)) return toast(PWMSG, true);
-  if (pw !== pw2) return toast('दोन्ही पासवर्ड जुळत नाहीत.', true);
+  if (udise && !/^\d{11}$/.test(udise)) { fieldErr('r-udise-err', true); return toast('UDISE क्रमांक ११ अंकी असावा.', true); }
+  if (!pwOk(pw)) { fieldErr('r-pw-err', true); return toast(PWMSG, true); }
+  if (pw !== pw2) { fieldErr('r-pw2-err', true); return toast('दोन्ही पासवर्ड जुळत नाहीत.', true); }
   registering = true;
   try {
     const cred = await createUserWithEmailAndPassword(auth, em, pw);
@@ -626,24 +825,33 @@ $('b-force').onclick = e => busy(e.target, async () => {
 });
 $('b-force-out').onclick = () => signOut(auth);
 $('b-logout').onclick = () => signOut(auth);
+$('b-logout-side').onclick = () => signOut(auth);
 
 /* ---------- app shell ---------- */
 function enterApp() {
-  const p = school.profile || {};
+  const p = school.profile || {}, admin = me.role === 'admin';
   $('h-name').textContent = me.name || me.email;
   $('h-school').textContent = p.name || '';
-  $('n-staff').classList.toggle('hide', me.role !== 'admin');
+  $('sb-name').textContent = me.name || me.email;
+  $('sb-school').textContent = p.name || '';
+  $('sb-role').textContent = admin ? 'मुख्याध्यापक (Admin)' : 'कर्मचारी (Staff)';
+  $('n-staff').classList.toggle('hide', !admin);
+  $('nav').classList.toggle('four', !admin);
   fillProfile();
   setLang((school.profile && school.profile.docLang) || 'mr');
   tab('dash');
   loadStudents().catch(() => {});
   show('app');
 }
+const TITLES = { dash:'डॅशबोर्ड', students:'विद्यार्थी', profile:'शाळा प्रोफाइल', staff:'कर्मचारी', pw:'पासवर्ड' };
 function tab(t) {
   document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === t));
   ['dash','students','profile','staff','pw'].forEach(x => $('tab-' + x).classList.toggle('hide', x !== t));
+  $('pg-title').textContent = TITLES[t] || '';
+  $('add-menu').classList.add('hide');
   if (t === 'staff') loadStaff();
   if (t === 'students') loadStudents().catch(e => toast(emsg(e), true));
+  window.scrollTo(0, 0);
 }
 $('nav').onclick = e => { const b = e.target.closest('button[data-tab]'); if (b) tab(b.dataset.tab); };
 
@@ -656,7 +864,9 @@ function fillProfile() {
   const p = school.profile || {}, admin = me.role === 'admin';
   for (const k in PF) { const el = $(PF[k]); el.value = p[k] ?? el.value; el.disabled = !admin; }
   logoData = p.logo || '';
-  $('pf-logo').disabled = !admin; $('b-profile').classList.toggle('hide', !admin);
+  $('pf-logo').disabled = !admin;
+  $('pf-logo-btn').classList.toggle('hide', !admin);
+  $('pf-savebar').classList.toggle('hide', !admin);
   $('pf-note').textContent = admin ? 'ही माहिती सर्व रिपोर्टमध्ये आपोआप येईल.' : 'फक्त मुख्याध्यापक (Admin) बदल करू शकतात.';
   const img = $('pf-logo-prev'); img.classList.toggle('hide', !logoData); if (logoData) img.src = logoData;
 }
@@ -685,7 +895,7 @@ $('b-profile').onclick = e => busy(e.target, async () => {
   if ((p.docLang || 'mr') !== oldL && !confirm(T[p.docLang].langChange)) return;
   p.logo = logoData;
   await updateDoc(doc(db, 'schools', me.schoolId), { profile: p });
-  school.profile = p; $('h-school').textContent = p.name;
+  school.profile = p; $('h-school').textContent = p.name; $('sb-school').textContent = p.name;
   if ((p.docLang || 'mr') !== oldL) setLang(p.docLang);
   toast('प्रोफाइल जतन केले.');
 });
@@ -714,10 +924,21 @@ $('b-addstaff').onclick = e => busy(e.target, async () => {
   } finally { await deleteApp(sec); }
   const box = $('s-cred');
   box.innerHTML = 'खाते तयार झाले. हे शिक्षकाला कळवा:<br><b>ई-मेल:</b> ' + esc(em) +
-    '<br><b>तात्पुरता पासवर्ड:</b> ' + esc(pw) + '<br><button class="btn sm" id="b-wa" type="button" style="margin-top:.5rem">WhatsApp वर पाठवा</button>';
+    '<br><b>तात्पुरता पासवर्ड:</b> ' + esc(pw) +
+    '<div class="actions" style="margin-top:.7rem">' +
+    '<button class="btn alt sm" id="b-copy" type="button">पासवर्ड कॉपी करा</button>' +
+    '<button class="btn sm" id="b-wa" type="button">WhatsApp वर पाठवा</button></div>';
   box.classList.remove('hide');
-  $('b-wa').onclick = () => window.open('https://wa.me/?text=' + encodeURIComponent(
-    'Digischool Login\nई-मेल: ' + em + '\nतात्पुरता पासवर्ड: ' + pw + '\nपहिल्या Login ला पासवर्ड बदला.'), '_blank');
+  $('b-copy').onclick = async () => {
+    const txt = 'Digischool Login\nई-मेल: ' + em + '\nतात्पुरता पासवर्ड: ' + pw + '\nपहिल्या Login ला पासवर्ड बदला.';
+    try { await navigator.clipboard.writeText(txt); toast('ई-मेल व पासवर्ड कॉपी झाला.'); }
+    catch (err) { toast('कॉपी करता आले नाही. पासवर्ड हाताने लिहून घ्या.', true); }
+  };
+  $('b-wa').onclick = () => {
+    if (!confirm('हा तात्पुरता पासवर्ड WhatsApp वर पाठवायचा?\nपासवर्ड फक्त याच वेळी स्क्रीनवर दिसतो.')) return;
+    window.open('https://wa.me/?text=' + encodeURIComponent(
+      'Digischool Login\nई-मेल: ' + em + '\nतात्पुरता पासवर्ड: ' + pw + '\nपहिल्या Login ला पासवर्ड बदला.'), '_blank');
+  };
   $('s-name').value = $('s-email').value = $('s-pw').value = '';
   loadStaff();
 });
@@ -731,14 +952,20 @@ async function loadStaff() {
       .sort((a, b) => (a.role === b.role ? 0 : a.role === 'admin' ? -1 : 1));
     body.innerHTML = rows.map(u => {
       const off = u.active === false, staff = u.role === 'staff';
-      return '<tr><td>' + esc(u.name) + '</td><td>' + esc(u.email) + '</td>' +
-        '<td><span class="tag n">' + (staff ? 'Staff' : 'Admin') + '</span></td>' +
-        '<td><span class="tag ' + (off ? 'off">निष्क्रिय' : 'ok">सक्रिय') + '</span>' +
-        (u.mustChangePassword ? ' <span class="tag n">पासवर्ड बदल बाकी</span>' : '') + '</td><td>' +
-        (staff ? '<button class="btn sm alt" data-act="toggle" data-id="' + u.id + '" data-off="' + (off ? 1 : 0) + '">' +
-          (off ? 'सक्रिय करा' : 'निष्क्रिय करा') + '</button> ' +
-          '<button class="btn sm alt" data-act="reset" data-em="' + esc(u.email) + '">पासवर्ड Reset मेल</button>' : '') +
-        '</td></tr>';
+      return '<tr>' +
+        '<td data-l="नाव"><b>' + esc(u.name) + '</b></td>' +
+        '<td data-l="ई-मेल">' + esc(u.email) + '</td>' +
+        '<td data-l="भूमिका"><span class="tag n">' + (staff ? 'Staff' : 'Admin') + '</span></td>' +
+        '<td data-l="स्थिती"><span class="tag ' + (off ? 'off">निष्क्रिय' : 'ok">सक्रिय') + '</span>' +
+        (u.mustChangePassword ? ' <span class="tag n">पासवर्ड बदल बाकी</span>' : '') + '</td>' +
+        '<td class="c-act">' + (staff
+          ? '<button class="btn sm alt" data-act="toggle" data-id="' + u.id + '" data-off="' + (off ? 1 : 0) + '" type="button">' +
+            (off
+              ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>सक्रिय करा'
+              : '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="7" y="5" width="3.5" height="14" rx="1"/><rect x="13.5" y="5" width="3.5" height="14" rx="1"/></svg>निष्क्रिय करा') + '</button>' +
+            '<button class="btn sm alt" data-act="reset" data-em="' + esc(u.email) + '" type="button">' +
+            '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v4h-4"/></svg>पासवर्ड Reset</button>'
+          : '') + '</td></tr>';
     }).join('');
   } catch (e) { body.innerHTML = ''; toast(emsg(e), true); }
 }
@@ -746,6 +973,7 @@ $('s-list').onclick = e => {
   const b = e.target.closest('button[data-act]'); if (!b) return;
   busy(b, async () => {
     if (b.dataset.act === 'toggle') {
+      if (b.dataset.off === '0' && !confirm('हा शिक्षक निष्क्रिय करायचा?\nत्यांना Login करता येणार नाही. पुन्हा सक्रिय करता येईल.')) return;
       await updateDoc(doc(db, 'users', b.dataset.id), { active: b.dataset.off === '1' });
       loadStaff();
     } else {
@@ -791,7 +1019,38 @@ function dobWords(iso) {
   return [MR[d] + ' ' + MRM[m - 1] + ' ' + yMr, enOrd(d) + ' of ' + ENM[m - 1] + ' ' + yEn];
 }
 
-/* ---------- language (document language of the school) ---------- */
+/* ---------- तारीख: साठवणीत YYYY-MM-DD, स्क्रीनवर dd/mm/yyyy ---------- */
+const isoToDmy = iso => iso ? String(iso).split('-').reverse().join('/') : '';
+function dmyToIso(dmy) {
+  const m = String(dmy || '').match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+  if (!m) return '';
+  const d = +m[1], mo = +m[2], y = +m[3];
+  if (d < 1 || d > 31 || mo < 1 || mo > 12 || y < 1900) return '';
+  return String(y) + '-' + String(mo).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+}
+const todayDmy = () => isoToDmy(new Date().toLocaleDateString('en-CA'));
+function maskDate(el) {
+  const d = el.value.replace(/\D/g, '').slice(0, 8);
+  el.value = d.length > 4 ? d.slice(0, 2) + '/' + d.slice(2, 4) + '/' + d.slice(4)
+    : d.length > 2 ? d.slice(0, 2) + '/' + d.slice(2) : d;
+}
+function dateFieldsOk() {
+  let ok = true;
+  FIELDS.filter(f => f.t === 'date').forEach(f => {
+    const el = $('f-' + f.k); if (!el) return;
+    const raw = el.value.trim(), wrap = el.closest('div');
+    const bad = raw !== '' && !dmyToIso(raw);
+    if (wrap) wrap.classList.toggle('bad', bad);
+    let err = wrap && wrap.querySelector('.ferr');
+    if (bad && !err && wrap) { err = document.createElement('p'); err.className = 'ferr'; wrap.appendChild(err); }
+    if (err) { err.textContent = 'तारीख dd/mm/yyyy अशी लिहा.'; err.classList.toggle('hide', !bad); }
+    if (bad) ok = false;
+  });
+  if (!ok) toast('तारीख dd/mm/yyyy या क्रमाने लिहा.', true);
+  return ok;
+}
+
+/* ---------- भाषा (शाळेची कागदपत्रांची भाषा) ---------- */
 let LANG = 'mr', FIELDS = [], FL = {};
 const I = () => LANG === 'en' ? 1 : 0;
 const CL = [['पहिली','दुसरी','तिसरी','चौथी','पाचवी','सहावी','सातवी','आठवी'], ['1st','2nd','3rd','4th','5th','6th','7th','8th']];
@@ -799,16 +1058,16 @@ const MNUM = ['१ ली','२ री','३ री','४ थी','५ वी','
 const mcls = c => { const i = CL[0].indexOf(c); return i >= 0 ? MNUM[i] : (c || ''); };
 const T = {
   mr: {
-    students:'विद्यार्थी', addAdm:'+ प्रवेश फॉर्म', addReg:'+ रजिस्टर एंट्री',
+    students:'विद्यार्थी', addAdm:'+ प्रवेश फॉर्म', addReg:'+ रजिस्टर एंट्री', newStu:'+ नवीन विद्यार्थी',
     hint:'नवीन विद्यार्थी: प्रवेश फॉर्म. जुना विद्यार्थी (LC साठी): रजिस्टर एंट्री.',
-    search:'नाव, PEN किंवा जनरल रजि. नं. शोधा', fAll:'सर्व', fReg:'ज.नं. बाकी', fLc:'LC माहिती अपूर्ण', fAdm:'प्रवेश माहिती बाकी', allClass:'सर्व वर्ग',
-    back:'← यादी', save:'जतन करा', del:'हटवा', printH:'प्रिंट (जतन करून उघडते)', repAdm:'प्रवेश अर्ज', repLc:'LC (शाळा सोडल्याचा दाखला)',
+    search:'नाव, PEN किंवा जनरल रजि. नं. शोधा', fAll:'सर्व', fReg:'रजिस्टर नं. बाकी', fLc:'LC अपूर्ण', fAdm:'प्रवेश अपूर्ण', allClass:'सर्व वर्ग',
+    back:'← यादी', save:'जतन करा', del:'विद्यार्थी हटवा', printH:'कागदपत्रे', repAdm:'प्रवेश अर्ज पहा / छापा', repLc:'LC पहा / प्रिंट करा', repLcView:'LC पहा (Preview)',
     close:'← परत', tAdm:'नवीन प्रवेश फॉर्म', tReg:'रजिस्टर एंट्री (जुना विद्यार्थी)', tEdit:'विद्यार्थी माहिती',
     secs:{ id:'ओळख', stu:'विद्यार्थ्याची माहिती', sch:'शैक्षणिक माहिती', lc:'शाळा सोडल्याची / LC माहिती', par:'पालकांची माहिती (प्रवेश फॉर्म)' },
-    photo:'विद्यार्थ्याचा फोटो', noPhoto:'फोटो<br>नाही', rmPhoto:'फोटो काढून टाका',
+    photo:'फोटो निवडा', noPhoto:'फोटो<br>नाही', rmPhoto:'फोटो काढून टाका',
     idHint:'प्रवेशाच्या वेळी PEN व जनरल रजि. क्रमांक नसेल तर रिकामे ठेवा. रजिस्टरमध्ये नोंद केल्यावर नंतर भरा.', nextReg:'पुढचा क्रमांक सुचवा',
     pick:'कारण निवडा (आपोआप भरेल)', nextLc:'पुढचा LC क्रमांक सुचवा',
-    none:'अजून विद्यार्थी नाहीत. वर "+ प्रवेश फॉर्म" किंवा "+ रजिस्टर एंट्री" दाबा.', noMatch:'या शोधासाठी विद्यार्थी नाही.',
+    none:'अजून विद्यार्थी नाहीत. वर "+ नवीन विद्यार्थी" दाबा.', noMatch:'या शोधासाठी विद्यार्थी नाही.',
     reg:'ज.नं.', regP:'ज.नं. बाकी', penP:'PEN बाकी', lcTag:'LC', admTag:'प्रवेश',
     mLc:'LC साठी बाकी:', mAdm:'प्रवेश माहिती बाकी:',
     fill: l => l + ' भरा.', penBad:'PEN क्रमांक बरोबर नाही.', aad12:'विद्यार्थ्याचा आधार १२ अंकी असावा.', paad12:'पालकाचा आधार १२ अंकी असावा.',
@@ -816,6 +1075,7 @@ const T = {
     penDup: n => 'हा PEN दुसऱ्या विद्यार्थ्याकडे आहे: ' + n, regDup: n => 'हा जनरल रजि. नं. दुसऱ्या विद्यार्थ्याकडे आहे: ' + n,
     merge: (n, r) => 'हा विद्यार्थी आधीच यादीत आहे: ' + n + (r ? ' (ज.नं. ' + r + ')' : '') + '.\nनवीन माहिती त्यात एकत्र करायची?\n(रिकामी माहिती जुनी माहिती पुसणार नाही.)',
     merged:'माहिती एकत्र केली.', saved:'विद्यार्थी जतन केला.', deleted:'विद्यार्थी हटवला.', delQ: n => n + ' हा विद्यार्थी कायमचा हटवायचा?',
+    dirtyQ:'जतन न केलेली माहिती जाईल. बाहेर पडायचे?',
     nextRegToast:'यादीतील सर्वात मोठा क्रमांक + १ भरला. रजिस्टरशी जुळतो का तपासा.',
     lcMissQ: l => 'LC साठी ही माहिती बाकी आहे:\n' + l + '\n\nतरीही पुढे जायचे?',
     reasons:[['पालकांच्या स्थलांतरामुळे'], ['पुढील शिक्षणासाठी दुसऱ्या शाळेत प्रवेश'], ['पालकांच्या विनंतीवरून'], ['वर्ग पूर्ण केला']],
@@ -823,19 +1083,19 @@ const T = {
     langMsg:'तुम्ही मराठी भाषा निवडलेली आहे. सर्व फॉर्म व LC मराठीत दिसतील अथवा तयार होतील.',
     langChange:'भाषा बदलल्यास आधी भरलेली निवड-यादीतील माहिती (धर्म, वर्ग, लिंग, मातृभाषा इ.) पुन्हा निवडावी लागेल. भाषा बदलायची?',
     nat:'भारतीय', state:'महाराष्ट्र',
-    hi:'नमस्कार', dStu:'विद्यार्थी', dLc:'दिलेले LC', dReg:'ज.नं. बाकी', dInc:'LC माहिती अपूर्ण'
+    hi:'नमस्कार', dStu:'एकूण विद्यार्थी', dLc:'दिलेले LC', dReg:'ज.नं. बाकी', dInc:'LC माहिती अपूर्ण'
   },
   en: {
-    students:'Students', addAdm:'+ Admission form', addReg:'+ Register entry',
+    students:'Students', addAdm:'+ Admission form', addReg:'+ Register entry', newStu:'+ New student',
     hint:'New student: Admission form. Older student (for LC): Register entry.',
-    search:'Search by name, PEN or General Register No.', fAll:'All', fReg:'Reg. No. pending', fLc:'LC details incomplete', fAdm:'Admission details pending', allClass:'All classes',
-    back:'← List', save:'Save', del:'Delete', printH:'Print (saves, then opens)', repAdm:'Admission form', repLc:'Leaving Certificate (LC)',
+    search:'Search by name, PEN or General Register No.', fAll:'All', fReg:'Reg. No. pending', fLc:'LC incomplete', fAdm:'Admission incomplete', allClass:'All classes',
+    back:'← List', save:'Save', del:'Delete student', printH:'Documents', repAdm:'View / print admission form', repLc:'View / print LC', repLcView:'View LC (Preview)',
     close:'← Back', tAdm:'New admission form', tReg:'Register entry (older student)', tEdit:'Student details',
     secs:{ id:'Identity', stu:"Student's information", sch:'Academic information', lc:'Leaving / LC details', par:"Parent's information (admission form)" },
-    photo:"Student's photo", noPhoto:'No<br>photo', rmPhoto:'Remove photo',
+    photo:'Choose photo', noPhoto:'No<br>photo', rmPhoto:'Remove photo',
     idHint:'If PEN and General Register No. are not available at admission, leave them blank and fill them after the register entry.', nextReg:'Suggest next number',
     pick:'Pick a reason (fills automatically)', nextLc:'Suggest next LC number',
-    none:'No students yet. Tap "+ Admission form" or "+ Register entry" above.', noMatch:'No student matches this search.',
+    none:'No students yet. Tap "+ New student" above.', noMatch:'No student matches this search.',
     reg:'Reg. No.', regP:'Reg. No. pending', penP:'PEN pending', lcTag:'LC', admTag:'Admission',
     mLc:'Pending for LC:', mAdm:'Admission details pending:',
     fill: l => 'Enter ' + l + '.', penBad:'PEN number is not valid.', aad12:"Student's Aadhaar must be 12 digits.", paad12:"Parent's Aadhaar must be 12 digits.",
@@ -843,6 +1103,7 @@ const T = {
     penDup: n => 'This PEN belongs to another student: ' + n, regDup: n => 'This General Register No. belongs to another student: ' + n,
     merge: (n, r) => 'This student is already in the list: ' + n + (r ? ' (Reg. No. ' + r + ')' : '') + '.\nMerge the new details into that record?\n(Blank fields will not erase existing details.)',
     merged:'Details merged.', saved:'Student saved.', deleted:'Student deleted.', delQ: n => 'Delete ' + n + ' permanently?',
+    dirtyQ:'Unsaved changes will be lost. Leave this form?',
     nextRegToast:'Filled highest number in the list + 1. Check it against your register.',
     lcMissQ: l => 'These details are pending for the LC:\n' + l + '\n\nContinue anyway?',
     reasons:[["Due to parents' migration"], ['Admitted to another school for further education'], ["On parents' request"], ['Completed the standard']],
@@ -910,7 +1171,7 @@ const miss = (s, keys) => keys.filter(k => !String(s[k] ?? '').trim());
 const nm = s => [s.firstName, s.fatherName, s.surname].filter(Boolean).join(' ');
 const fmtD = iso => iso ? iso.split('-').reverse().join('-') : '';
 
-let students = {}, stLoaded = false, stFilter = 'all', editingId = null, sfMode = 'adm', sfPhoto = null, sfPhotoDirty = false;
+let students = {}, stLoaded = false, stFilter = 'all', editingId = null, sfMode = 'adm', sfPhoto = null, sfPhotoDirty = false, formDirty = false;
 
 function setLang(l) {
   LANG = l === 'en' ? 'en' : 'mr';
@@ -927,13 +1188,18 @@ function showLangMsg(id, l, tt) {
 }
 function applyLang() {
   const t = t_();
-  $('st-h').textContent = t.students; $('b-add-adm').textContent = t.addAdm; $('b-add-reg').textContent = t.addReg;
-  $('st-hint').textContent = t.hint; $('st-q').placeholder = t.search;
+  $('st-h').textContent = t.students;
+  $('b-add').textContent = t.newStu;
+  $('b-add-adm').textContent = t.addAdm.replace(/^\+\s*/, '');
+  $('b-add-reg').textContent = t.addReg.replace(/^\+\s*/, '');
+  $('st-hint').textContent = t.hint; $('st-q').placeholder = t.search; $('st-q').setAttribute('aria-label', t.search);
   document.querySelectorAll('#st-chips button').forEach(b => { b.textContent = t['f' + b.dataset.f[0].toUpperCase() + b.dataset.f.slice(1)]; });
-  $('sf-back').textContent = t.back; $('sf-save').textContent = t.save; $('sf-del').textContent = t.del;
-  $('sf-rep-h').textContent = t.printH; $('sf-rep-adm').textContent = t.repAdm; $('sf-rep-lc').textContent = t.repLc;
+  $('sf-back').textContent = t.back; $('sf-back-top').textContent = t.back;
+  $('sf-save').textContent = t.save; $('sf-del').textContent = t.del;
+  $('sf-rep-h').textContent = t.printH; $('sf-rep-adm').textContent = t.repAdm;
+  $('sf-rep-lc').textContent = (me && me.role === 'admin') ? t.repLc : t.repLcView;
   $('pv-close').textContent = t.close;
-  document.querySelector('#nav [data-tab="students"]').textContent = t.students;
+  document.querySelector('#nav [data-tab="students"] .nl').textContent = t.students;
   renderDash();
 }
 function renderDash() {
@@ -950,15 +1216,17 @@ function fieldHTML(f) {
   const id = 'f-' + f.k; let inp;
   if (f.t === 'select') inp = '<select id="' + id + '"><option value=""></option>' + f.o.map(o => '<option>' + esc(o) + '</option>').join('') + '</select>';
   else if (f.t === 'textarea') inp = '<textarea id="' + id + '" rows="2"></textarea>';
+  else if (f.t === 'date') inp = '<input id="' + id + '" type="text" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="dd/mm/yyyy" aria-label="' + esc(f.l) + ' (dd/mm/yyyy)">';
   else inp = '<input id="' + id + '" type="' + (f.t || 'text') + '"' + (f.m ? ' inputmode="' + f.m + '"' : '') + (f.x ? ' maxlength="' + f.x + '"' : '') + '>';
   return '<div' + (f.w ? ' class="full"' : '') + '><label for="' + id + '">' + esc(f.l) + (f.r ? ' *' : '') + '</label>' + inp + '</div>';
 }
 function buildForm() {
   const t = t_();
-  const idExtra = '<div class="photo"><img id="sf-photo" class="hide" alt=""><div id="sf-photo-ph" class="ph">' + t.noPhoto + '</div>' +
-    '<div><label for="sf-photo-in">' + esc(t.photo) + '</label><input id="sf-photo-in" type="file" accept="image/*">' +
-    '<button class="btn alt sm" id="sf-photo-del" type="button" style="margin-top:.4rem">' + esc(t.rmPhoto) + '</button></div></div>' +
-    '<p class="hint">' + esc(t.idHint) + ' <button class="link" id="sf-nextreg" type="button" style="margin:0">' + esc(t.nextReg) + '</button></p>';
+  const idExtra = '<div class="photo"><img id="sf-photo" class="hide" alt="' + esc(t.photo) + '"><div id="sf-photo-ph" class="ph">' + t.noPhoto + '</div>' +
+    '<div><label class="btn alt sm" for="sf-photo-in" style="margin:0">' + esc(t.photo) + '</label>' +
+    '<input id="sf-photo-in" type="file" accept="image/*" class="srfile">' +
+    '<div style="margin-top:.5rem"><button class="btn danger sm" id="sf-photo-del" type="button">' + esc(t.rmPhoto) + '</button></div></div></div>' +
+    '<p class="hint">' + esc(t.idHint) + ' <button class="link" id="sf-nextreg" type="button">' + esc(t.nextReg) + '</button></p>';
   const lcExtra = '<div class="grid"><div><label for="sf-reason-pick">' + esc(t.pick) + '</label><select id="sf-reason-pick"><option value=""></option>' +
     t.reasons.map((r, i) => '<option value="' + i + '">' + esc(r[0]) + '</option>').join('') + '</select></div>' +
     '<div><label>&nbsp;</label><button class="btn alt sm" id="sf-nextlc" type="button">' + esc(t.nextLc) + '</button></div></div>';
@@ -968,8 +1236,8 @@ function buildForm() {
     $('f-generalRegNo').value = String(Math.max(0, ...Object.values(students).map(s => parseInt(s.generalRegNo) || 0)) + 1);
     toast(t_().nextRegToast);
   };
-  $('sf-reason-pick').onchange = e => { const r = t_().reasons[e.target.value]; if (r) $('f-leaveReason').value = r[0]; };
-  $('sf-nextlc').onclick = () => { $('f-lcSerial').value = nextLc(); };
+  $('sf-reason-pick').onchange = e => { const r = t_().reasons[e.target.value]; if (r) { $('f-leaveReason').value = r[0]; formDirty = true; } };
+  $('sf-nextlc').onclick = () => { $('f-lcSerial').value = nextLc(); formDirty = true; };
   $('sf-photo-in').onchange = e => {
     const f = e.target.files[0]; if (!f) return;
     const r = new FileReader();
@@ -979,15 +1247,36 @@ function buildForm() {
         const s = Math.min(1, 360 / Math.max(im.width, im.height)), c = document.createElement('canvas');
         c.width = Math.round(im.width * s); c.height = Math.round(im.height * s);
         c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
-        sfPhoto = c.toDataURL('image/jpeg', 0.8); sfPhotoDirty = true; showPhoto(sfPhoto);
+        sfPhoto = c.toDataURL('image/jpeg', 0.8); sfPhotoDirty = true; formDirty = true; showPhoto(sfPhoto);
       };
       im.src = r.result;
     };
     r.readAsDataURL(f);
   };
-  $('sf-photo-del').onclick = () => { sfPhoto = null; sfPhotoDirty = true; $('sf-photo-in').value = ''; showPhoto(null); };
+  $('sf-photo-del').onclick = () => { sfPhoto = null; sfPhotoDirty = true; formDirty = true; $('sf-photo-in').value = ''; showPhoto(null); };
 }
-$('sf-secs').addEventListener('input', e => { if (e.target.id === 'f-dob') $('f-dobWords').value = dobWords(e.target.value)[I()]; });
+$('sf-secs').addEventListener('input', e => {
+  const el = e.target;
+  if (el.classList && el.classList.contains('date')) maskDate(el);
+  if (el.id === 'f-dob') $('f-dobWords').value = dobWords(dmyToIso(el.value))[I()];
+  formDirty = true;
+  const wrap = el.closest('div');
+  if (wrap) { wrap.classList.remove('bad'); const f = wrap.querySelector('.ferr'); if (f && !f.dataset.stay) f.remove(); }
+});
+$('sf-secs').addEventListener('change', e => {
+  formDirty = true;
+  if (e.target.id === 'f-disability') applyDisability();
+});
+/* दिव्यांगत्व "नाही" असेल तर प्रकार बंद, रिकामा व छापला जात नाही */
+function applyDisability() {
+  const el = $('f-disability'), ty = $('f-disabilityType');
+  if (!el || !ty) return;
+  const yes = el.value === (LANG === 'en' ? 'Yes' : 'आहे');
+  ty.disabled = !yes;
+  ty.placeholder = yes ? '' : (LANG === 'en' ? 'Select Yes first' : 'आधी होय निवडा');
+  if (!yes) ty.value = '';
+  const wrap = ty.closest('div'); if (wrap) wrap.classList.toggle('is-off', !yes);
+}
 function showPhoto(u) {
   const i = $('sf-photo'); i.classList.toggle('hide', !u); $('sf-photo-ph').classList.toggle('hide', !!u); if (u) i.src = u;
 }
@@ -997,15 +1286,26 @@ function applyMode() {
   $('sf-rep-lc').classList.toggle('hide', sfMode !== 'edit');
 }
 const nextLc = () => String(Math.max(0, ...Object.values(students).map(s => parseInt(s.lcSerial) || 0)) + 1);
-const todayISO = () => new Date().toLocaleDateString('en-CA');
+
+function markMissing(keys) {
+  document.querySelectorAll('#sf-secs .ferr').forEach(e => e.remove());
+  document.querySelectorAll('#sf-secs .bad').forEach(e => e.classList.remove('bad'));
+  keys.forEach(k => {
+    const el = $('f-' + k); if (!el) return;
+    const wrap = el.closest('div'); if (!wrap) return;
+    wrap.classList.add('bad');
+    const p = document.createElement('p'); p.className = 'ferr'; p.textContent = 'ही माहिती भरा'; wrap.appendChild(p);
+  });
+}
 
 function openForm(mode, id) {
   const t = t_();
   sfMode = mode; editingId = id || null;
   const s = id ? students[id] : {}, p = (school && school.profile) || {};
   const def = id ? {} : { nationality: t.nat, birthState: p.state || t.state, birthTaluka: p.taluka || '', birthDistrict: p.district || '' };
-  FIELDS.forEach(f => { $('f-' + f.k).value = s[f.k] ?? def[f.k] ?? ''; });
-  sfPhoto = null; sfPhotoDirty = false; showPhoto(null); $('sf-photo-in').value = '';
+  FIELDS.forEach(f => { const v = s[f.k] ?? def[f.k] ?? ''; $('f-' + f.k).value = f.t === 'date' ? isoToDmy(v) : v; });
+  applyDisability();
+  sfPhoto = null; sfPhotoDirty = false; formDirty = false; showPhoto(null); $('sf-photo-in').value = '';
   if (id && s.hasPhoto) getDoc(doc(db, 'schools', me.schoolId, 'photos', id)).then(d => {
     if (editingId === id && !sfPhotoDirty && d.exists() && d.data().data) { sfPhoto = d.data().data; showPhoto(sfPhoto); }
   }).catch(() => {});
@@ -1013,22 +1313,37 @@ function openForm(mode, id) {
   $('sf-title').textContent = mode === 'adm' ? t.tAdm : mode === 'reg' ? t.tReg : nm(s) || t.tEdit;
   applyMode();
   $('sf-del').classList.toggle('hide', !(id && me.role === 'admin'));
-  const m = [];
+  $('sf-danger').classList.toggle('hide', !(id && me.role === 'admin'));
+  const m = [], bad = [];
   if (id) {
     const a = miss(s, LC_REQ), c = miss(s, ADM);
-    if (a.length) m.push('<b>' + esc(t.mLc) + '</b> ' + a.map(k => esc(FL[k])).join(', '));
-    if (c.length) m.push('<b>' + esc(t.mAdm) + '</b> ' + c.map(k => esc(FL[k])).join(', '));
+    if (a.length) { m.push('<b>' + esc(t.mLc) + '</b> ' + a.map(k => esc(FL[k])).join(', ')); bad.push(...a); }
+    if (c.length) { m.push('<b>' + esc(t.mAdm) + '</b> ' + c.map(k => esc(FL[k])).join(', ')); bad.push(...c); }
   }
   $('sf-missing').innerHTML = m.join('<br>'); $('sf-missing').classList.toggle('hide', !m.length);
+  markMissing(bad);
   $('st-list').classList.add('hide'); $('st-form').classList.remove('hide'); window.scrollTo(0, 0);
 }
-function backToList() { $('st-form').classList.add('hide'); $('st-list').classList.remove('hide'); renderStudents(); window.scrollTo(0, 0); }
+function backToList(force) {
+  if (!force && formDirty && !confirm(t_().dirtyQ)) return;
+  formDirty = false;
+  $('st-form').classList.add('hide'); $('st-list').classList.remove('hide'); renderStudents(); window.scrollTo(0, 0);
+}
 
 async function loadStudents(force) {
   if (stLoaded && !force) return;
   const snap = await getDocs(collection(db, 'schools', me.schoolId, 'students'));
   students = {}; snap.forEach(d => { students[d.id] = { id: d.id, ...d.data() }; });
   stLoaded = true; renderStudents();
+}
+function renderRecent() {
+  const el = $('d-recent'); if (!el) return;
+  const rows = Object.values(students)
+    .sort((a, b) => (parseInt(b.generalRegNo) || 0) - (parseInt(a.generalRegNo) || 0)).slice(0, 5);
+  el.innerHTML = rows.length ? rows.map(s =>
+    '<button class="rrow" type="button" data-id="' + s.id + '"><b>' + esc(nm(s)) + '</b><span>' +
+    esc([s.currentClass || '', s.generalRegNo ? t_().reg + ' ' + s.generalRegNo : ''].filter(Boolean).join(' · ')) +
+    '</span></button>').join('') : '<p class="hint">' + esc(t_().none) + '</p>';
 }
 function renderStudents() {
   const t = t_(), all = Object.values(students);
@@ -1051,16 +1366,24 @@ function renderStudents() {
   $('st-rows').innerHTML = rows.length ? rows.map(s => {
     const a = miss(s, LC_REQ).length, c = miss(s, ADM).length;
     const tag = (n, x) => '<span class="tag ' + (n ? 'off' : 'ok') + '">' + x + (n ? ' ⚠' : ' ✓') + '</span>';
-    return '<button class="srow" type="button" data-id="' + s.id + '"><div><b>' + esc(nm(s)) + '</b>' +
-      '<div class="meta">' + (s.generalRegNo ? '<span>' + t.reg + ' ' + esc(s.generalRegNo) + '</span>' : '<span>' + t.regP + '</span>') +
-      (s.pen ? '<span>PEN ' + esc(s.pen) + '</span>' : '<span>' + t.penP + '</span>') +
-      (s.currentClass ? '<span>' + esc(s.currentClass) + '</span>' : '') + '</div></div>' +
-      '<div class="tags">' + tag(a, t.lcTag) + tag(c, t.admTag) + '</div></button>';
+    const meta = [s.generalRegNo ? t.reg + ' ' + s.generalRegNo : t.regP, s.pen ? 'PEN ' + s.pen : t.penP, s.currentClass || ''].filter(Boolean).join(' · ');
+    return '<button class="srow" type="button" data-id="' + s.id + '">' +
+      '<span class="c-name"><b>' + esc(nm(s)) + '</b><span class="c-meta">' + esc(meta) + '</span></span>' +
+      '<span class="c-reg">' + esc(s.generalRegNo || t.regP) + '</span>' +
+      '<span class="c-cls">' + esc(s.currentClass || '—') + '</span>' +
+      '<span class="c-tags">' + tag(a, t.lcTag) + tag(c, t.admTag) + '</span>' +
+      '<span class="c-go" aria-hidden="true">›</span></button>';
   }).join('') : '<p class="hint">' + esc(all.length ? t.noMatch : t.none) + '</p>';
+  renderRecent();
 }
 function collect() {
-  const v = {}; FIELDS.forEach(f => { v[f.k] = $('f-' + f.k).value.trim(); });
+  const v = {}; FIELDS.forEach(f => {
+    const raw = $('f-' + f.k).value.trim();
+    v[f.k] = f.t === 'date' ? dmyToIso(raw) : raw;
+  });
   ['aadhaar', 'parentAadhaar'].forEach(k => { v[k] = v[k].replace(/\D/g, ''); });
+  // दिव्यांगत्व "होय" नसेल तर प्रकार जतन करत नाही (जुना मजकूर शिल्लक राहू नये)
+  if (v.disability !== (LANG === 'en' ? 'Yes' : 'आहे')) v.disabilityType = '';
   return v;
 }
 async function saveStudent(opts = {}) {
@@ -1096,22 +1419,33 @@ async function saveStudent(opts = {}) {
   await setDoc(ref, data, { merge: true });
   if (sfPhotoDirty) await setDoc(doc(db, 'schools', me.schoolId, 'photos', id), { data: sfPhoto || '', updatedAt: serverTimestamp() });
   students[id] = { id, ...(await getDoc(ref)).data() };
+  formDirty = false;
   toast(merge ? t.merged : t.saved);
   if (opts.stay) { editingId = id; sfMode = 'edit'; sfPhotoDirty = false; applyMode(); return id; }
-  backToList();
+  backToList(true);
   return id;
 }
 
-$('b-add-adm').onclick = () => openForm('adm');
-$('b-add-reg').onclick = () => openForm('reg');
-$('sf-back').onclick = backToList;
-$('sf-save').onclick = e => busy(e.target, saveStudent);
+/* नवीन विद्यार्थी: एक बटण, दोन पर्याय */
+$('b-add').onclick = e => {
+  e.stopPropagation();
+  const open = $('add-menu').classList.toggle('hide');
+  $('b-add').setAttribute('aria-expanded', String(!open));
+};
+document.addEventListener('click', e => {
+  if (!e.target.closest('.addwrap')) { $('add-menu').classList.add('hide'); $('b-add').setAttribute('aria-expanded','false'); }
+});
+$('b-add-adm').onclick = () => { $('add-menu').classList.add('hide'); openForm('adm'); };
+$('b-add-reg').onclick = () => { $('add-menu').classList.add('hide'); openForm('reg'); };
+$('sf-back').onclick = () => backToList();
+$('sf-back-top').onclick = () => backToList();
+$('sf-save').onclick = e => busy(e.target, () => dateFieldsOk() ? saveStudent() : undefined);
 $('sf-del').onclick = e => busy(e.target, async () => {
   const s = students[editingId];
   if (!s || !confirm(t_().delQ(nm(s)))) return;
   await deleteDoc(doc(db, 'schools', me.schoolId, 'students', editingId));
   await deleteDoc(doc(db, 'schools', me.schoolId, 'photos', editingId)).catch(() => {});
-  delete students[editingId]; toast(t_().deleted); backToList();
+  delete students[editingId]; toast(t_().deleted); formDirty = false; backToList(true);
 });
 $('st-q').oninput = renderStudents;
 $('st-class').onchange = renderStudents;
@@ -1122,11 +1456,13 @@ $('st-chips').onclick = e => {
   renderStudents();
 };
 $('st-rows').onclick = e => { const b = e.target.closest('.srow'); if (b) openForm('edit', b.dataset.id); };
+$('d-recent').onclick = e => { const b = e.target.closest('.rrow'); if (b) openForm('edit', b.dataset.id); };
 $('pf-lang').onchange = () => showLangMsg('pf-lang-msg', $('pf-lang').value, true);
 $('r-lang').onchange = () => showLangMsg('r-lang-msg', $('r-lang').value, true);
 function resetStudents() {
-  students = {}; stLoaded = false; editingId = null; stFilter = 'all'; sfPhoto = null; sfPhotoDirty = false; showPhoto(null);
+  students = {}; stLoaded = false; editingId = null; stFilter = 'all'; sfPhoto = null; sfPhotoDirty = false; formDirty = false; showPhoto(null);
   $('st-rows').innerHTML = ''; $('st-count').textContent = ''; $('d-stu').textContent = '0'; $('d-lc').textContent = '0'; $('d-reg').textContent = '0'; $('d-inc').textContent = '0';
+  $('d-recent').innerHTML = '';
   $('v-print').classList.add('hide'); curRep = null;
   $('r-lang').value = 'mr'; $('r-lang-msg').classList.add('hide');
   setLang('mr'); $('pf-lang-msg').classList.add('hide');
@@ -1200,7 +1536,7 @@ function reportLcEn(s, p) {
 const A = {
   mr: { office:'कार्यालयीन उपयोगासाठी (OFFICE USE ONLY)', pen:'PEN क्रमांक', reg:'जनरल रजि. नंबर', adate:'दाखल तारीख', acls:'प्रवेश दिलेला वर्ग', ay:'शैक्षणिक वर्ष',
     stu:"विद्यार्थ्याची माहिती (Student's Information)", name:'विद्यार्थ्याचे संपूर्ण नाव', dob:'जन्म तारीख', words:'अक्षरी', aad:'विद्यार्थी आधार क्रमांक', bp:'जन्मस्थळ',
-    rel:'धर्म', caste:'जात', sub:'पोटजात', cat:'जात संवर्ग', mt:'मातृभाषा', bank:'Bank A/C', ifsc:'IFSC Code', dis:'अपगंत्व', dist:'अपगंत्व प्रकार', gen:'लिंग',
+    rel:'धर्म', caste:'जात', sub:'पोटजात', cat:'जात संवर्ग', mt:'मातृभाषा', bank:'Bank A/C', ifsc:'IFSC Code', dis:'अपंगत्व', dist:'अपंगत्व प्रकार', gen:'लिंग',
     par:"पालकांची माहिती (Parent's Information)", mom:'आईचे नाव', edu:'शिक्षण', dad:'वडिलांचे नाव', addr:'संपूर्ण पत्ता', mob:'Mobile No.', pbank:'Bank A/c No.', paad:'पालकाचे आधार क्र.',
     decl:'मी असा दाखला देतो की,वर माझ्या मुलासंबधी/ मुलीसंबधी माहीती माझ्या उत्तम समजुती प्रमाणे सत्य/बिनचूक आहे.', date:'दिनांक', psig:'पालकाची स्वाक्षरी', tsig:'वर्गशिक्षक स्वाक्षरी', hsig:'मुख्याध्यापक स्वाक्षरी' },
   en: { office:'OFFICE USE ONLY', pen:'PEN No.', reg:'General Register No.', adate:'Date of Admission', acls:'Class Admitted', ay:'Academic Year',
@@ -1213,8 +1549,9 @@ function reportAdm(s, p, photo) {
   const a = A[LANG];
   const R = items => '<div class="r">' + items.map(([l, v, w]) => '<div style="' + (w ? 'flex:' + w : '') + '"><span>' + l + (l ? ' :' : '') + '</span><span class="v">' + dash(v) + '</span></div>').join('') + '</div>';
   const ay = (s.academicYear || '').split('-');
-  const gen = LANG === 'mr' ? ({ 'मुलगा': 'Male', 'मुलगी': 'Female' }[s.gender] || s.gender) : s.gender;
-  const dis = LANG === 'mr' ? ({ 'नाही': 'No', 'आहे': 'Yes' }[s.disability] || s.disability) : s.disability;
+  const gen = LANG === 'mr' ? (s.gender || '') : ({ 'मुलगा': 'Male', 'मुलगी': 'Female' }[s.gender] || s.gender);
+  const disYes = s.disability === 'आहे' || s.disability === 'Yes';
+  const dis = LANG === 'mr' ? (s.disability || '') : ({ 'नाही': 'No', 'आहे': 'Yes' }[s.disability] || s.disability);
   const d8 = s.admissionDate ? s.admissionDate.split('-').reverse().join('') : '';
   const aclsShort = LANG === 'en' ? (s.admClass || '') : mcls(s.admClass);
   return '<div class="af"><div class="hd" style="justify-content:center"><div class="hc"><div class="sn">' + dash(p.name) + '</div></div></div>' +
@@ -1222,7 +1559,7 @@ function reportAdm(s, p, photo) {
     '<div class="office"><div class="og"><div class="band" style="margin:-6px -8px 8px">' + a.office + '</div>' +
     '<div class="r"><div>' + a.pen + '</div>' + boxes(s.pen, Math.max(11, (s.pen || '').length)) + '</div>' +
     '<div class="r"><div>' + a.reg + '</div>' + boxes(s.generalRegNo, 5) + '<div style="margin-left:8px">' + a.adate + '</div>' + boxes(d8, 8) + '</div>' +
-    '<div class="r"><div>' + a.acls + '</div>' + boxes(aclsShort, 4) + '<div style="margin-left:8px">' + a.ay + '</div>' +
+    '<div class="r"><div>' + a.acls + '</div><span class="boxes"><i class="wide">' + esc(aclsShort) + '</i></span><div style="margin-left:8px">' + a.ay + '</div>' +
     '<span class="boxes">' + [0, 1, 2, 3].map(i => '<i>' + esc((ay[0] || '')[i] || '') + '</i>').join('') + '<i>-</i>' + [0, 1].map(i => '<i>' + esc((ay[1] || '')[i] || '') + '</i>').join('') + '</span></div></div>' +
     '<div class="photo-box">' + (photo ? '<img src="' + photo + '" alt="">' : '') + '</div></div>' +
     '<div class="band">' + a.stu + '</div><div class="sec">' +
@@ -1231,7 +1568,7 @@ function reportAdm(s, p, photo) {
     R([[a.aad, fmtAad(s.aadhaar), 1], [a.bp, s.birthPlace, 1]]) +
     R([[a.rel, s.religion, 1], [a.caste, s.caste, 1], [a.sub, s.subCaste, 1], [a.cat, s.category, 1]]) +
     R([[a.mt, s.motherTongue, 1], [a.bank, s.bankAcc, 1], [a.ifsc, s.ifsc, 1]]) +
-    R([[a.dis, dis, 1], [a.dist, s.disabilityType, 1], [a.gen, gen, 1]]) + '</div>' +
+    R([[a.dis, dis, 1], [a.dist, disYes ? (s.disabilityType || '') : '—', 1], [a.gen, gen, 1]]) + '</div>' +
     '<div class="band">' + a.par + '</div><div class="sec">' +
     R([[a.mom, s.motherName, 2], [a.edu, s.motherEdu, 1]]) +
     R([[a.dad, [s.fatherName, s.surname].filter(Boolean).join(' '), 2], [a.edu, s.fatherEdu, 1]]) +
@@ -1246,9 +1583,10 @@ function reportAdm(s, p, photo) {
 async function openReport(kind) {
   const lc = kind === 'lc';
   if (lc) {
-    if (!$('f-lcDate').value) $('f-lcDate').value = todayISO();
+    if (!$('f-lcDate').value) $('f-lcDate').value = todayDmy();
     if (!$('f-lcSerial').value) $('f-lcSerial').value = nextLc();
   }
+  if (!dateFieldsOk()) return;
   const id = await saveStudent({ stay: true });
   if (!id) return;
   const s = students[id], t = t_();
@@ -1261,14 +1599,28 @@ async function openReport(kind) {
   $('pv-title').textContent = t.pv[kind] + ' - ' + nm(s);
   const sh = $('pv-sheet'); sh.classList.toggle('lce', lc && LANG === 'en');
   sh.innerHTML = kind === 'adm' ? reportAdm(s, p, sfPhoto) : (LANG === 'en' ? reportLcEn(s, p) : reportLcMr(s, p));
+  $('v-print').classList.remove('big'); $('pv-zoom').textContent = 'मोठे करा';
   $('v-print').style.setProperty('--z', Math.min(1, (window.innerWidth - 20) / 794));
+  // फक्त मुख्याध्यापक (admin) LC प्रिंट करू शकतात
+  const lock = lc && me.role !== 'admin';
+  $('pv-print').classList.toggle('hide', lock);
+  $('pv-note').classList.toggle('hide', !lock);
+  sh.classList.toggle('lock', lock);
   $('v-print').classList.remove('hide'); $('v-print').scrollTop = 0;
 }
 $('sf-rep-adm').onclick = e => busy(e.target, () => openReport('adm'));
 $('sf-rep-lc').onclick = e => busy(e.target, () => openReport('lc'));
 $('pv-close').onclick = () => $('v-print').classList.add('hide');
+$('pv-zoom').onclick = () => {
+  const big = $('v-print').classList.toggle('big');
+  $('pv-zoom').textContent = big ? 'छोटे करा' : 'मोठे करा';
+  $('v-print').style.setProperty('--z', big ? 1 : Math.min(1, (window.innerWidth - 20) / 794));
+};
 $('pv-print').onclick = e => busy(e.target, async () => {
+  if (curRep && curRep.kind === 'lc' && me.role !== 'admin') return toast('LC प्रिंट फक्त मुख्याध्यापक करू शकतात.', true);
   if (curRep && curRep.kind === 'lc') {
+    const s0 = students[curRep.id];
+    if (!confirm('LC क्रमांक ' + (s0.lcSerial || '—') + ' प्रिंट करायचा?\nप्रिंट केल्यावर "LC दिला" अशी नोंद होईल.')) return;
     const s = students[curRep.id];
     await setDoc(doc(collection(db, 'schools', me.schoolId, 'lcRecords')), {
       studentId: curRep.id, name: nm(s), lang: LANG, lcSerial: s.lcSerial || '', bookNo: s.bookNo || '',
