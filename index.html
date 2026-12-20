@@ -209,6 +209,7 @@ main{max-width:100%;padding:var(--sp-4) var(--sp-4) calc(92px + env(safe-area-in
 .actions{display:flex;flex-wrap:wrap;gap:10px}
 .actions .btn{margin:0}
 #sf-reports .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#sf-reports .actions .btn.span2{grid-column:1/-1}
 #sf-reports .actions .btn{width:100%;justify-content:center;text-align:center;min-height:48px;padding:0 10px;line-height:1.3;white-space:normal}
 @media(max-width:359px){#sf-reports .actions{grid-template-columns:1fr}}
 .grid{display:grid;grid-template-columns:1fr;gap:var(--sp-3)}
@@ -349,6 +350,23 @@ td b{font-weight:600}
 .sheet .ft{margin-top:10px}.sheet .sg{display:flex;justify-content:space-between;margin-top:46px;font-weight:600;padding:0 14px}
 .sheet .tip{margin-top:30px;font-size:12px}
 .sheet.lce{border:2px solid #000;padding:8mm 9mm;font-family:'Outfit','Mukta',sans-serif;font-size:12.5px}
+/* निर्गम उतारा: नोंदवहीच्या पानाप्रमाणे (लँडस्केप, उभी शीर्षके) */
+.sheet.ng{width:297mm;height:210mm;padding:9mm 10mm}
+.ng .ngh{text-align:center;margin:0 0 4mm}
+.ng .ngh .t{font-size:21px;font-weight:700;line-height:1.3}
+.ng .ngh .s{font-size:15px;font-weight:600;margin-top:1.5mm}
+.ng table.ngt{table-layout:fixed;width:100%;border-collapse:collapse}
+.ngt th,.ngt td{border:1px solid #222;padding:0}
+.ngt th{font-weight:600;font-size:11.5px;text-align:center;vertical-align:middle;padding:2px 1px}
+.ngt th.v{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap}
+.ngt tr.h1{height:66mm}
+.ngt tr.h2{height:15mm}
+.ngt td{font-size:11.5px;vertical-align:middle;text-align:center;padding:3px 4px;line-height:1.35;overflow-wrap:break-word}
+.ng .ngf{display:flex;justify-content:flex-end;margin-top:20mm;padding-right:8mm}
+.ng .ngf .blk{text-align:center;min-width:70mm}
+.ng .ngf b{display:block;font-size:13px;font-weight:600}
+.ng .ngf .sc{display:block;font-size:11.5px;margin-top:1.5mm}
+.ngt tr.d{height:58mm}
 .lce .hdr{display:flex;align-items:center;gap:12px;border-bottom:2px solid #000;padding-bottom:6px}
 .lce .info{display:flex;justify-content:space-between;border-bottom:2px solid #000;padding:6px 4px;font-size:12px}
 .lce .title{font-size:25px;font-weight:700;text-align:center;border-bottom:2px solid #000;padding:2px}
@@ -386,6 +404,22 @@ td b{font-weight:600}
 }
 
 /* ============ 11. पॅनेल: App गाईड व संपर्क ============ */
+
+/* ---------- Excel आयात / एक्सपोर्ट ---------- */
+.xlrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0}
+.xlrow.one{grid-template-columns:1fr;margin-top:10px}
+.xlrow .btn{width:100%;justify-content:center;text-align:center;min-height:46px;padding:0 10px;line-height:1.3;white-space:normal}
+@media(max-width:359px){.xlrow{grid-template-columns:1fr}}
+#xl-panel .hint{margin:0 0 var(--sp-3);line-height:1.45}
+.xlsum{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 var(--sp-3)}
+.xlpill{border-radius:999px;padding:6px 12px;font-size:var(--fs-13);font-weight:700;background:#eef2f9;color:var(--ink);font-family:var(--num)}
+.xlpill.ok{background:#e6f6ec;color:#1f7a45}
+.xlpill.up{background:#fff4dd;color:#8a5a00}
+.xlpill.bad{background:#fdeaea;color:#a3252b}
+.xllist{margin:0;padding-left:18px;font-size:var(--fs-14);line-height:1.5;max-height:36vh;overflow:auto}
+.xllist li{margin:0 0 5px}
+.xlacts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:var(--sp-4)}
+.xlacts .btn{width:100%;justify-content:center;min-height:48px}
 .sheetwrap{position:fixed;inset:0;z-index:70;background:rgba(18,28,61,.55);display:flex;align-items:flex-end;justify-content:center;padding:0}
 @media(min-width:700px){.sheetwrap{align-items:center;padding:var(--sp-5)}}
 .sheetbox{background:var(--paper);width:100%;max-width:600px;height:auto;max-height:92vh;display:flex;flex-direction:column;overflow:hidden;border-radius:20px 20px 0 0;box-shadow:0 -8px 30px rgba(18,28,61,.3)}
@@ -662,6 +696,19 @@ td b{font-weight:600}
             </div>
           </div>
 
+
+          <div class="panel" id="xl-panel">
+            <div class="bar"><h2 id="xl-h">Excel — माहिती आयात / एक्सपोर्ट</h2></div>
+            <p class="hint" id="xl-hint"></p>
+            <div class="xlrow">
+              <button class="btn alt" id="xl-exp" type="button">⬇︎ Excel एक्सपोर्ट</button>
+              <button class="btn alt" id="xl-tpl" type="button">⬇︎ रिकामा नमुना</button>
+            </div>
+            <div class="xlrow one">
+              <button class="btn primary" id="xl-imp" type="button">⬆︎ Excel आयात करा</button>
+            </div>
+            <input type="file" id="xl-file" accept=".xlsx,.xls,.csv" class="hide" aria-hidden="true" tabindex="-1">
+          </div>
           <div id="st-form" class="hide">
             <div class="panel">
               <div class="bar sf-bar"><h2 id="sf-title"></h2>
@@ -682,6 +729,7 @@ td b{font-weight:600}
               <div class="actions">
                 <button class="btn alt" id="sf-rep-adm" type="button"></button>
                 <button class="btn alt" id="sf-rep-lc" type="button"></button>
+                <button class="btn alt span2" id="sf-rep-ng" type="button"></button>
               </div>
             </div>
             <div class="panel" id="sf-danger">
@@ -782,6 +830,27 @@ td b{font-weight:600}
   <div class="sheet" id="pv-sheet"></div>
 </div>
 
+
+<!-- ============ Excel आयात: पूर्वावलोकन ============ -->
+<div id="v-xl" class="sheetwrap hide" role="dialog" aria-modal="true" aria-labelledby="xl-title">
+  <div class="sheetbox" tabindex="-1">
+    <div class="shead">
+      <h2 id="xl-title">Excel आयात</h2>
+      <button class="sclose" id="xl-close" type="button" aria-label="बंद करा">✕</button>
+    </div>
+    <div class="sbody">
+      <div class="xlsum" id="xl-sum"></div>
+      <p class="slead" id="xl-msg"></p>
+      <ul class="xllist" id="xl-prob"></ul>
+      <div class="xlacts">
+        <button class="btn alt" id="xl-cancel" type="button">रद्द करा</button>
+        <button class="btn primary" id="xl-go" type="button">आयात करा</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style id="pg-size">@page{size:A4 portrait;margin:0}</style>
 <div id="toast" class="hide" role="status" aria-live="polite"></div>
 
 <!-- ============ App गाईड ============ -->
@@ -863,6 +932,22 @@ td b{font-weight:600}
             <p>LC प्रिंट झाल्यावर त्या विद्यार्थ्याची <b>LC दिला</b> अशी नोंद आपोआप होते.</p>
           </div>
         </div>
+
+        <div class="gstep">
+          <button class="ghead" type="button" aria-expanded="false">
+            <span class="gnum">6</span>
+            <span class="gic"><svg aria-hidden="true"><use href="#i-reg"/></svg></span>
+            <span class="gtxt"><b>Excel मधून माहिती आयात</b><small>Excel import / export</small></span>
+            <span class="gcar" aria-hidden="true"></span>
+          </button>
+          <div class="gbody">
+            <p><b>एक्सपोर्ट:</b> विद्यार्थी पानावर "Excel एक्सपोर्ट" दाबा. सर्व विद्यार्थ्यांची माहिती शीर्षकांसह Excel फाईलमध्ये येईल.</p>
+            <p><b>रिकामा नमुना:</b> नवीन शाळेत माहिती भरायची असेल तर "रिकामा नमुना" घ्या आणि त्यात भरा.</p>
+            <p><b>आयात:</b> फाईल भरल्यावर "Excel आयात करा" दाबा. किती विद्यार्थी नवीन जोडले जातील व किती अद्ययावत होतील ते दिसेल; तपासून "आयात करा" दाबा.</p>
+            <p>आयात फक्त मुख्याध्यापक (Admin) करू शकतात. फोटो Excel मधून येत नाहीत.</p>
+          </div>
+        </div>
+
 
       </div>
     </div>
@@ -1331,11 +1416,47 @@ const T = {
     nextRegToast:'यादीतील सर्वात मोठा क्रमांक + १ भरला. रजिस्टरशी जुळतो का तपासा.',
     lcMissQ: l => 'LC साठी ही माहिती बाकी आहे:\n' + l + '\n\nतरीही पुढे जायचे?',
     reasons:[['पालकांच्या स्थलांतरामुळे'], ['पुढील शिक्षणासाठी दुसऱ्या शाळेत प्रवेश'], ['पालकांच्या विनंतीवरून'], ['वर्ग पूर्ण केला']],
-    pv:{ adm:'प्रवेश अर्ज', lc:'LC' },
+    pv:{ adm:'प्रवेश अर्ज', lc:'LC', ng:'निर्गम उतारा' },
+    repNg:'निर्गम उतारा पहा / छापा', repNgView:'निर्गम उतारा पहा',
+    ngLock:'निर्गम उतारा प्रिंट फक्त मुख्याध्यापक (Admin) करू शकतात. तुम्ही preview पाहू शकता.',
+    ngLockToast:'निर्गम उतारा प्रिंट फक्त मुख्याध्यापक करू शकतात.',
     langMsg:'तुम्ही मराठी भाषा निवडलेली आहे. सर्व फॉर्म व LC मराठीत दिसतील अथवा तयार होतील.',
     langChange:'भाषा बदलल्यास आधी भरलेली निवड-यादीतील माहिती (धर्म, वर्ग, लिंग, मातृभाषा इ.) पुन्हा निवडावी लागेल. भाषा बदलायची?',
     nat:'भारतीय', state:'महाराष्ट्र',
-    hi:'नमस्कार', dStu:'एकूण विद्यार्थी', dLc:'दिलेले LC', dReg:'ज.नं. बाकी', dInc:'LC माहिती अपूर्ण'
+    hi:'नमस्कार', dStu:'एकूण विद्यार्थी', dLc:'दिलेले LC', dReg:'ज.नं. बाकी', dInc:'LC माहिती अपूर्ण',
+    xl:{
+      title:'Excel — माहिती आयात / एक्सपोर्ट',
+      hint:'सर्व विद्यार्थ्यांची माहिती Excel मध्ये घ्या, त्यात भरा आणि परत आयात करा. पहिल्या दोन ओळी (शीर्षके) बदलू नका.',
+      exp:'⬇︎ Excel एक्सपोर्ट', tpl:'⬇︎ रिकामा नमुना', imp:'⬆︎ Excel आयात करा',
+      expDone:'Excel फाईल डाउनलोड झाली.',
+      csvDone:'Excel लायब्ररी लोड झाली नाही, म्हणून CSV फाईल दिली. ती Excel मध्ये उघडून वापरा.',
+      impTitle:'Excel आयात',
+      adminOnly:'Excel आयात फक्त मुख्याध्यापक (Admin) करू शकतात.',
+      noHead:'या फाईलमध्ये विद्यार्थ्यांची शीर्षके सापडली नाहीत. आधी "रिकामा नमुना" घ्या आणि त्यातच भरा.',
+      badFile:'फाईल वाचता आली नाही. .xlsx किंवा .csv फाईल निवडा.',
+      sumNew:n=>'नवीन: '+n, sumUp:n=>'अद्ययावत: '+n, sumErr:n=>'त्रुटी: '+n,
+      msg:(f,r)=>f+' — '+r+' ओळी वाचल्या.',
+      go:'आयात करा', cancel:'रद्द करा',
+      done:(a,b)=>a+' विद्यार्थी जोडले, '+b+' अद्ययावत केले.',
+      errHead:'या ओळी वगळल्या जातील:', updHead:'अद्ययावत होणार:',
+      rowErr:(n,m)=>'ओळ '+n+': '+m, reqMiss:l=>'आवश्यक माहिती नाही — '+l,
+      dupRow:n=>n+' याच फाईलमध्ये आधीच आला आहे, ही ओळ वगळली.',
+      badDate:l=>l+' बरोबर वाचता आली नाही (dd/mm/yyyy लिहा).',
+      badPen:'PEN क्रमांक ६–२० अक्षरे किंवा अंक असावा.', badAad:'विद्यार्थी आधार १२ अंकी असावा.',
+      badPAad:'पालकाचा आधार १२ अंकी असावा.', badMob:'मोबाईल नंबर १० अंकी असावा.',
+      insTitle:'Excel मध्ये माहिती कशी भरावी',
+      ins:[
+        'पहिल्या दोन ओळी (शीर्षके) बदलू नका. तिसऱ्या ओळीपासून माहिती भरा.',
+        'एका ओळीत एकच विद्यार्थी. मधल्या रिकाम्या ओळी सोडल्या तरी चालतील.',
+        'आडनाव, विद्यार्थ्याचे नाव, वडिलांचे नाव आणि जन्म तारीख — हे चार भरलेच पाहिजेत.',
+        'तारीख dd/mm/yyyy या क्रमाने लिहा (उदा. 05/06/2019).',
+        'वर्ग पहिली ते आठवी (1st … 8th असेही चालेल).',
+        'जनरल रजि. क्रमांक किंवा PEN जुळला तर तोच विद्यार्थी अद्ययावत होतो; रिकाम्या जागा जुनी माहिती पुसत नाहीत.',
+        'अक्षरी जन्म तारीख फॉर्ममध्ये नाही — LC व प्रवेश अर्जात जन्मतारखेवरून आपोआप छापली जाते.',
+        'फोटो Excel मधून येत नाहीत — ते ॲपमध्ये जोडा.',
+        'भरून झाल्यावर .xlsx मध्ये सेव्ह करा आणि ॲपमध्ये "Excel आयात करा" दाबा.'
+      ]
+    }
   },
   en: {
     students:'Students', addAdm:'+ Admission form', addReg:'+ Register entry', newStu:'+ New student',
@@ -1359,11 +1480,47 @@ const T = {
     nextRegToast:'Filled highest number in the list + 1. Check it against your register.',
     lcMissQ: l => 'These details are pending for the LC:\n' + l + '\n\nContinue anyway?',
     reasons:[["Due to parents' migration"], ['Admitted to another school for further education'], ["On parents' request"], ['Completed the standard']],
-    pv:{ adm:'Admission form', lc:'LC' },
+    pv:{ adm:'Admission form', lc:'LC', ng:'Leaving record' },
+    repNg:'View / print leaving record', repNgView:'View leaving record',
+    ngLock:'Only the headmaster (Admin) can print the leaving record. You can preview it.',
+    ngLockToast:'Only the headmaster can print the leaving record.',
     langMsg:'You have selected English. All forms and LCs will be shown and generated in English.',
     langChange:'Changing the language means previously saved drop-down values (religion, class, gender, mother tongue, etc.) must be selected again. Change the language?',
     nat:'Indian', state:'Maharashtra',
-    hi:'Hello', dStu:'Students', dLc:'LCs issued', dReg:'Reg. No. pending', dInc:'LC details incomplete'
+    hi:'Hello', dStu:'Students', dLc:'LCs issued', dReg:'Reg. No. pending', dInc:'LC details incomplete',
+    xl:{
+      title:'Excel — import / export',
+      hint:'Take all student details into Excel, fill them in and import them back. Do not change the first two rows (headings).',
+      exp:'⬇︎ Excel export', tpl:'⬇︎ Blank template', imp:'⬆︎ Import Excel',
+      expDone:'Excel file downloaded.',
+      csvDone:'The Excel library did not load, so a CSV file was downloaded. Open it in Excel.',
+      impTitle:'Excel import',
+      adminOnly:'Only the headmaster (Admin) can import from Excel.',
+      noHead:'No student headings were found in this file. Download the blank template and fill that in.',
+      badFile:'The file could not be read. Choose an .xlsx or .csv file.',
+      sumNew:n=>'New: '+n, sumUp:n=>'Update: '+n, sumErr:n=>'Errors: '+n,
+      msg:(f,r)=>f+' — '+r+' rows read.',
+      go:'Import', cancel:'Cancel',
+      done:(a,b)=>a+' students added, '+b+' updated.',
+      errHead:'These rows will be skipped:', updHead:'Will be updated:',
+      rowErr:(n,m)=>'Row '+n+': '+m, reqMiss:l=>'Missing required — '+l,
+      dupRow:n=>n+' already appears in this file; this row was skipped.',
+      badDate:l=>l+' could not be read (write dd/mm/yyyy).',
+      badPen:'PEN must be 6–20 letters or digits.', badAad:"Student's Aadhaar must be 12 digits.",
+      badPAad:"Parent's Aadhaar must be 12 digits.", badMob:'Mobile number must be 10 digits.',
+      insTitle:'How to fill the Excel sheet',
+      ins:[
+        'Do not change the first two rows (headings). Fill from the third row.',
+        'One student per row. Blank rows in between are fine.',
+        'Surname, student name, father name and date of birth are compulsory.',
+        'Write dates as dd/mm/yyyy (e.g. 05/06/2019).',
+        'Class: 1st to 8th (पहिली … आठवी also works).',
+        'If the General Register No. or PEN matches, that student is updated; blank cells do not erase existing details.',
+        'Date of birth in words is not a form field — the LC and admission form print it automatically from the date.',
+        'Photos do not come from Excel — add them in the app.',
+        'Save as .xlsx and tap "Import Excel" in the app.'
+      ]
+    }
   }
 };
 const t_ = () => T[LANG];
@@ -1381,7 +1538,6 @@ const FDEF = [
   { s:'stu', k:'motherName', l:['आईचे नाव',"Mother's name"] },
   { s:'stu', k:'gender', l:['लिंग','Gender'], t:'select', o:[['मुलगा','मुलगी'],['Male','Female']] },
   { s:'stu', k:'dob', l:['जन्म तारीख','Date of birth'], t:'date', r:1 },
-  { s:'stu', k:'dobWords', l:['जन्म तारीख अक्षरी','Date of birth in words'], w:1 },
   { s:'stu', k:'birthPlace', l:['जन्मस्थळ (गाव/शहर)','Place of birth (village/city)'] },
   { s:'stu', k:'birthTaluka', l:['तालुका','Taluka'] },
   { s:'stu', k:'birthDistrict', l:['जिल्हा','District'] },
@@ -1450,8 +1606,10 @@ function applyLang() {
   $('sf-save').textContent = t.save; $('sf-del').textContent = t.del;
   $('sf-rep-h').textContent = t.printH; $('sf-rep-adm').textContent = t.repAdm;
   $('sf-rep-lc').textContent = (me && me.role === 'admin') ? t.repLc : t.repLcView;
+  $('sf-rep-ng').textContent = (me && me.role === 'admin') ? t.repNg : t.repNgView;
   $('pv-close').textContent = t.close;
   document.querySelector('#nav [data-tab="students"] .nl').textContent = t.students;
+  xlLabels();
   renderDash();
 }
 function renderDash() {
@@ -1514,7 +1672,6 @@ function buildForm() {
 $('sf-secs').addEventListener('input', e => {
   const el = e.target;
   if (el.classList && el.classList.contains('date')) maskDate(el);
-  if (el.id === 'f-dob') $('f-dobWords').value = dobWords(dmyToIso(el.value))[I()];
   formDirty = true;
   const wrap = el.closest('div');
   if (wrap) { wrap.classList.remove('bad'); const f = wrap.querySelector('.ferr'); if (f && !f.dataset.stay) f.remove(); }
@@ -1541,6 +1698,7 @@ function applyMode() {
   document.querySelector('[data-sec="par"]').classList.toggle('hide', sfMode === 'reg');
   document.querySelector('[data-sec="lc"]').classList.toggle('hide', sfMode !== 'edit');
   $('sf-rep-lc').classList.toggle('hide', sfMode !== 'edit');
+  $('sf-rep-ng').classList.toggle('hide', sfMode !== 'edit');
 }
 const nextLc = () => String(Math.max(0, ...Object.values(students).map(s => parseInt(s.lcSerial) || 0)) + 1);
 
@@ -1750,7 +1908,7 @@ function reportLcMr(s, p) {
     T3('विद्यार्थ्याचे संपूर्ण नाव', nm(s)) + T3('आईचे नाव', s.motherName) + T3('मातृभाषा', s.motherTongue) + T3('राष्ट्रीयत्व', s.nationality || 'भारतीय') +
     T3('धर्म', s.religion) + T3('जात', [s.caste, s.subCaste].filter(Boolean).join(' / ')) +
     '<tr><th>जन्मस्थळ</th><td colspan="2">' + place + '</td></tr>' +
-    D('जन्म दिनांक', fmtD(s.dob), s.dobWords || dobWords(s.dob)[0]) +
+    D('जन्म दिनांक', fmtD(s.dob), dobWords(s.dob)[0]) +
     T3('यापूर्वीची शाळा व इयत्ता', prev) +
     T3('या शाळेत प्रवेश घेतल्याचा दिनांक', fmtD(s.admissionDate)) + T3('प्रवेश घेतल्याचा वर्ग/ इयत्ता', mcls(s.admClass)) +
     T3('अभ्यासातील प्रगती', s.progress) + T3('वर्तणूक', s.conduct) + T3('शाळा सोडल्याचा दिनांक', fmtD(s.leaveDate)) +
@@ -1780,7 +1938,7 @@ function reportLcEn(s, p) {
     R(5, 'Nationality', s.nationality || 'Indian') +
     R(6, 'Race, Caste and sub - Caste', [s.religion, s.caste, s.subCaste].filter(Boolean).join(' - ')) +
     R(7, 'Place of Birth<br><span style="font-weight:400">(Place, Taluka, District, State, Country)</span>', place) +
-    '<tr><td class="n" rowspan="2">8</td><th rowspan="2">Date of Birth</th><td>In figures</td><td colspan="3">' + dash(fmtD(s.dob)) + '</td></tr><tr><td>In Words</td><td colspan="3">' + dash(s.dobWords || dobWords(s.dob)[1]) + '</td></tr>' +
+    '<tr><td class="n" rowspan="2">8</td><th rowspan="2">Date of Birth</th><td>In figures</td><td colspan="3">' + dash(fmtD(s.dob)) + '</td></tr><tr><td>In Words</td><td colspan="3">' + dash(s.dob ? dobWords(s.dob)[1] : '') + '</td></tr>' +
     R(9, 'Last School Attended &amp; STD.', (s.prevSchool || 'New') + (s.prevClass ? ', ' + s.prevClass : '')) +
     R(10, 'Admission Date', fmtD(s.admissionDate)) +
     R(11, 'Progress', s.progress) + R(12, 'Conduct', s.conduct) + R(13, 'Date of Leaving School', fmtD(s.leaveDate)) +
@@ -1803,6 +1961,41 @@ const A = {
     par:"Parent's Information", mom:"Mother's Name", edu:'Education', dad:"Father's Name", addr:'Full Address', mob:'Mobile No.', pbank:'Bank A/c No.', paad:"Parent's Aadhaar No.",
     decl:'I hereby declare that the above information about my son/daughter is true and correct to the best of my knowledge.', date:'Date', psig:"Parent's Signature", tsig:'Class Teacher Signature', hsig:'Head Master Signature' }
 };
+/* निर्गम उतारा: नोंदवहीचे पान — उभी शीर्षके, खाली माहितीची ओळ */
+function reportNirgam(s, p) {
+  const V = (t, at) => '<th class="v"' + (at || '') + '>' + t + '</th>';
+  const CW = [5.5,5.5,5.5,7,5.5,4.5,4.5,4,4,4.5,4.5,5.5,4.5,4,6,4.5,4.5,4,4,8];
+  const cols = '<colgroup>' + CW.map(w => '<col style="width:' + w + '%">').join('') + '</colgroup>';
+  const head = '<tr class="h1">' +
+    V('जनरल रजिस्टर क्रमांक', ' rowspan="2"') +
+    V('स्टुडंट आय.डी (सरल मधील)', ' rowspan="2"') +
+    V('यु.आय.डी (आधार क्रमांक)', ' rowspan="2"') +
+    V('विद्यार्थ्याचे पूर्ण नाव (नाव, वडिलांचे नाव, आडनाव)', ' rowspan="2"') +
+    V('आईचे नाव', ' rowspan="2"') +
+    V('राष्ट्रीयत्व', ' rowspan="2"') +
+    V('मातृभाषा', ' rowspan="2"') +
+    V('धर्म', ' rowspan="2"') +
+    V('जात', ' rowspan="2"') +
+    V('जन्मस्थळ', ' rowspan="2"') +
+    V('जन्म दिनांक', ' colspan="2"') +
+    V('या पूर्वीची शाळा व इयत्ता', ' colspan="2"') +
+    V('प्रवेश दिनांक', ' rowspan="2"') +
+    V('कोणत्या इयत्तेत व कधीपासून शिकत होता', ' colspan="2"') +
+    V('अभ्यासातील प्रगती', ' rowspan="2"') +
+    V('वर्तणूक', ' rowspan="2"') +
+    V('शाळा सोडण्याचे कारण', ' rowspan="2"') +
+    '</tr><tr class="h2">' + V('अंकी') + V('अक्षरी') + V('शाळा') + V('इयत्ता') + V('इयत्ता') + V('कधीपासून') + '</tr>';
+  const vals = [s.generalRegNo, s.pen, fmtAad(s.aadhaar), nm(s), s.motherName, s.nationality, s.motherTongue,
+    s.religion, s.caste, s.birthPlace, fmtD(s.dob), s.dob ? dobWords(s.dob)[0] : '',
+    s.prevSchool, s.prevClass, fmtD(s.admissionDate), s.currentClass, fmtD(s.sinceDate),
+    s.progress, s.conduct, s.leaveReason];
+  const data = '<tr class="d">' + vals.map(v => '<td>' + dash(v) + '</td>').join('') + '</tr>';
+
+  return '<div class="ng">' +
+    '<div class="ngh"><div class="t">विद्यार्थी प्रवेश निर्गम उतारा</div><div class="s">' + dash(p.name) + '</div></div>' +
+    '<table class="ngt">' + cols + '<thead>' + head + '</thead><tbody>' + data + '</tbody></table>' +
+    '<div class="ngf"><div class="blk"><b>मुख्याध्यापक</b><span class="sc">' + dash(p.name) + '</span></div></div></div>';
+}
 function reportAdm(s, p, photo) {
   const a = A[LANG];
   const R = items => '<div class="r">' + items.map(([l, v, w]) => '<div style="' + (w ? 'flex:' + w : '') + '"><span>' + l + (l ? ' :' : '') + '</span><span class="v">' + dash(v) + '</span></div>').join('') + '</div>';
@@ -1822,7 +2015,7 @@ function reportAdm(s, p, photo) {
     '<div class="photo-box">' + (photo ? '<img src="' + photo + '" alt="">' : '') + '</div></div>' +
     '<div class="band">' + a.stu + '</div><div class="sec">' +
     R([[a.name, nm(s), 1]]) +
-    R([[a.dob, fmtD(s.dob), 1], [a.words, s.dobWords || dobWords(s.dob)[I()], 2]]) +
+    R([[a.dob, fmtD(s.dob), 1], [a.words, s.dob ? dobWords(s.dob)[I()] : '', 2]]) +
     R([[a.aad, fmtAad(s.aadhaar), 1], [a.bp, s.birthPlace, 1]]) +
     R([[a.rel, s.religion, 1], [a.caste, s.caste, 1], [a.sub, s.subCaste, 1], [a.cat, s.category, 1]]) +
     R([[a.mt, s.motherTongue, 1], [a.bank, s.bankAcc, 1], [a.ifsc, s.ifsc, 1]]) +
@@ -1855,27 +2048,36 @@ async function openReport(kind) {
   curRep = { kind, id };
   const p = (school && school.profile) || {};
   $('pv-title').textContent = t.pv[kind] + ' - ' + nm(s);
-  const sh = $('pv-sheet'); sh.classList.toggle('lce', lc && LANG === 'en');
-  sh.innerHTML = kind === 'adm' ? reportAdm(s, p, sfPhoto) : (LANG === 'en' ? reportLcEn(s, p) : reportLcMr(s, p));
+  const sh = $('pv-sheet');
+  sh.classList.toggle('lce', lc && LANG === 'en');
+  sh.classList.toggle('ng', kind === 'ng');
+  sh.innerHTML = kind === 'adm' ? reportAdm(s, p, sfPhoto) : kind === 'ng' ? reportNirgam(s, p)
+    : (LANG === 'en' ? reportLcEn(s, p) : reportLcMr(s, p));
   $('v-print').classList.remove('big'); $('pv-zoom').textContent = 'मोठे करा';
-  $('v-print').style.setProperty('--z', Math.min(1, (window.innerWidth - 20) / 794));
+  const pw = kind === 'ng' ? 1123 : 794;
+  $('pg-size').textContent = '@page{size:A4 ' + (kind === 'ng' ? 'landscape' : 'portrait') + ';margin:0}';
+  $('v-print').style.setProperty('--z', Math.min(1, (window.innerWidth - 20) / pw));
   // फक्त मुख्याध्यापक (admin) LC प्रिंट करू शकतात
-  const lock = lc && me.role !== 'admin';
+  const lock = (lc || kind === 'ng') && me.role !== 'admin';
   $('pv-print').classList.toggle('hide', lock);
   $('pv-note').classList.toggle('hide', !lock);
+  $('pv-note').textContent = kind === 'ng' ? t.ngLock : 'LC प्रिंट फक्त मुख्याध्यापक (Admin) करू शकतात. तुम्ही preview पाहू शकता.';
   sh.classList.toggle('lock', lock);
   $('v-print').classList.remove('hide'); $('v-print').scrollTop = 0;
 }
 $('sf-rep-adm').onclick = e => busy(e.target, () => openReport('adm'));
 $('sf-rep-lc').onclick = e => busy(e.target, () => openReport('lc'));
-$('pv-close').onclick = () => $('v-print').classList.add('hide');
+$('sf-rep-ng').onclick = e => busy(e.target, () => openReport('ng'));
+$('pv-close').onclick = () => { $('v-print').classList.add('hide'); $('pg-size').textContent = '@page{size:A4 portrait;margin:0}'; };
 $('pv-zoom').onclick = () => {
   const big = $('v-print').classList.toggle('big');
   $('pv-zoom').textContent = big ? 'छोटे करा' : 'मोठे करा';
-  $('v-print').style.setProperty('--z', big ? 1 : Math.min(1, (window.innerWidth - 20) / 794));
+  const pwz = (curRep && curRep.kind === 'ng') ? 1123 : 794;
+  $('v-print').style.setProperty('--z', big ? 1 : Math.min(1, (window.innerWidth - 20) / pwz));
 };
 $('pv-print').onclick = e => busy(e.target, async () => {
   if (curRep && curRep.kind === 'lc' && me.role !== 'admin') return toast('LC प्रिंट फक्त मुख्याध्यापक करू शकतात.', true);
+  if (curRep && curRep.kind === 'ng' && me.role !== 'admin') return toast(t_().ngLockToast, true);
   if (curRep && curRep.kind === 'lc') {
     const s0 = students[curRep.id];
     if (!confirm('LC क्रमांक ' + (s0.lcSerial || '—') + ' प्रिंट करायचा?\nप्रिंट केल्यावर "LC दिला" अशी नोंद होईल.')) return;
@@ -1952,6 +2154,270 @@ function waLink() {
   img.src = 'Somnath.jpg';
 })();
 $('c-send').onclick = () => { window.open(waLink(), '_blank', 'noopener'); };
+
+/* ================= Excel: आयात / एक्सपोर्ट ================= */
+const XL_CDN = 'https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js';
+let xlPending = null;
+
+function xlLib() {
+  if (window.XLSX) return Promise.resolve(window.XLSX);
+  return new Promise((res, rej) => {
+    const s = document.createElement('script');
+    s.src = XL_CDN; s.async = true;
+    s.onload = () => window.XLSX ? res(window.XLSX) : rej(new Error('xlsx'));
+    s.onerror = () => rej(new Error('xlsx'));
+    document.head.appendChild(s);
+  });
+}
+const xlNorm = v => String(v ?? '').toLowerCase().replace(/[\s\u200b\u00a0.,:;()\[\]{}\-_\/\\'"’‘“”|]+/g, '');
+const xlCols = () => FDEF.map(d => ({ k:d.k, s:d.s, t:d.t, mr:d.l[0], en:d.l[1], o:d.o || null }));
+const xlLab = () => { const m = {}; xlCols().forEach(c => { m[c.k] = LANG === 'en' ? c.en : c.mr; }); return m; };
+const xlPad = n => String(n).padStart(2, '0');
+function xlSerialIso(n) {
+  const d = new Date(Math.round((n - 25569) * 86400000));
+  return d.getUTCFullYear() + '-' + xlPad(d.getUTCMonth() + 1) + '-' + xlPad(d.getUTCDate());
+}
+function xlCellDate(v) {
+  if (v === '' || v == null) return '';
+  if (typeof v === 'number') return (v > 1000 && v < 80000) ? xlSerialIso(v) : '';
+  const s = String(v).trim();
+  if (/^\d{4}-\d{1,2}-\d{1,2}$/.test(s)) { const p = s.split('-'); return p[0] + '-' + xlPad(+p[1]) + '-' + xlPad(+p[2]); }
+  return dmyToIso(s);
+}
+function xlOpt(c, raw) {
+  const v = String(raw ?? '').replace(/\s+/g, ' ').trim();
+  if (!v || !c.o) return v;
+  const n = xlNorm(v);
+  let i = c.o[0].findIndex((x, j) => xlNorm(x) === n || xlNorm(c.o[1][j]) === n);
+  if (i >= 0) return c.o[I()][i];
+  const ci = CL[0].findIndex(x => xlNorm(x) === n), cj = CL[1].findIndex(x => xlNorm(x) === n), cm = MNUM.findIndex(x => xlNorm(x) === n);
+  const k = ci >= 0 ? ci : (cj >= 0 ? cj : cm);
+  if (k >= 0) return CL[I()][k];
+  const d = v.match(/^([1-8])$/); if (d) return CL[I()][+d[1] - 1];
+  return v;
+}
+/* ---- एक्सपोर्ट ---- */
+function xlSheetRows(blank) {
+  const cols = xlCols(), t = t_();
+  const head1 = cols.map(() => ''), head2 = cols.map(c => LANG === 'en' ? c.en : c.mr);
+  SEC_IDS.forEach(sid => {
+    const idx = cols.map((c, i) => c.s === sid ? i : -1).filter(i => i >= 0);
+    if (idx.length) head1[idx[0]] = t.secs[sid];
+  });
+  const rows = [head1, head2];
+  if (!blank) {
+    const list = Object.values(students).sort((a, b) => {
+      const ca = CL[I()].indexOf(a.currentClass), cb = CL[I()].indexOf(b.currentClass);
+      if (ca !== cb) return (ca < 0 ? 99 : ca) - (cb < 0 ? 99 : cb);
+      return (parseInt(a.generalRegNo) || 1e9) - (parseInt(b.generalRegNo) || 1e9);
+    });
+    list.forEach(s => rows.push(cols.map(c => {
+      if (c.t === 'date') return isoToDmy(s[c.k] || '');
+      return s[c.k] ?? '';
+    })));
+  }
+  if (blank || rows.length === 2) for (let i = 0; i < 12; i++) rows.push(cols.map(() => ''));
+  return { rows, cols };
+}
+function xlCsv(rows) {
+  const cell = v => { const s = String(v ?? ''); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+  const csv = '\ufeff' + rows.map(r => r.map(cell).join(',')).join('\r\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+  a.download = 'digischool-vidyarthi-' + new Date().toLocaleDateString('en-CA') + '.csv';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+}
+async function xlExport(blank) {
+  const t = t_().xl, d = xlSheetRows(blank);
+  try {
+    const XLSX = await xlLib();
+    const ws = XLSX.utils.aoa_to_sheet(d.rows);
+    ws['!merges'] = [];
+    SEC_IDS.forEach(sid => {
+      const idx = d.cols.map((c, i) => c.s === sid ? i : -1).filter(i => i >= 0);
+      if (idx.length > 1) ws['!merges'].push({ s:{ r:0, c:idx[0] }, e:{ r:0, c:idx[idx.length - 1] } });
+    });
+    ws['!cols'] = d.cols.map(c => ({ wch: Math.min(28, Math.max(11, (LANG === 'en' ? c.en : c.mr).length + 3)) }));
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, LANG === 'en' ? 'Students' : 'विद्यार्थी');
+    const ins = XLSX.utils.aoa_to_sheet([[t.insTitle]].concat(t.ins.map(x => [x])));
+    ins['!cols'] = [{ wch: 95 }];
+    XLSX.utils.book_append_sheet(wb, ins, LANG === 'en' ? 'How to fill' : 'सूचना');
+    XLSX.writeFile(wb, 'digischool-vidyarthi-' + new Date().toLocaleDateString('en-CA') + (blank ? '-namuna' : '') + '.xlsx');
+    toast(t.expDone);
+  } catch (e) {
+    console.error(e); xlCsv(d.rows); toast(t.csvDone, true);
+  }
+}
+/* ---- आयात ---- */
+function xlCsvRows(txt) {
+  const out = []; let row = [], cell = '', q = false;
+  for (let i = 0; i < txt.length; i++) {
+    const ch = txt[i];
+    if (q) {
+      if (ch === '"') { if (txt[i + 1] === '"') { cell += '"'; i++; } else q = false; }
+      else cell += ch;
+    } else if (ch === '"') q = true;
+    else if (ch === ',') { row.push(cell); cell = ''; }
+    else if (ch === '\n') { row.push(cell); out.push(row); row = []; cell = ''; }
+    else if (ch !== '\r') cell += ch;
+  }
+  if (cell !== '' || row.length) { row.push(cell); out.push(row); }
+  return out;
+}
+async function xlReadFile(file) {
+  if (/\.csv$/i.test(file.name)) return xlCsvRows(await file.text());
+  const XLSX = await xlLib();
+  const wb = XLSX.read(new Uint8Array(await file.arrayBuffer()), { type:'array' });
+  const ws = wb.Sheets[wb.SheetNames[0]];
+  return XLSX.utils.sheet_to_json(ws, { header:1, raw:true, defval:'', blankrows:true });
+}
+function xlPlan(aoa) {
+  const t = t_().xl, lab = xlLab(), cols = xlCols(), byKey = {};
+  cols.forEach(c => { byKey[c.k] = c; });
+  const hmap = {};
+  cols.forEach(c => [c.mr, c.en, c.k].forEach(x => { const n = xlNorm(x); if (n) hmap[n] = c.k; }));
+  let hr = -1, hrow = {}, hits = 0;
+  for (let r = 0; r < Math.min(8, aoa.length); r++) {
+    const row = aoa[r] || [], map = {}; let n = 0;
+    row.forEach((cell, ci) => { const k = hmap[xlNorm(cell)]; if (k && !(k in map)) { map[k] = ci; n++; } });
+    if (n > hits) { hits = n; hr = r; hrow = map; }
+  }
+  if (hits < 3) return { fatal: t.noHead };
+  const plan = { create:[], update:[], errors:[], warns:[], rows:0 };
+  const nk = s => [s.surname, s.firstName, s.fatherName].map(x => String(x || '').replace(/\s+/g, '').toLowerCase()).join('|') + '|' + (s.dob || '');
+  const byPen = {}, byReg = {}, byNk = {};
+  Object.values(students).forEach(s => {
+    if (s.pen) byPen[String(s.pen)] = s;
+    if (s.generalRegNo) byReg[String(s.generalRegNo)] = s;
+    byNk[nk(s)] = s;
+  });
+  const seen = new Set();
+  for (let r = hr + 1; r < aoa.length; r++) {
+    const row = aoa[r] || [], v = {};
+    cols.forEach(c => { v[c.k] = ''; });
+    let badDate = '';
+    for (const k in hrow) {
+      const c = byKey[k], raw = row[hrow[k]];
+      if (c.t === 'date') {
+        v[k] = xlCellDate(raw);
+        if (!v[k] && String(raw ?? '').trim() !== '') badDate = lab[k];
+      }
+      else if (c.o) v[k] = xlOpt(c, raw);
+      else v[k] = String(raw ?? '').replace(/\s+/g, ' ').trim();
+    }
+    if (!cols.some(c => String(v[c.k] ?? '') !== '')) continue;
+    plan.rows++;
+    const ln = r + 1;
+    if (badDate) { plan.errors.push(t.rowErr(ln, t.badDate(badDate))); continue; }
+    const need = ['surname', 'firstName', 'fatherName', 'dob'].filter(k => !v[k]);
+    if (need.length) { plan.errors.push(t.rowErr(ln, t.reqMiss(need.map(k => lab[k]).join(', ')))); continue; }
+    ['aadhaar', 'parentAadhaar', 'mobile'].forEach(k => { v[k] = String(v[k] || '').replace(/\D/g, ''); });
+    if (v.pen && !/^[A-Za-z0-9]{6,20}$/.test(v.pen)) { plan.errors.push(t.rowErr(ln, t.badPen)); continue; }
+    if (v.aadhaar && v.aadhaar.length !== 12) { plan.errors.push(t.rowErr(ln, t.badAad)); continue; }
+    if (v.parentAadhaar && v.parentAadhaar.length !== 12) { plan.errors.push(t.rowErr(ln, t.badPAad)); continue; }
+    if (v.mobile && v.mobile.length !== 10) { plan.errors.push(t.rowErr(ln, t.badMob)); continue; }
+    if (v.disability && v.disability !== (LANG === 'en' ? 'Yes' : 'आहे')) v.disabilityType = '';
+    const ex = (v.pen && byPen[v.pen]) || (v.generalRegNo && byReg[String(v.generalRegNo)]) || byNk[nk(v)];
+    if (ex) {
+      if (seen.has(ex.id)) { plan.warns.push(t.rowErr(ln, t.dupRow(nm(ex)))); continue; }
+      seen.add(ex.id);
+      plan.update.push({ id: ex.id, data: v, name: nm(ex), line: ln });
+    } else {
+      const fid = 'new' + plan.create.length;
+      const fake = { id:fid, surname:v.surname, firstName:v.firstName, fatherName:v.fatherName, dob:v.dob };
+      byNk[nk(v)] = fake;
+      if (v.pen) byPen[v.pen] = fake;
+      if (v.generalRegNo) byReg[String(v.generalRegNo)] = fake;
+      seen.add(fid);
+      plan.create.push({ data: v, line: ln });
+    }
+  }
+  return plan;
+}
+function xlShow(fileName, plan) {
+  const t = t_().xl;
+  if (!plan || plan.fatal) { toast((plan && plan.fatal) || t.badFile, true); return; }
+  xlPending = plan;
+  $('xl-sum').innerHTML = '<span class="xlpill ok">' + esc(t.sumNew(plan.create.length)) + '</span>' +
+    '<span class="xlpill up">' + esc(t.sumUp(plan.update.length)) + '</span>' +
+    (plan.errors.length ? '<span class="xlpill bad">' + esc(t.sumErr(plan.errors.length)) + '</span>' : '');
+  $('xl-msg').textContent = t.msg(fileName, plan.rows);
+  const li = [];
+  if (plan.errors.length) {
+    li.push('<li><b>' + esc(t.errHead) + '</b></li>');
+    plan.errors.slice(0, 40).forEach(x => li.push('<li>' + esc(x) + '</li>'));
+  }
+  plan.warns.slice(0, 10).forEach(x => li.push('<li>' + esc(x) + '</li>'));
+  if (plan.update.length) {
+    const names = plan.update.slice(0, 12).map(u => u.name).join(', ') + (plan.update.length > 12 ? ' …' : '');
+    li.push('<li><b>' + esc(t.updHead) + '</b> ' + esc(names) + '</li>');
+  }
+  if (!plan.create.length && !plan.update.length && !plan.errors.length) li.push('<li>' + esc(t.noHead) + '</li>');
+  $('xl-prob').innerHTML = li.join('');
+  const go = $('xl-go');
+  go.disabled = !(plan.create.length || plan.update.length);
+  go.textContent = t.go; $('xl-cancel').textContent = t.cancel;
+  openPanel('v-xl');
+}
+async function xlApply() {
+  const t = t_().xl, plan = xlPending;
+  if (!plan || (!plan.create.length && !plan.update.length)) return;
+  const clean = v => { const d = {}; Object.keys(v).forEach(k => { if (String(v[k] ?? '') !== '') d[k] = v[k]; }); return d; };
+  let batch = writeBatch(db), n = 0, made = 0, upd = 0;
+  const commit = async () => { if (n) { await batch.commit(); batch = writeBatch(db); n = 0; } };
+  for (const p of plan.create) {
+    const ref = doc(collection(db, 'schools', me.schoolId, 'students'));
+    const d = clean(p.data);
+    d.hasAdmission = true;
+    d.createdAt = serverTimestamp(); d.createdBy = me.uid;
+    d.updatedAt = serverTimestamp(); d.updatedBy = me.uid;
+    batch.set(ref, d); n++; made++;
+    if (n >= 400) await commit();
+  }
+  for (const p of plan.update) {
+    const d = clean(p.data);
+    d.updatedAt = serverTimestamp(); d.updatedBy = me.uid;
+    batch.set(doc(db, 'schools', me.schoolId, 'students', p.id), d, { merge:true }); n++; upd++;
+    if (n >= 400) await commit();
+  }
+  await commit();
+  xlPending = null;
+  closePanel();
+  await loadStudents(true);
+  toast(t.done(made, upd));
+}
+function xlLabels() {
+  const t = t_(); if (!t.xl) return;
+  if ($('xl-h')) $('xl-h').textContent = t.xl.title;
+  if ($('xl-hint')) $('xl-hint').textContent = t.xl.hint;
+  if ($('xl-exp')) $('xl-exp').textContent = t.xl.exp;
+  if ($('xl-tpl')) $('xl-tpl').textContent = t.xl.tpl;
+  if ($('xl-imp')) $('xl-imp').textContent = t.xl.imp;
+  if ($('xl-title')) $('xl-title').textContent = t.xl.impTitle;
+  if ($('xl-go')) $('xl-go').textContent = t.xl.go;
+  if ($('xl-cancel')) $('xl-cancel').textContent = t.xl.cancel;
+}
+$('xl-exp').onclick = e => busy(e.target, async () => { await loadStudents(); await xlExport(false); });
+$('xl-tpl').onclick = e => busy(e.target, () => xlExport(true));
+$('xl-imp').onclick = () => {
+  if (!me || me.role !== 'admin') return toast(t_().xl.adminOnly, true);
+  $('xl-file').click();
+};
+$('xl-file').onchange = async e => {
+  const f = e.target.files && e.target.files[0];
+  e.target.value = '';
+  if (!f) return;
+  try {
+    const aoa = await xlReadFile(f);
+    xlShow(f.name, xlPlan(aoa));
+  } catch (err) { console.error(err); toast(t_().xl.badFile, true); }
+};
+$('xl-go').onclick = e => busy(e.target, xlApply);
+$('xl-cancel').onclick = () => { xlPending = null; closePanel(); };
+$('xl-close').onclick = () => { xlPending = null; closePanel(); };
+
 
 setLang('mr');
 
