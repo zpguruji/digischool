@@ -199,6 +199,12 @@ main{max-width:100%;padding:var(--sp-4) var(--sp-4) calc(92px + env(safe-area-in
 .savebar .btn{flex:1}
 .savebar .btn.primary{flex:2}
 @media(min-width:1000px){.savebar{bottom:0;justify-content:flex-end}.savebar .btn{flex:0 0 auto}.savebar .btn.primary{flex:0 0 auto;min-width:180px}}
+/* फॉर्मच्या आत, पानाच्या ओघात असलेला जतन-पट्टा (sticky नाही) */
+.savebar.flow{position:static;background:transparent;box-shadow:none;padding:0;margin:0 0 var(--sp-4)}
+.sf-bar{flex-wrap:wrap;gap:8px}
+.sf-acts{display:flex;gap:8px;width:100%}
+.sf-acts .btn{flex:1}
+@media(min-width:700px){.sf-acts{width:auto;margin-left:auto}.sf-acts .btn{flex:0 0 auto}}
 
 /* ============ 6. डॅशबोर्ड ============ */
 .hero{position:relative;overflow:hidden;background:var(--deep);color:#fff;border-radius:var(--r-card);padding:var(--sp-4);display:flex;gap:var(--sp-4);align-items:center;margin-bottom:var(--sp-4)}
@@ -231,16 +237,30 @@ main{max-width:100%;padding:var(--sp-4) var(--sp-4) calc(92px + env(safe-area-in
 .addwrap{position:relative;display:inline-block}
 .menu{position:absolute;z-index:6;top:calc(100% + 6px);left:0;display:flex;flex-direction:column;gap:8px;background:#fff;padding:10px;border-radius:12px;box-shadow:0 8px 28px rgba(28,43,69,.2);min-width:230px}
 .menu .btn{width:100%;justify-content:flex-start}
-#st-q{margin-top:var(--sp-3)}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:var(--sp-3) 0}
-.chips button{min-height:44px;padding:0 16px;border:1px solid var(--rule);background:#fff;border-radius:var(--r-pill);cursor:pointer;font-weight:600;font-size:14px;color:var(--ink)}
+/* वरचा ब्लॉक: शीर्षक → बटण + मदत-ओळ → शोध → गाळण्या. सर्व एकाच डाव्या काठावर, ठरलेल्या अंतराने. */
+.stu-top .bar{margin-bottom:var(--sp-3)}
+.stu-add{display:flex;flex-direction:column;gap:6px}
+.stu-add .hint{margin:0;max-width:62ch;line-height:1.45}
+.searchwrap{position:relative;margin-top:var(--sp-4)}
+.searchwrap #st-q{margin-top:0;padding-left:56px}
+.searchic{position:absolute;left:5px;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:9px;
+  background:#eef2f9;color:var(--accent);display:grid;place-items:center;pointer-events:none}
+.searchic svg{width:18px;height:18px}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:var(--sp-3) 0 0}
+.chips button{min-height:44px;padding:0 12px;border:1px solid var(--rule);background:#fff;border-radius:var(--r-pill);cursor:pointer;font-weight:600;font-size:14px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .chips button.on{background:var(--ink);border-color:var(--ink);color:#fff}
-.chips select{width:auto;min-height:44px;border-radius:var(--r-pill);padding:0 34px 0 14px;font-weight:600;background-position:calc(100% - 18px) 20px,calc(100% - 13px) 20px}
+.chips select{grid-column:1/-1;width:100%;min-height:44px;border-radius:var(--r-pill);padding:0 34px 0 14px;font-weight:600;background-position:calc(100% - 18px) 20px,calc(100% - 13px) 20px}
+@media(min-width:700px){.stu-add{flex-direction:row;align-items:center;gap:var(--sp-4)}}
+@media(min-width:1000px){
+  .searchwrap{max-width:460px}
+  .chips{display:flex;flex-wrap:wrap}
+  .chips select{grid-column:auto;width:auto}
+}
 #st-thead{display:none}
 @media(min-width:1000px){
   #st-thead{display:grid;grid-template-columns:1.8fr .7fr .7fr 1.3fr 24px;gap:var(--sp-3);padding:0 14px 8px;font-size:var(--fs-13);color:var(--muted);font-weight:700;border-bottom:1px solid var(--line);margin-top:var(--sp-2)}
 }
-.srow{display:grid;grid-template-columns:1fr auto;gap:4px var(--sp-3);width:100%;text-align:left;background:#fff;border:0;border-radius:14px;box-shadow:var(--shadow-sm);padding:12px 14px;margin-top:10px;cursor:pointer}
+.srow{display:grid;grid-template-columns:1fr auto;gap:4px var(--sp-3);width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-sm);padding:12px 14px;margin-top:10px;cursor:pointer}
 .srow:hover{background:#f7fafd}
 .srow .c-name b{display:block;font-size:var(--fs-16);line-height:1.35}
 .srow .c-meta{display:block;font-size:var(--fs-13);color:var(--muted)}
@@ -248,7 +268,7 @@ main{max-width:100%;padding:var(--sp-4) var(--sp-4) calc(92px + env(safe-area-in
 .srow .c-tags{grid-column:2;grid-row:1/3;display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end;align-self:center}
 .srow .c-go{display:none}
 @media(min-width:1000px){
-  .srow{grid-template-columns:1.8fr .7fr .7fr 1.3fr 24px;align-items:center;gap:var(--sp-3);border-radius:0;margin-top:0;border-bottom:1px solid var(--line);box-shadow:none;padding:11px 14px}
+  .srow{grid-template-columns:1.8fr .7fr .7fr 1.3fr 24px;align-items:center;gap:var(--sp-3);border-radius:0;margin-top:0;border:0;border-bottom:1px solid var(--line);box-shadow:none;padding:11px 14px}
   .srow .c-meta{display:none}
   .srow .c-reg,.srow .c-cls{display:block;font-size:var(--fs-15)}
   .srow .c-tags{grid-column:auto;grid-row:auto;justify-content:flex-start}
@@ -512,17 +532,22 @@ td b{font-weight:600}
         <!-- विद्यार्थी -->
         <div id="tab-students" class="hide">
           <div id="st-list">
-            <div class="panel">
+            <div class="panel stu-top">
               <div class="bar"><h2><span id="st-h">विद्यार्थी</span> <small id="st-count"></small></h2></div>
-              <div class="addwrap">
-                <button class="btn" id="b-add" type="button" aria-expanded="false" aria-controls="add-menu">+ नवीन विद्यार्थी</button>
-                <div class="menu hide" id="add-menu">
-                  <button class="btn alt" id="b-add-adm" type="button">+ प्रवेश फॉर्म</button>
-                  <button class="btn alt" id="b-add-reg" type="button">+ रजिस्टर एंट्री</button>
+              <div class="stu-add">
+                <div class="addwrap">
+                  <button class="btn" id="b-add" type="button" aria-expanded="false" aria-controls="add-menu">+ नवीन विद्यार्थी</button>
+                  <div class="menu hide" id="add-menu">
+                    <button class="btn alt" id="b-add-adm" type="button">+ प्रवेश फॉर्म</button>
+                    <button class="btn alt" id="b-add-reg" type="button">+ रजिस्टर एंट्री</button>
+                  </div>
                 </div>
+                <p class="hint" id="st-hint"></p>
               </div>
-              <p class="hint" id="st-hint"></p>
-              <input id="st-q" type="search" aria-label="विद्यार्थी शोधा">
+              <div class="searchwrap">
+                <span class="searchic" id="st-search-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-3.9-3.9"/></svg></span>
+                <input id="st-q" type="search" aria-label="विद्यार्थी शोधा">
+              </div>
               <div class="chips" id="st-chips">
                 <button data-f="all" class="on" type="button"></button>
                 <button data-f="reg" type="button"></button>
@@ -537,11 +562,16 @@ td b{font-weight:600}
 
           <div id="st-form" class="hide">
             <div class="panel">
-              <div class="bar"><h2 id="sf-title"></h2><button class="btn alt sm" id="sf-back-top" type="button">← यादी</button></div>
+              <div class="bar sf-bar"><h2 id="sf-title"></h2>
+                <div class="sf-acts">
+                  <button class="btn alt sm" id="sf-back-top" type="button">← यादी</button>
+                  <button class="btn sm" id="sf-save-top" type="button">जतन करा</button>
+                </div>
+              </div>
               <div id="sf-missing" class="warn hide"></div>
             </div>
             <div id="sf-secs"></div>
-            <div class="savebar">
+            <div class="savebar flow">
               <button class="btn alt" id="sf-back" type="button">← यादी</button>
               <button class="btn primary" id="sf-save" type="button">जतन करा</button>
             </div>
@@ -587,7 +617,7 @@ td b{font-weight:600}
             <input id="pf-logo" type="file" accept="image/*" class="srfile">
             <img id="pf-logo-prev" class="logo-prev hide" alt="शाळेचा लोगो">
           </div>
-          <div class="savebar" id="pf-savebar">
+          <div class="savebar flow" id="pf-savebar">
             <button class="btn primary" id="b-profile" type="button">प्रोफाइल जतन करा</button>
           </div>
           <div class="credit"><svg class="logo" width="22" height="22" aria-hidden="true"><use href="#logo"/></svg><span>संकल्पना व निर्मिती: <b>सोमनाथ गायकवाड</b> <em>(Digischool)</em></span></div>
@@ -1440,6 +1470,7 @@ $('b-add-reg').onclick = () => { $('add-menu').classList.add('hide'); openForm('
 $('sf-back').onclick = () => backToList();
 $('sf-back-top').onclick = () => backToList();
 $('sf-save').onclick = e => busy(e.target, () => dateFieldsOk() ? saveStudent() : undefined);
+$('sf-save-top').onclick = e => busy(e.target, () => dateFieldsOk() ? saveStudent() : undefined);
 $('sf-del').onclick = e => busy(e.target, async () => {
   const s = students[editingId];
   if (!s || !confirm(t_().delQ(nm(s)))) return;
