@@ -1302,7 +1302,15 @@ async function loadSession(u, boot) {
     updateDoc(doc(db, 'users', u.uid), { email: u.email }).catch(() => {});
   }
   if (me.mustChangePassword) { show('force'); return; }
-  const sc = await getDoc(doc(db, 'schools', me.schoolId));
+  let sc = null;
+  try { sc = await getDoc(doc(db, 'schools', me.schoolId)); }
+  catch (e) {
+    if (e && e.code === 'permission-denied') {
+      toast('ही शाळा निष्क्रिय केली आहे किंवा तुमचं खातं बंद आहे. निर्मात्याशी संपर्क करा.', true);
+      await signOut(auth); return;
+    }
+    throw e;
+  }
   school = sc.exists() ? sc.data() : { profile: {} };
   if (school.active === false && !DEV_UIDS.includes(me.uid)) {
     toast('ही शाळा निष्क्रिय केली आहे. निर्मात्याशी संपर्क करा.', true);
