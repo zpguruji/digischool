@@ -250,20 +250,20 @@ main{max-width:100%;padding:var(--sp-4) var(--sp-4) calc(92px + env(safe-area-in
 .hero>div{position:relative;z-index:1;min-width:0}
 .hero-hi{font-weight:700;font-size:var(--fs-20);line-height:1.25}
 .hero-sch{color:#b8c3e6;font-size:var(--fs-15)}
-.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:var(--sp-4)}
-@media(min-width:700px){.tiles{grid-template-columns:repeat(3,1fr)}}
-.tile{display:flex;flex-direction:column;gap:3px;text-align:left;border:0;background:#fff;border-radius:var(--r-card);padding:11px 13px;cursor:pointer;box-shadow:var(--shadow);min-width:0;text-decoration:none;color:var(--ink)}
-.tile .ic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:#eef2f9;color:var(--accent);margin-bottom:3px}
-.tile .ic svg{width:17px;height:17px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:var(--sp-4)}
+@media(min-width:700px){.tiles{grid-template-columns:repeat(4,1fr)}}
+.tile{display:flex;flex-direction:column;gap:2px;text-align:left;border:0;background:#fff;border-radius:14px;padding:9px 10px;cursor:pointer;box-shadow:var(--shadow);min-width:0;text-decoration:none;color:var(--ink)}
+.tile .ic{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:#eef2f9;color:var(--accent);margin-bottom:2px}
+.tile .ic svg{width:15px;height:15px}
 .tile.t2 .ic{background:#fff4e0;color:#a26a00}
 .tile.t3 .ic{background:#e6faf7;color:#0f7a6b}
 .tile.t4 .ic{background:#fdeeec;color:var(--stamp)}
 .tile.t5 .ic{background:#e8f7ef;color:#0b7a4b}
 .tile.t6 .ic{background:#eaeefb;color:var(--brand)}
-.tile b{display:block;font-family:var(--num);font-size:var(--fs-24);font-weight:600;line-height:1.15}
-.tile span{color:var(--muted);font-size:var(--fs-13);line-height:1.3}
-.tile.link b{font-family:var(--body);font-size:var(--fs-16);font-weight:700;line-height:1.2;color:var(--ink)}
-.tile.link span{font-size:12.5px}
+.tile b{display:block;font-family:var(--num);font-size:19px;font-weight:600;line-height:1.15}
+.tile span{color:var(--muted);font-size:11.5px;line-height:1.25}
+.tile.link b{font-family:var(--body);font-size:13px;font-weight:700;line-height:1.2;color:var(--ink)}
+.tile.link span{font-size:11px}
 .quick{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-3);margin-bottom:var(--sp-4)}
 .quick .btn{min-height:48px}
 #d-recent-wrap{display:none}
@@ -734,9 +734,11 @@ td b{font-weight:600}
             <button class="tile t2" data-go="lcreg" type="button"><span class="ic"><svg aria-hidden="true"><use href="#i-lc"/></svg></span><b id="d-lc">0</b><span id="d-l-lc"></span></button>
             <button class="tile t3" data-go="reg" type="button"><span class="ic"><svg aria-hidden="true"><use href="#i-reg"/></svg></span><b id="d-reg">0</b><span id="d-l-reg"></span></button>
             <button class="tile t4" data-go="lc" type="button"><span class="ic"><svg aria-hidden="true"><use href="#i-inc"/></svg></span><b id="d-inc">0</b><span id="d-l-inc"></span></button>
-            <button class="tile t3" id="t-bulklc" type="button"><span class="ic"><svg aria-hidden="true"><use href="#i-lc"/></svg></span><b>एकत्रित LC</b><span>निवडून एकत्र प्रिंट</span></button>
-            <button class="tile t5 link" id="t-contact" type="button"><span class="ic"><svg aria-hidden="true"><use href="#i-chat"/></svg></span><b>संपर्क साधा</b><span>WhatsApp वर संदेश</span></button>
-            <button class="tile t6 link" id="t-guide" type="button"><span class="ic"><svg aria-hidden="true"><use href="#i-guide"/></svg></span><b>App गाईड</b><span>वापरण्याच्या पायऱ्या</span></button>
+            <button class="tile t2" id="t-left" type="button"><span class="ic"><svg aria-hidden="true"><use href="#i-reg"/></svg></span><b id="d-left">0</b><span>शाळा सोडलेले</span></button>
+            <button class="tile t3 link" id="t-bulklc" type="button"><span class="ic"><svg aria-hidden="true"><use href="#i-lc"/></svg></span><b>एकत्रित LC</b><span>एकत्र प्रिंट</span></button>
+            <button class="tile t6 link" id="t-backup" type="button"><span class="ic"><svg aria-hidden="true"><use href="#i-sch"/></svg></span><b id="d-bk">—</b><span>शेवटचा बॅकअप</span></button>
+            <button class="tile t5 link" id="t-contact" type="button"><span class="ic"><svg aria-hidden="true"><use href="#i-chat"/></svg></span><b>संपर्क</b><span>WhatsApp</span></button>
+            <button class="tile t6 link" id="t-guide" type="button"><span class="ic"><svg aria-hidden="true"><use href="#i-guide"/></svg></span><b>गाईड</b><span>पायऱ्या</span></button>
           </div>
           <div class="quick">
             <button class="btn" id="q-adm" type="button"></button>
@@ -1349,6 +1351,7 @@ function enterApp() {
   setLang((school.profile && school.profile.docLang) || 'mr');
   if ($('dev-panel')) $('dev-panel').classList.toggle('hide', !isDev());
   if (isDev()) loadDevSchools();
+  bkLabel();
   tab('dash');
   loadStudents().catch(() => {});
   show('app');
@@ -2327,6 +2330,8 @@ async function bkExport() {
     a.download = 'digischool-backup-' + new Date().toLocaleDateString('en-CA') + '.json';
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 8000);
+    try { localStorage.setItem('ds_lastBackup', new Date().toISOString()); } catch (e) {}
+    bkLabel();
     toast(t.bkDone);
   } catch (e) { console.error(e); toast(emsg(e), true); }
 }
@@ -2412,6 +2417,7 @@ function renderStudents() {
   const t = t_(), all = Object.values(students);
   $('d-stu').textContent = all.length; $('d-lc').textContent = all.filter(s => s.lcIssued).length;
   $('d-reg').textContent = all.filter(s => !s.generalRegNo).length; $('d-inc').textContent = all.filter(s => miss(s, LC_REQ).length).length;
+  if ($('d-left')) $('d-left').textContent = all.filter(s => String(s.leaveDate || '').trim()).length;
   const cls = [...new Set(all.map(s => s.currentClass).filter(Boolean))];
   const sel = $('st-class'), cur = sel.value;
   sel.innerHTML = '<option value="">' + esc(t.allClass) + '</option>' + CL[I()].filter(c => cls.includes(c)).map(c => '<option>' + c + '</option>').join('');
@@ -2867,6 +2873,18 @@ document.querySelectorAll('.tile[data-go]').forEach(b => { b.onclick = () => {
 $('q-adm').onclick = () => { tab('students'); loadStudents().then(() => openForm('adm')).catch(e => toast(emsg(e), true)); };
 $('q-reg').onclick = () => { tab('students'); loadStudents().then(() => openForm('reg')).catch(e => toast(emsg(e), true)); };
 
+/* ---------- डॅशबोर्ड: शेवटचा बॅकअप ---------- */
+function bkLabel() {
+  const el = $('d-bk'); if (!el) return;
+  let iso = '';
+  try { iso = localStorage.getItem('ds_lastBackup') || ''; } catch (e) {}
+  if (!iso) { el.textContent = 'नाही'; return; }
+  const d = new Date(iso); if (isNaN(d.getTime())) { el.textContent = '—'; return; }
+  const days = Math.floor((Date.now() - d.getTime()) / 86400000);
+  el.textContent = days <= 0 ? 'आज' : days === 1 ? 'काल' : days + ' दिवसांपूर्वी';
+}
+$('t-backup').onclick = () => { tab('students'); };
+
 /* ---------- एकत्रित LC (bulk) ---------- */
 let bulkSel = new Set();
 function bulkEligible() {
@@ -2897,6 +2915,7 @@ function openBulk() {
   openPanel('v-bulk');
 }
 $('t-bulklc').onclick = openBulk;
+$('t-left').onclick = openBulk;
 $('bk-close').onclick = closePanel;
 $('bk-cancel').onclick = closePanel;
 $('bk-list').onchange = e => {
