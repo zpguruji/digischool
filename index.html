@@ -1820,7 +1820,12 @@ function dobWords(iso) {
 /* ---------- तारीख: साठवणीत YYYY-MM-DD, स्क्रीनवर dd/mm/yyyy ---------- */
 const isoToDmy = iso => iso ? String(iso).split('-').reverse().join('/') : '';
 function dmyToIso(dmy) {
-  const m = String(dmy || '').match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+  let v = String(dmy || '').trim();
+  const only = v.replace(/\D/g, '');
+  if (/^\d{8}$/.test(only) && !/[\/\-.]/.test(v)) v = only.slice(0, 2) + '/' + only.slice(2, 4) + '/' + only.slice(4);
+  const iso = v.match(/^(\d{4})[\/\-.]{1}(\d{1,2})[\/\-.]{1}(\d{1,2})$/);
+  if (iso) v = iso[3] + '/' + iso[2] + '/' + iso[1];
+  const m = v.match(/^(\d{1,2})[\/\-.\s](\d{1,2})[\/\-.\s](\d{4})$/);
   if (!m) return '';
   const d = +m[1], mo = +m[2], y = +m[3];
   if (d < 1 || d > 31 || mo < 1 || mo > 12 || y < 1900) return '';
@@ -1841,10 +1846,10 @@ function dateFieldsOk() {
     if (wrap) wrap.classList.toggle('bad', bad);
     let err = wrap && wrap.querySelector('.ferr');
     if (bad && !err && wrap) { err = document.createElement('p'); err.className = 'ferr'; wrap.appendChild(err); }
-    if (err) { err.textContent = 'तारीख dd/mm/yyyy अशी लिहा.'; err.classList.toggle('hide', !bad); }
+    if (err) { err.textContent = 'तारीख dd/mm/yyyy — फक्त ८ अंक टाइप करा (उदा. 12052026).'; err.classList.toggle('hide', !bad); }
     if (bad) ok = false;
   });
-  if (!ok) toast('तारीख dd/mm/yyyy या क्रमाने लिहा.', true);
+  if (!ok) toast('तारीख dd/mm/yyyy — फक्त ८ अंक टाइप करा.', true);
   return ok;
 }
 
@@ -2132,7 +2137,7 @@ function fieldHTML(f) {
   const id = 'f-' + f.k; let inp;
   if (f.t === 'select') inp = '<select id="' + id + '"><option value=""></option>' + f.o.map(o => '<option>' + esc(o) + '</option>').join('') + '</select>';
   else if (f.t === 'textarea') inp = '<textarea id="' + id + '" rows="2"></textarea>';
-  else if (f.t === 'date') inp = '<input id="' + id + '" type="text" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="dd/mm/yyyy" aria-label="' + esc(f.l) + ' (dd/mm/yyyy)">';
+  else if (f.t === 'date') inp = '<input id="' + id + '" class="date" type="text" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="dd/mm/yyyy" aria-label="' + esc(f.l) + ' (dd/mm/yyyy)">';
   else inp = '<input id="' + id + '" type="' + (f.t || 'text') + '"' + (f.m ? ' inputmode="' + f.m + '"' : '') + (f.x ? ' maxlength="' + f.x + '"' : '') + (f.list ? ' list="' + f.list + '" autocomplete="off"' : '') + '>';
   return '<div' + (f.w ? ' class="full"' : '') + '><label for="' + id + '">' + esc(f.l) + (f.r ? ' *' : '') + '</label>' + inp + '</div>';
 }
