@@ -475,6 +475,24 @@ td b{font-weight:600}
 
 /* ============ 11. पॅनेल: App गाईड व संपर्क ============ */
 
+/* ---------- एकत्रित LC ---------- */
+.bulkbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0;font-size:var(--fs-14)}
+.bulkbar label{display:flex;align-items:center;gap:8px;cursor:pointer}
+.bulkbar input{width:18px;height:18px}
+#bk-list{max-height:46vh;overflow:auto;border:1px solid var(--line);border-radius:var(--r-in);background:#fff}
+.bkrow{display:flex;align-items:center;gap:10px;padding:9px 11px;border-bottom:1px solid var(--line);cursor:pointer}
+.bkrow:last-child{border-bottom:0}
+.bkrow input{width:18px;height:18px;flex:none}
+.bkrow .bkm{flex:1;min-width:0}
+.bkrow .bkm b{display:block;font-size:var(--fs-14);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bkrow .bkm small{color:var(--muted);font-size:var(--fs-12)}
+.bkrow .done{font-size:var(--fs-12);color:#0b7a4b;font-weight:600;flex:none}
+.sheetbulk{background:transparent;width:auto;height:auto;padding:0;box-shadow:none;overflow:visible}
+@media print{
+  .sheetbulk .sheet{break-after:page;page-break-after:always;margin:0}
+  .sheetbulk .sheet:last-child{break-after:auto;page-break-after:auto}
+}
+
 /* ---------- Excel आयात / एक्सपोर्ट ---------- */
 .xlrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0}
 .xlrow.one{grid-template-columns:1fr;margin-top:10px}
@@ -716,6 +734,7 @@ td b{font-weight:600}
             <button class="tile t2" data-go="lcreg" type="button"><span class="ic"><svg aria-hidden="true"><use href="#i-lc"/></svg></span><b id="d-lc">0</b><span id="d-l-lc"></span></button>
             <button class="tile t3" data-go="reg" type="button"><span class="ic"><svg aria-hidden="true"><use href="#i-reg"/></svg></span><b id="d-reg">0</b><span id="d-l-reg"></span></button>
             <button class="tile t4" data-go="lc" type="button"><span class="ic"><svg aria-hidden="true"><use href="#i-inc"/></svg></span><b id="d-inc">0</b><span id="d-l-inc"></span></button>
+            <button class="tile t3" id="t-bulklc" type="button"><span class="ic"><svg aria-hidden="true"><use href="#i-lc"/></svg></span><b>एकत्रित LC</b><span>निवडून एकत्र प्रिंट</span></button>
             <button class="tile t5 link" id="t-contact" type="button"><span class="ic"><svg aria-hidden="true"><use href="#i-chat"/></svg></span><b>संपर्क साधा</b><span>WhatsApp वर संदेश</span></button>
             <button class="tile t6 link" id="t-guide" type="button"><span class="ic"><svg aria-hidden="true"><use href="#i-guide"/></svg></span><b>App गाईड</b><span>वापरण्याच्या पायऱ्या</span></button>
           </div>
@@ -728,6 +747,7 @@ td b{font-weight:600}
             <p class="hint">शाळा आणि मुख्याध्यापकाचं खातं एकाच वेळी तयार होईल. पहिल्या लॉगिनला ते स्वतःचा पासवर्ड ठरवतील.</p>
             <div class="grid">
               <div><label for="dv-name">शाळेचे नाव</label><input id="dv-name"></div>
+              <div><label for="dv-udise">UDISE क्रमांक</label><input id="dv-udise" inputmode="numeric" maxlength="11" placeholder="११ अंकी"></div>
               <div><label for="dv-taluka">तालुका</label><input id="dv-taluka"></div>
               <div><label for="dv-dist">जिल्हा</label><input id="dv-dist"></div>
               <div><label for="dv-head">मुख्याध्यापकाचे नाव</label><input id="dv-head"></div>
@@ -980,6 +1000,28 @@ td b{font-weight:600}
   </div>
 </div>
 
+<!-- ============ एकत्रित LC ============ -->
+<div id="v-bulk" class="sheetwrap hide" role="dialog" aria-modal="true" aria-labelledby="bk-title">
+  <div class="sheetbox" tabindex="-1">
+    <div class="shead">
+      <h2 id="bk-title">एकत्रित LC</h2>
+      <button class="sclose" id="bk-close" type="button" aria-label="बंद करा">✕</button>
+    </div>
+    <div class="sbody">
+      <p class="slead">शाळा सोडल्याची तारीख नोंद असलेले विद्यार्थी. निवडलेल्यांच्या LC एकत्र तयार होतील आणि नोंदवहीत नोंद होईल.</p>
+      <div class="bulkbar">
+        <label><input type="checkbox" id="bk-all"> सर्व निवडा</label>
+        <span id="bk-count">0 निवडले</span>
+      </div>
+      <div id="bk-list"></div>
+      <div class="xlacts">
+        <button class="btn alt" id="bk-cancel" type="button">रद्द करा</button>
+        <button class="btn primary" id="bk-go" type="button">निवडलेल्या LC तयार करा</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <style id="pg-size">@page{size:A4 portrait;margin:0}</style>
 <div id="toast" class="hide" role="status" aria-live="polite"></div>
 <div id="instbar" class="instbar hide" role="region" aria-label="ॲप इन्स्टॉल">
@@ -1116,7 +1158,7 @@ import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWith
   signOut, updatePassword, updateEmail, verifyBeforeUpdateEmail, sendPasswordResetEmail, reauthenticateWithCredential, EmailAuthProvider
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager, doc, getDoc, setDoc,
-  updateDoc, deleteDoc, writeBatch, collection, query, where, getDocs, serverTimestamp
+  updateDoc, deleteDoc, writeBatch, runTransaction, collection, query, where, getDocs, serverTimestamp
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -1324,7 +1366,7 @@ let logoData = '';
 function fillProfile() {
   const p = school.profile || {}, admin = me.role === 'admin';
   for (const k in PF) { const el = $(PF[k]); el.value = p[k] ?? el.value; el.disabled = !admin; }
-  logoData = p.logo || '';
+  logoData = safeLogo(p.logo);
   $('pf-logo').disabled = !admin;
   $('pf-logo-btn').classList.toggle('hide', !admin);
   $('pf-savebar').classList.toggle('hide', !admin);
@@ -1362,7 +1404,8 @@ $('b-email').onclick = e => busy(e.target, async () => {
     }
     $('me-pw').value = ''; $('me-newemail').value = '';
     if (direct) {
-      await updateDoc(doc(db, 'users', me.uid), { email: em });
+      try { await auth.currentUser.getIdToken(true); await updateDoc(doc(db, 'users', me.uid), { email: em }); }
+      catch (e2) { console.warn('email sync पुढच्या लॉगिनला होईल', e2); }
       me.email = em; fillProfile();
       toast('ई-मेल बदलला. पुढच्या वेळी ' + em + ' ने लॉगिन करा.');
     } else {
@@ -1435,12 +1478,12 @@ async function loadDevSchools() {
       const off = x.active === false;
       return '<div class="lrrow' + (off ? ' off' : '') + '"><div class="lrm"><b>' + esc(x.profile.name) + '</b>' +
         (off ? ' <small style="color:#b3261e">(निष्क्रिय)</small>' : '') +
-        '<small>' + esc([x.profile.taluka ? 'ता. ' + x.profile.taluka : '', x.profile.district ? 'जि. ' + x.profile.district : '',
-          x.profile.head ? 'मु. ' + x.profile.head : ''].filter(Boolean).join(' · ')) + '</small>' +
+        '<small>' + esc([x.profile.udise ? 'UDISE ' + x.profile.udise : '', x.profile.taluka ? 'ता. ' + x.profile.taluka : '',
+          x.profile.district ? 'जि. ' + x.profile.district : '', x.profile.head ? 'मु. ' + x.profile.head : ''].filter(Boolean).join(' · ')) + '</small>' +
         '<div class="actions" style="margin-top:8px">' +
         '<button class="btn sm alt" type="button" data-act="toggle" data-id="' + esc(x.id) + '" data-on="' + (off ? '1' : '0') + '">' +
         (off ? 'पुन्हा सुरू करा' : 'निष्क्रिय करा') + '</button>' +
-        '<button class="btn sm danger" type="button" data-act="del" data-id="' + esc(x.id) + '">डिलीट</button>' +
+        '<button class="btn sm danger" type="button" data-act="del" data-id="' + esc(x.id) + '" data-udise="' + esc(x.profile.udise || '') + '" data-nm="' + esc(x.profile.name || '') + '">डिलीट</button>' +
         '</div></div></div>';
     }).join('');
   } catch (e) { console.error(e); box.innerHTML = '<p class="lrempty">' + esc(emsg(e)) + '</p>'; }
@@ -1460,10 +1503,14 @@ $('dv-list').onclick = async e => {
   }
   if (b.dataset.act === 'del') {
     if (!confirm('ही शाळा आणि तिचा सगळा डेटा (विद्यार्थी, फोटो, LC नोंदी) कायमचा डिलीट होईल.\n\nपक्कं?')) return;
-    const t = prompt('खात्री असेल तर शाळेचं नाव टाइप करा:');
-    const nm = t && t.trim();
-    const rowName = (b.closest('.lrrow') || {}).querySelector ? b.closest('.lrrow').querySelector('b').textContent : '';
-    if (!nm || nm !== rowName) return toast('नाव जुळलं नाही, डिलीट केलं नाही.', true);
+    const ud = (b.dataset.udise || '').trim();
+    if (ud) {
+      const t = prompt('खात्री असेल तर शाळेचा UDISE क्रमांक टाइप करा:');
+      if (!t || t.replace(/\D/g, '') !== ud) return toast('UDISE जुळला नाही, डिलीट केलं नाही.', true);
+    } else {
+      const t = prompt('या शाळेचा UDISE नोंदलेला नाही. खात्री असेल तर शाळेचं नाव टाइप करा:');
+      if (!t || t.trim() !== (b.dataset.nm || '')) return toast('नाव जुळलं नाही, डिलीट केलं नाही.', true);
+    }
     await busy(b, async () => {
       for (const sub of ['students', 'photos', 'lcRecords']) {
         const snap = await getDocs(collection(db, 'schools', id, sub));
@@ -1491,10 +1538,19 @@ $('dv-gen').onclick = () => { $('dv-pw').value = genPw(); };
 $('dv-go').onclick = e => busy(e.target, async () => {
   if (!isDev()) return toast('हे फक्त निर्मात्याच्या खात्याला शक्य आहे.', true);
   const nm2 = $('dv-name').value.trim(), tl = $('dv-taluka').value.trim(), ds = $('dv-dist').value.trim();
+  const ud = $('dv-udise').value.replace(/\D/g, '');
   const hd = $('dv-head').value.trim(), em = $('dv-email').value.trim().toLowerCase(), pw = $('dv-pw').value;
   if (!nm2) return toast('शाळेचे नाव भरा.', true);
+  if (!/^\d{11}$/.test(ud)) return toast('UDISE क्रमांक ११ अंकी भरा.', true);
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) return toast('ई-मेल बरोबर भरा.', true);
   if (!pwOk(pw)) return toast(PWMSG, true);
+  // UDISE ड्युप्लिकेट तपासणी
+  try {
+    const dup = await getDoc(doc(db, 'schools', ud));
+    if (dup.exists()) return toast('हा UDISE आधीच नोंदलेला आहे: ' + (((dup.data() || {}).profile || {}).name || '—'), true);
+    const qd = await getDocs(query(collection(db, 'schools'), where('profile.udise', '==', ud)));
+    if (!qd.empty) return toast('हा UDISE आधीच नोंदलेला आहे: ' + (((qd.docs[0].data() || {}).profile || {}).name || '—'), true);
+  } catch (err) { console.warn('dup check', err); }
   let uid = '';
   const sec = initializeApp(firebaseConfig, 'dv' + Date.now());
   try {
@@ -1508,17 +1564,17 @@ $('dv-go').onclick = e => busy(e.target, async () => {
   }
   await deleteApp(sec);
   try {
-    await setDoc(doc(db, 'schools', uid), {
-      profile: { name: nm2, taluka: tl, district: ds, state: 'महाराष्ट्र', head: hd, docLang: 'mr' },
-      createdAt: serverTimestamp(), createdBy: me.uid
+    await setDoc(doc(db, 'schools', ud), {
+      profile: { name: nm2, udise: ud, taluka: tl, district: ds, state: 'महाराष्ट्र', head: hd, docLang: 'mr' },
+      adminUid: uid, createdAt: serverTimestamp(), createdBy: me.uid
     });
     await setDoc(doc(db, 'users', uid), {
-      schoolId: uid, role: 'admin', name: hd || nm2, email: em, active: true,
+      schoolId: ud, role: 'admin', name: hd || nm2, email: em, active: true,
       mustChangePassword: true, createdAt: serverTimestamp()
     });
   } catch (err) { console.error(err); return toast('खातं तयार झालं पण शाळा जोडता आली नाही: ' + emsg(err), true); }
   dvCred(em, pw, nm2);
-  $('dv-name').value = $('dv-taluka').value = $('dv-dist').value = $('dv-head').value = $('dv-email').value = $('dv-pw').value = '';
+  $('dv-name').value = $('dv-udise').value = $('dv-taluka').value = $('dv-dist').value = $('dv-head').value = $('dv-email').value = $('dv-pw').value = '';
   loadDevSchools();
 });
 
@@ -1593,11 +1649,11 @@ async function loadStaff() {
         '<td data-l="स्थिती"><span class="tag ' + (off ? 'off">निष्क्रिय' : 'ok">सक्रिय') + '</span>' +
         (u.mustChangePassword ? ' <span class="tag n">पासवर्ड बदल बाकी</span>' : '') + '</td>' +
         '<td class="c-act">' + (staff
-          ? '<button class="btn sm alt" data-act="toggle" data-id="' + u.id + '" data-off="' + (off ? 1 : 0) + '" type="button">' +
+          ? '<button class="btn sm alt" data-act="toggle" data-id="' + esc(u.id) + '" data-off="' + (off ? 1 : 0) + '" type="button">' +
             (off
               ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>सक्रिय करा'
               : '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="7" y="5" width="3.5" height="14" rx="1"/><rect x="13.5" y="5" width="3.5" height="14" rx="1"/></svg>निष्क्रिय करा') + '</button>' +
-            '<button class="btn sm alt" data-act="edit" data-id="' + u.id + '" type="button">बदला</button>' +
+            '<button class="btn sm alt" data-act="edit" data-id="' + esc(u.id) + '" type="button">बदला</button>' +
             '<button class="btn sm alt" data-act="reset" data-em="' + esc(u.email) + '" type="button">' +
             '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v4h-4"/></svg>पासवर्ड Reset</button>' +
             (u.mobile
@@ -1605,7 +1661,7 @@ async function loadStaff() {
                 '<svg width="14" height="14" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</button>'
               : '')
           : '') +
-          '<button class="btn sm danger" data-act="del" data-id="' + u.id + '" data-nm="' + esc(u.name || u.email) + '" type="button">काढून टाका</button>' +
+          '<button class="btn sm danger" data-act="del" data-id="' + esc(u.id) + '" data-nm="' + esc(u.name || u.email) + '" type="button">काढून टाका</button>' +
           '</td></tr>';
     }).join('');
   } catch (e) { body.innerHTML = ''; toast(emsg(e), true); }
@@ -2005,7 +2061,7 @@ const FDEF = [
   { s:'lc', k:'lcSerial', l:['LC क्रमांक / Serial No','LC No. / Serial No.'], m:'numeric', x:8 },
   { s:'lc', k:'leaveDate', l:['शाळा सोडल्याचा दिनांक','Date of leaving school'], t:'date' },
   { s:'lc', k:'lcDate', l:['दाखल्याचा दिनांक','Certificate date'], t:'date' },
-  { s:'lc', k:'leaveReason', l:['शाळा सोडल्याचे कारण','Reason of leaving school'], w:1 },
+  { s:'lc', k:'leaveReason', l:['शाळा सोडल्याचे कारण','Reason of leaving school'], w:1, list:'sf-reason-list' },
   { s:'lc', k:'remarks', l:['शेरा (रिकामे ठेवल्यास "खाडाखोड नाही" छापले जाईल)','Remarks (if blank, the "no alteration" sentence is printed)'], w:1 }
 ];
 const SEC_IDS = ['id', 'stu', 'sch', 'lc', 'par'];
@@ -2020,7 +2076,7 @@ let students = {}, stLoaded = false, stFilter = 'all', editingId = null, sfMode 
 
 function setLang(l) {
   LANG = l === 'en' ? 'en' : 'mr';
-  FIELDS = FDEF.map(d => ({ s:d.s, k:d.k, l:d.l[I()], t:d.t, m:d.m, x:d.x, w:d.w, r:d.r, o:d.o ? d.o[I()] : null }));
+  FIELDS = FDEF.map(d => ({ s:d.s, k:d.k, l:d.l[I()], t:d.t, m:d.m, x:d.x, w:d.w, r:d.r, list:d.list, o:d.o ? d.o[I()] : null }));
   FL = Object.fromEntries(FIELDS.map(f => [f.k, f.l]));
   editingId = null; $('st-form').classList.add('hide'); $('st-list').classList.remove('hide');
   buildForm(); applyLang(); showLangMsg('pf-lang-msg', LANG);
@@ -2056,7 +2112,7 @@ function renderDash() {
   const t = t_(), p = (school && school.profile) || {};
   $('d-hello').textContent = t.hi + ', ' + (me.name || '');
   $('d-school').textContent = p.name || '';
-  $('d-logo').innerHTML = p.logo ? '<img src="' + p.logo + '" alt="">' : '<svg width="40" height="40" aria-hidden="true"><use href="#logo"/></svg>';
+  $('d-logo').innerHTML = safeLogo(p.logo) ? '<img src="' + safeLogo(p.logo) + '" alt="">' : '<svg width="40" height="40" aria-hidden="true"><use href="#logo"/></svg>';
   $('d-l-stu').textContent = t.dStu; $('d-l-lc').textContent = t.dLc; $('d-l-reg').textContent = t.dReg; $('d-l-inc').textContent = t.dInc;
   $('q-adm').textContent = t.addAdm; $('q-reg').textContent = t.addReg;
 }
@@ -2066,7 +2122,7 @@ function fieldHTML(f) {
   if (f.t === 'select') inp = '<select id="' + id + '"><option value=""></option>' + f.o.map(o => '<option>' + esc(o) + '</option>').join('') + '</select>';
   else if (f.t === 'textarea') inp = '<textarea id="' + id + '" rows="2"></textarea>';
   else if (f.t === 'date') inp = '<input id="' + id + '" type="text" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="dd/mm/yyyy" aria-label="' + esc(f.l) + ' (dd/mm/yyyy)">';
-  else inp = '<input id="' + id + '" type="' + (f.t || 'text') + '"' + (f.m ? ' inputmode="' + f.m + '"' : '') + (f.x ? ' maxlength="' + f.x + '"' : '') + '>';
+  else inp = '<input id="' + id + '" type="' + (f.t || 'text') + '"' + (f.m ? ' inputmode="' + f.m + '"' : '') + (f.x ? ' maxlength="' + f.x + '"' : '') + (f.list ? ' list="' + f.list + '" autocomplete="off"' : '') + '>';
   return '<div' + (f.w ? ' class="full"' : '') + '><label for="' + id + '">' + esc(f.l) + (f.r ? ' *' : '') + '</label>' + inp + '</div>';
 }
 function buildForm() {
@@ -2079,17 +2135,16 @@ function buildForm() {
     '<input id="sf-photo-cam" type="file" accept="image/*" capture="environment" class="srfile">' +
     '<button class="btn danger sm hide" id="sf-photo-del" type="button">' + esc(t.rmPhoto) + '</button></div></div>' +
     '<p class="hint">' + esc(t.idHint) + ' <button class="link" id="sf-nextreg" type="button">' + esc(t.nextReg) + '</button></p>';
-  const lcExtra = '<div class="grid"><div><label for="sf-reason-pick">' + esc(t.pick) + '</label><select id="sf-reason-pick"><option value=""></option>' +
-    t.reasons.map((r, i) => '<option value="' + i + '">' + esc(r[0]) + '</option>').join('') + '</select></div>' +
-    '<div><label>&nbsp;</label><button class="btn alt sm" id="sf-nextlc" type="button">' + esc(t.nextLc) + '</button></div></div>';
+  const lcExtra = '<datalist id="sf-reason-list">' +
+    t.reasons.map(r => '<option value="' + esc(r[0]) + '"></option>').join('') + '</datalist>' +
+    '<div class="grid"><div><label>&nbsp;</label><button class="btn alt sm" id="sf-nextlc" type="button">' + esc(t.nextLc) + '</button></div></div>';
   $('sf-secs').innerHTML = SEC_IDS.map(id => '<div class="panel" data-sec="' + id + '"><h3>' + esc(t.secs[id]) + '</h3>' +
     (id === 'id' ? idExtra : id === 'lc' ? lcExtra : '') + '<div class="grid">' + FIELDS.filter(f => f.s === id).map(fieldHTML).join('') + '</div></div>').join('');
   $('sf-nextreg').onclick = () => {
     $('f-generalRegNo').value = String(Math.max(0, ...Object.values(students).map(s => parseInt(s.generalRegNo) || 0)) + 1);
     toast(t_().nextRegToast);
   };
-  $('sf-reason-pick').onchange = e => { const r = t_().reasons[e.target.value]; if (r) { $('f-leaveReason').value = r[0]; formDirty = true; } };
-  $('sf-nextlc').onclick = () => { $('f-lcSerial').value = nextLc(); formDirty = true; };
+  $('sf-nextlc').onclick = e => busy(e.target, async () => { $('f-lcSerial').value = await peekLc(); formDirty = true; });
   $('sf-photo-in').onchange = e => {
     const f = e.target.files[0]; if (!f) return;
     const r = new FileReader();
@@ -2141,7 +2196,27 @@ function applyMode() {
   $('sf-rep-id').classList.toggle('hide', sfMode !== 'edit');
   $('sf-rep-bf').classList.toggle('hide', sfMode !== 'edit');
 }
-const nextLc = () => String(Math.max(0, ...Object.values(students).map(s => parseInt(s.lcSerial) || 0)) + 1);
+const localLcMax = () => Math.max(0, ...Object.values(students).map(s => parseInt(s.lcSerial) || 0));
+async function peekLc() {   // फक्त सुचवतो, क्रमांक राखीव करत नाही
+  let last = 0;
+  try { const c = await getDoc(doc(db, 'schools', me.schoolId, 'counters', 'lc')); if (c.exists()) last = parseInt(c.data().last) || 0; } catch (e) {}
+  return String(Math.max(last, localLcMax()) + 1);
+}
+async function ensureLcSerial(id) {   // प्रिंटच्या वेळी, transaction मध्ये — दोन डिव्हाइसवर एकच क्रमांक येत नाही
+  const sRef = doc(db, 'schools', me.schoolId, 'students', id), cRef = doc(db, 'schools', me.schoolId, 'counters', 'lc');
+  const cur = students[id].lcSerial ? String(students[id].lcSerial) : '';
+  const out = await runTransaction(db, async tx => {
+    const c = await tx.get(cRef);
+    const last = c.exists() ? (parseInt(c.data().last) || 0) : 0;
+    const n = cur ? (parseInt(cur) || 0) : Math.max(last, localLcMax()) + 1;
+    if (n > last) tx.set(cRef, { last: n, updatedAt: serverTimestamp(), updatedBy: me.uid });
+    if (!cur) tx.update(sRef, { lcSerial: String(n), updatedAt: serverTimestamp(), updatedBy: me.uid });
+    return cur || String(n);
+  });
+  students[id].lcSerial = out;
+  if ($('f-lcSerial')) $('f-lcSerial').value = out;
+  return out;
+}
 
 function markMissing(keys) {
   document.querySelectorAll('#sf-secs .ferr').forEach(e => e.remove());
@@ -2229,7 +2304,16 @@ async function bkExport() {
       if (!st.hasPhoto) continue;
       try { const d = await getDoc(doc(db, 'schools', me.schoolId, 'photos', st.id)); if (d.exists()) photos[st.id] = d.data().data || ''; } catch (e) { /* फोटो सोडा */ }
     }
-    const data = { app:'digischool', v:1, at:new Date().toISOString(), profile:(school && school.profile) || {}, students:list, photos };
+    let lcRecords = [];
+    try {
+      const ls = await getDocs(collection(db, 'schools', me.schoolId, 'lcRecords'));
+      lcRecords = ls.docs.map(d => { const r = d.data();
+        return { id:d.id, studentId:r.studentId || '', name:r.name || '', lang:r.lang || '', lcSerial:r.lcSerial || '',
+          bookNo:r.bookNo || '', generalRegNo:r.generalRegNo || '', leaveDate:r.leaveDate || '', issuedBy:r.issuedBy || '',
+          issuedAt: r.issuedAt && r.issuedAt.toDate ? r.issuedAt.toDate().toISOString() : '' };
+      });
+    } catch (e) { /* LC नोंदी सोडा */ }
+    const data = { app:'digischool', v:1, at:new Date().toISOString(), profile:(school && school.profile) || {}, students:list, photos, lcRecords };
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([JSON.stringify(data)], { type:'application/json' }));
     a.download = 'digischool-backup-' + new Date().toLocaleDateString('en-CA') + '.json';
@@ -2244,26 +2328,61 @@ async function bkRestore(file) {
   try { data = JSON.parse(await file.text()); } catch (e) { return toast(t.bkBad, true); }
   if (!data || data.app !== 'digischool' || !Array.isArray(data.students)) return toast(t.bkBad, true);
   if (!confirm(t.bkQ(data.students.length))) return;
+  const okId = x => typeof x === 'string' && /^[A-Za-z0-9_-]{1,64}$/.test(x);
+  const imgOk = d => typeof d === 'string' && d.length < 900000 && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(d);
+  const clean = st => {
+    const o = {};
+    for (const [k, v] of Object.entries(st)) {
+      if (!/^[A-Za-z][A-Za-z0-9_]{0,40}$/.test(k) || ['id', 'createdAt', 'updatedAt', 'updatedBy'].includes(k)) continue;
+      if (typeof v === 'string') o[k] = v.slice(0, 500);
+      else if (typeof v === 'number' || typeof v === 'boolean') o[k] = v;
+    }
+    return o;
+  };
+  let skipped = 0, profSkipped = false;
   try {
-    let batch = writeBatch(db), n = 0;
-    const flush = async () => { if (n) { await batch.commit(); batch = writeBatch(db); n = 0; } };
+    let batch = writeBatch(db), n = 0, sz = 0;
+    const flush = async () => { if (n) { await batch.commit(); batch = writeBatch(db); n = 0; sz = 0; } };
+    const add = async (ref, val, size) => {   // batch ची मर्यादा: ~10 MB / 500 नोंदी
+      if (n >= 300 || sz + size > 4e6) await flush();
+      batch.set(ref, val, { merge:true }); n++; sz += size;
+    };
     for (const st of data.students) {
-      if (!st || !st.id) continue;
-      const rest = Object.assign({}, st);
-      delete rest.id; delete rest.createdAt; delete rest.updatedAt;
+      if (!st || !okId(st.id)) { skipped++; continue; }
+      const rest = clean(st), size = JSON.stringify(rest).length + 200;
       rest.updatedAt = serverTimestamp(); rest.updatedBy = me.uid;
-      batch.set(doc(db, 'schools', me.schoolId, 'students', st.id), rest, { merge:true }); n++;
-      if (n >= 400) await flush();
+      await add(doc(db, 'schools', me.schoolId, 'students', st.id), rest, size);
     }
     for (const [sid, durl] of Object.entries(data.photos || {})) {
-      if (!durl) continue;
-      batch.set(doc(db, 'schools', me.schoolId, 'photos', sid), { data:durl, updatedAt: serverTimestamp() }, { merge:true }); n++;
-      if (n >= 400) await flush();
+      if (!okId(sid) || !imgOk(durl)) { if (durl) skipped++; continue; }
+      await add(doc(db, 'schools', me.schoolId, 'photos', sid), { data:durl, updatedAt: serverTimestamp() }, durl.length + 200);
+    }
+    for (const r of (data.lcRecords || [])) {
+      if (!r || !okId(r.id)) { skipped++; continue; }
+      const rest = clean(r);
+      const d0 = r.issuedAt ? new Date(r.issuedAt) : null;
+      rest.issuedAt = d0 && !isNaN(d0.getTime()) ? d0 : serverTimestamp();
+      rest.issuedBy = me.uid;
+      await add(doc(db, 'schools', me.schoolId, 'lcRecords', r.id), rest, JSON.stringify(rest).length + 200);
     }
     await flush();
-    if (data.profile && me.role === 'admin') await updateDoc(doc(db, 'schools', me.schoolId), { profile:data.profile });
+    const bp = data.profile;
+    if (bp && typeof bp === 'object' && me.role === 'admin') {
+      const cur = (school && school.profile) || {};
+      if (!cur.udise || !bp.udise || String(cur.udise) === String(bp.udise)) {
+        const np = Object.assign({}, cur);
+        for (const [k, v] of Object.entries(bp)) {
+          if (typeof v !== 'string' || !/^[A-Za-z][A-Za-z0-9_]{0,30}$/.test(k) || k === 'email') continue;
+          if (k === 'logo') { if (safeLogo(v) && v.length < 400000) np.logo = v; }
+          else np[k] = v.slice(0, 300);
+        }
+        await updateDoc(doc(db, 'schools', me.schoolId), { profile:np });
+        school.profile = np;
+      } else profSkipped = true;
+    }
     await loadStudents(true);
-    toast(t.bkOk);
+    toast(t.bkOk + (skipped ? ' | वगळलेल्या: ' + skipped : ''));
+    if (profSkipped) setTimeout(() => toast('फाईल दुसऱ्या शाळेची दिसते (UDISE वेगळा) — शाळेचे प्रोफाईल बदलले नाही.', true), 2600);
   } catch (e) { console.error(e); toast(emsg(e), true); }
 }
 async function loadStudents(force) {
@@ -2277,7 +2396,7 @@ function renderRecent() {
   const rows = Object.values(students)
     .sort((a, b) => (parseInt(b.generalRegNo) || 0) - (parseInt(a.generalRegNo) || 0)).slice(0, 5);
   el.innerHTML = rows.length ? rows.map(s =>
-    '<button class="rrow" type="button" data-id="' + s.id + '"><b>' + esc(nm(s)) + '</b><span>' +
+    '<button class="rrow" type="button" data-id="' + esc(s.id) + '"><b>' + esc(nm(s)) + '</b><span>' +
     esc([s.currentClass || '', s.generalRegNo ? t_().reg + ' ' + s.generalRegNo : ''].filter(Boolean).join(' · ')) +
     '</span></button>').join('') : '<p class="hint">' + esc(t_().none) + '</p>';
 }
@@ -2303,7 +2422,7 @@ function renderStudents() {
     const a = miss(s, LC_REQ).length, c = miss(s, ADM).length;
     const tag = (n, x) => '<span class="tag ' + (n ? 'off' : 'ok') + '">' + x + (n ? ' ⚠' : ' ✓') + '</span>';
     const meta = [s.generalRegNo ? t.reg + ' ' + s.generalRegNo : t.regP, s.pen ? 'PEN ' + s.pen : t.penP, s.currentClass || ''].filter(Boolean).join(' · ');
-    return '<button class="srow" type="button" data-id="' + s.id + '">' +
+    return '<button class="srow" type="button" data-id="' + esc(s.id) + '">' +
       '<span class="c-name"><b>' + esc(nm(s)) + '</b><span class="c-meta">' + esc(meta) + '</span></span>' +
       '<span class="c-reg">' + esc(s.generalRegNo || t.regP) + '</span>' +
       '<span class="c-cls">' + esc(s.currentClass || '—') + '</span>' +
@@ -2408,7 +2527,8 @@ function resetStudents() {
 const fmtAad = x => String(x || '').replace(/(\d{4})(?=\d)/g, '$1 ');
 let curRep = null;
 function boxes(str, n) { return '<span class="boxes">' + Array.from({ length: n }, (_, i) => '<i>' + esc((str || '')[i] || '') + '</i>').join('') + '</span>'; }
-function logoImg(p) { return p.logo ? '<img src="' + p.logo + '" alt="">' : ''; }
+function safeLogo(l) { return typeof l === 'string' && /^data:image\/(png|jpeg|webp|gif);base64,[A-Za-z0-9+\/=]+$/.test(l) ? l : ''; }
+function logoImg(p) { const l = safeLogo(p.logo); return l ? '<img src="' + l + '" alt="">' : ''; }
 const dash = v => esc(v || '');
 const dgToday = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
 const plMr = p => [p && p.taluka ? 'ता. ' + esc(p.taluka) : '', p && p.district ? 'जि. ' + esc(p.district) : ''].filter(Boolean).join(' &nbsp;');
@@ -2635,7 +2755,6 @@ async function openReport(kind) {
   const lc = kind === 'lc';
   if (lc) {
     if (!$('f-lcDate').value) $('f-lcDate').value = todayDmy();
-    if (!$('f-lcSerial').value) $('f-lcSerial').value = nextLc();
   }
   if (!dateFieldsOk()) return;
   const id = await saveStudent({ stay: true });
@@ -2675,7 +2794,7 @@ $('sf-rep-lc').onclick = e => busy(e.target, () => openReport('lc'));
 $('sf-rep-ng').onclick = e => busy(e.target, () => openReport('ng'));
 $('sf-rep-id').onclick = e => busy(e.target, () => openReport('id'));
 $('sf-rep-bf').onclick = e => busy(e.target, () => openReport('bf'));
-$('pv-close').onclick = () => { $('v-print').classList.add('hide'); $('pg-size').textContent = '@page{size:A4 portrait;margin:0}'; };
+$('pv-close').onclick = () => { $('v-print').classList.add('hide'); $('pg-size').textContent = '@page{size:A4 portrait;margin:0}'; const sh = $('pv-sheet'); sh.className = 'sheet'; sh.innerHTML = ''; curRep = null; };
 async function lcNoteIssued(studentId) {
   const s = students[studentId];
   if (!s || !me) return;
@@ -2705,12 +2824,22 @@ function askLcIssued(studentId) {
   setTimeout(() => { if (confirm(t_().lcAskDone)) lcNoteIssued(studentId); }, 250);
 }
 $('pv-print').onclick = e => busy(e.target, async () => {
+  if (curRep && curRep.kind === 'bulk') { window.print(); return; }
   if (curRep && curRep.kind === 'lc' && me.role !== 'admin') return toast('LC प्रिंट फक्त मुख्याध्यापक करू शकतात.', true);
   if (curRep && curRep.kind === 'ng' && me.role !== 'admin') return toast(t_().ngLockToast, true);
   const isLc = !!(curRep && curRep.kind === 'lc');
   if (isLc) {
     const s0 = students[curRep.id];
-    if (!confirm(t_().lcAsk(s0.lcSerial || '—'))) return;
+    if (!confirm(t_().lcAsk(s0.lcSerial || (LANG === 'en' ? 'auto' : 'आपोआप')))) return;
+    if (s0.lcSerial && Object.values(students).some(x => x.id !== s0.id && String(x.lcSerial) === String(s0.lcSerial)))
+      return toast('हा LC क्रमांक दुसऱ्या विद्यार्थ्याला आधीच दिला आहे.', true);
+    try { await ensureLcSerial(curRep.id); }
+    catch (err) {
+      console.error(err);
+      return toast(err && err.code === 'permission-denied' ? 'LC क्रमांकासाठी Firestore Rules मध्ये counters जोडा.' : emsg(err), true);
+    }
+    const pp = (school && school.profile) || {}, s1 = students[curRep.id];
+    $('pv-sheet').innerHTML = LANG === 'en' ? reportLcEn(s1, pp) : reportLcMr(s1, pp);
   }
   window.print();
   if (isLc) {
@@ -2729,6 +2858,125 @@ document.querySelectorAll('.tile[data-go]').forEach(b => { b.onclick = () => {
 }; });
 $('q-adm').onclick = () => { tab('students'); loadStudents().then(() => openForm('adm')).catch(e => toast(emsg(e), true)); };
 $('q-reg').onclick = () => { tab('students'); loadStudents().then(() => openForm('reg')).catch(e => toast(emsg(e), true)); };
+
+/* ---------- एकत्रित LC (bulk) ---------- */
+let bulkSel = new Set();
+function bulkEligible() {
+  return Object.values(students).filter(s => String(s.leaveDate || '').trim())
+    .sort((a, b) => nm(a).localeCompare(nm(b), 'mr'));
+}
+function bulkRender() {
+  const box = $('bk-list'); if (!box) return;
+  const list = bulkEligible();
+  if (!list.length) {
+    box.innerHTML = '<p class="lrempty">शाळा सोडल्याची तारीख नोंद असलेला विद्यार्थी नाही.</p>';
+    $('bk-count').textContent = '0 निवडले'; return;
+  }
+  box.innerHTML = list.map(s => {
+    const on = bulkSel.has(s.id);
+    return '<label class="bkrow"><input type="checkbox" data-id="' + esc(s.id) + '"' + (on ? ' checked' : '') + '>' +
+      '<span class="bkm"><b>' + esc(nm(s)) + '</b><small>' +
+      esc([s.currentClass ? 'इयत्ता ' + s.currentClass : '', fmtD(s.leaveDate), s.lcSerial ? 'LC ' + s.lcSerial : ''].filter(Boolean).join(' · ')) +
+      '</small></span>' + (s.lcIssued ? '<span class="done">आधीच दिला</span>' : '') + '</label>';
+  }).join('');
+  $('bk-count').textContent = bulkSel.size + ' निवडले';
+}
+function openBulk() {
+  if (!students || !Object.keys(students).length) return toast('विद्यार्थी यादी लोड होत आहे — थोड्या वेळाने पुन्हा पहा.', true);
+  bulkSel = new Set();
+  $('bk-all').checked = false;
+  bulkRender();
+  openPanel('v-bulk');
+}
+$('t-bulklc').onclick = openBulk;
+$('bk-close').onclick = closePanel;
+$('bk-cancel').onclick = closePanel;
+$('bk-list').onchange = e => {
+  const c = e.target.closest('input[type=checkbox]'); if (!c) return;
+  if (c.checked) bulkSel.add(c.dataset.id); else bulkSel.delete(c.dataset.id);
+  $('bk-count').textContent = bulkSel.size + ' निवडले';
+};
+$('bk-all').onchange = e => {
+  const on = e.target.checked;
+  bulkSel = on ? new Set(bulkEligible().map(s => s.id)) : new Set();
+  bulkRender();
+};
+async function ensureLcSerials(ids) {   // एकाच transaction मध्ये सलग क्रमांक
+  const cRef = doc(db, 'schools', me.schoolId, 'counters', 'lc');
+  const res = await runTransaction(db, async tx => {
+    const c = await tx.get(cRef);
+    const stored = c.exists() ? (parseInt(c.data().last) || 0) : 0;
+    let last = Math.max(stored, localLcMax());
+    const out = {};
+    for (const id of ids) {
+      const s = students[id]; if (!s) continue;
+      const cur = s.lcSerial ? String(s.lcSerial) : '';
+      if (cur) { out[id] = cur; last = Math.max(last, parseInt(cur) || 0); continue; }
+      last += 1;
+      out[id] = String(last);
+      tx.update(doc(db, 'schools', me.schoolId, 'students', id), { lcSerial: out[id], updatedAt: serverTimestamp(), updatedBy: me.uid });
+    }
+    if (last > stored) tx.set(cRef, { last, updatedAt: serverTimestamp(), updatedBy: me.uid });
+    return out;
+  });
+  for (const [id, v] of Object.entries(res)) if (students[id]) students[id].lcSerial = v;
+  return res;
+}
+async function bulkLcNote(ids) {
+  const b = writeBatch(db); let n = 0;
+  for (const id of ids) {
+    const s = students[id]; if (!s) continue;
+    const rid = 'lc_' + id + '_' + (s.lcSerial || 'na');
+    b.set(doc(db, 'schools', me.schoolId, 'lcRecords', rid), {
+      studentId: id, name: nm(s), lang: LANG, lcSerial: s.lcSerial || '', bookNo: s.bookNo || '',
+      generalRegNo: s.generalRegNo || '', leaveDate: s.leaveDate || '',
+      issuedAt: serverTimestamp(), issuedBy: me.uid
+    }, { merge: true });
+    if (!s.lcIssued) b.update(doc(db, 'schools', me.schoolId, 'students', id), { lcIssued: true });
+    n++;
+  }
+  if (!n) return;
+  await b.commit();
+  ids.forEach(id => { if (students[id]) students[id].lcIssued = true; });
+  renderStudents();
+}
+$('bk-go').onclick = e => busy(e.target, async () => {
+  if (me.role !== 'admin') return toast('LC प्रिंट फक्त मुख्याध्यापक करू शकतात.', true);
+  const ids = [...bulkSel];
+  if (!ids.length) return toast('किमान एक विद्यार्थी निवडा.', true);
+  const okIds = ids.filter(id => !miss(students[id], LCX).length);
+  const bad = ids.length - okIds.length;
+  if (!okIds.length) return toast('निवडलेल्या विद्यार्थ्यांची LC साठीची माहिती अपूर्ण आहे. आधी प्रोफाइल पूर्ण करा.', true);
+  if (!confirm(okIds.length + ' विद्यार्थ्यांच्या LC तयार होतील' + (bad ? ' (' + bad + ' अपूर्ण माहितीमुळे वगळले)' : '') + '.\n\nपुढे जायचं?')) return;
+  try { await ensureLcSerials(okIds); }
+  catch (err) {
+    console.error(err);
+    return toast(err && err.code === 'permission-denied' ? 'LC क्रमांकासाठी Firestore Rules मध्ये counters जोडा.' : emsg(err), true);
+  }
+  const p = (school && school.profile) || {};
+  $('pv-title').textContent = 'एकत्रित LC (' + okIds.length + ')';
+  const sh = $('pv-sheet');
+  sh.className = 'sheetbulk';
+  sh.innerHTML = okIds.map(id => '<div class="sheet' + (LANG === 'en' ? ' lce' : '') + '">' +
+    (LANG === 'en' ? reportLcEn(students[id], p) : reportLcMr(students[id], p)) + '</div>').join('');
+  curRep = { kind: 'bulk', ids: okIds };
+  $('pg-size').textContent = '@page{size:A4 portrait;margin:0}';
+  $('v-print').style.setProperty('--z', Math.min(1, (window.innerWidth - 20) / 794));
+  $('pv-lcnote').classList.add('hide');
+  $('pv-note').classList.add('hide');
+  closePanel();
+  $('v-print').classList.remove('hide');
+  let done = false;
+  const once = async () => {
+    if (done) return; done = true;
+    if (!confirm(okIds.length + ' LC ची नोंद नोंदवहीत करायची?')) return;
+    try { await bulkLcNote(okIds); toast(okIds.length + ' LC ची नोंद झाली.'); }
+    catch (err) { console.error(err); toast(emsg(err), true); }
+  };
+  window.addEventListener('afterprint', once, { once: true });
+  setTimeout(() => { if (!done) once(); }, 5000);
+  window.print();
+});
 
 /* ---------- पॅनेल: App गाईड व संपर्क साधा ---------- */
 const WA_NUM = '917020302223';
@@ -2787,18 +3035,19 @@ function waLink() {
 $('c-send').onclick = () => { window.open(waLink(), '_blank', 'noopener'); };
 
 /* ================= Excel: आयात / एक्सपोर्ट ================= */
-const XL_CDN = 'https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js';
+const XL_SRC = ['./xlsx.full.min.js', 'https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js'];   // आधी स्वतःची फाईल, नसेल तर CDN
 let xlPending = null;
 
 function xlLib() {
   if (window.XLSX) return Promise.resolve(window.XLSX);
-  return new Promise((res, rej) => {
+  const load = src => new Promise((res, rej) => {
     const s = document.createElement('script');
-    s.src = XL_CDN; s.async = true;
+    s.src = src; s.async = true;
     s.onload = () => window.XLSX ? res(window.XLSX) : rej(new Error('xlsx'));
     s.onerror = () => rej(new Error('xlsx'));
     document.head.appendChild(s);
   });
+  return load(XL_SRC[0]).catch(() => load(XL_SRC[1]));
 }
 const xlNorm = v => String(v ?? '').toLowerCase().replace(/[\s\u200b\u00a0.,:;()\[\]{}\-_\/\\'"’‘“”|]+/g, '');
 const xlCols = () => FDEF.map(d => ({ k:d.k, s:d.s, t:d.t, mr:d.l[0], en:d.l[1], o:d.o || null }));
