@@ -324,6 +324,7 @@ th{font-size:var(--fs-13);color:var(--muted);font-weight:700;border-bottom:1px s
 td b{font-weight:600}
 .c-act{text-align:right;white-space:nowrap}
 .c-act .btn{margin:2px 0}
+.c-act .admnote{white-space:normal;max-width:200px;text-align:right}
 @media(max-width:999px){
   #staff-table thead{display:none}
   #staff-table,#staff-table tbody,#staff-table tr,#staff-table td{display:block;width:100%}
@@ -617,6 +618,7 @@ td b{font-weight:600}
 .reggrid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
 @media(max-width:560px){.reggrid{grid-template-columns:1fr}}
 .req{color:#c0392b;font-weight:700}
+.admnote{display:inline-block;font-size:13px;color:var(--muted);padding:6px 2px;line-height:1.35}
 .dvpend{background:#fff;border:1px solid var(--rule);border-left:4px solid var(--saffron);border-radius:12px;padding:12px;margin-bottom:10px;box-shadow:var(--shadow-sm)}
 .dvpend b{display:block;font-size:var(--fs-15);line-height:1.35}
 .dvpend small{display:block;color:var(--muted);font-size:13px;line-height:1.45}
@@ -1985,8 +1987,8 @@ async function loadStaff() {
               ? '<button class="btn sm alt" data-act="wa" data-em="' + esc(u.email) + '" data-mob="' + esc(u.mobile) + '" type="button">' +
                 '<svg width="14" height="14" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</button>'
               : '')
-          : '') +
-          '<button class="btn sm danger" data-act="del" data-id="' + esc(u.id) + '" data-nm="' + esc(u.name || u.email) + '" type="button">काढून टाका</button>' +
+          : '<span class="admnote">Admin खाते — काढता येत नाही</span>') +
+          (staff ? '<button class="btn sm danger" data-act="del" data-id="' + esc(u.id) + '" data-nm="' + esc(u.name || u.email) + '" type="button">काढून टाका</button>' : '') +
           '</td></tr>';
     }).join('');
   } catch (e) { body.innerHTML = ''; toast(emsg(e), true); }
@@ -2072,6 +2074,8 @@ $('s-list').onclick = e => {
       await updateDoc(doc(db, 'users', b.dataset.id), { active: b.dataset.off === '1' });
       loadStaff();
     } else if (b.dataset.act === 'del') {
+      const row = staffCache[b.dataset.id];
+      if (!row || row.role === 'admin') return toast('Admin खाते काढता येत नाही.', true);
       if (!confirm('"' + (b.dataset.nm || '') + '" यांना ॲपमधून काढून टाकायचे?\n\nत्यांचे Login लगेच बंद होईल आणि यादीतून निघून जातील. हे पुन्हा उलट करता येणार नाही.')) return;
       try {
         await deleteDoc(doc(db, 'users', b.dataset.id));
