@@ -493,7 +493,7 @@ td b{font-weight:600}
 }
 
 /* ============ 10. इतर ============ */
-#toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 16px;border-radius:10px;max-width:92%;z-index:60;box-shadow:0 4px 18px rgba(0,0,0,.28);font-size:var(--fs-15)}
+#toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 16px;border-radius:10px;max-width:92%;z-index:80;box-shadow:0 4px 18px rgba(0,0,0,.28);font-size:var(--fs-15)}
 #toast.err{background:var(--stamp)}
 .credit{display:flex;align-items:center;justify-content:center;gap:.5rem;margin:var(--sp-5) auto var(--sp-2);padding:6px 14px;border:1px solid var(--line);border-radius:var(--r-pill);width:max-content;max-width:100%;font-size:var(--fs-13);color:var(--muted);background:#fff}
 .credit b{color:var(--ink)}.credit em{font-style:normal;color:var(--accent);font-weight:600}
@@ -606,6 +606,27 @@ td b{font-weight:600}
 .btn.wa:hover{background:#daf1e5}
 .calt{margin:var(--sp-4) 0 0;padding-top:var(--sp-3);border-top:1px solid var(--line);font-size:var(--fs-13);color:var(--muted);text-align:center}
 .calt a{color:var(--accent);font-weight:600;word-break:break-all}
+/* ============ नोंदणी व मंजुरी ============ */
+.regline{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:var(--sp-4);padding:12px 14px;border:1.5px dashed var(--rule);border-radius:14px;background:#f7fafc}
+.regline span{font-size:var(--fs-14);color:var(--muted);line-height:1.35}
+.regline .btn{flex:none;min-height:42px;padding:0 18px}
+.pendbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:var(--sp-3);padding:10px 12px;border-radius:12px;background:#fff8e6;border:1px solid #f0d9a8;font-size:var(--fs-13);color:#7a5200;line-height:1.35}
+.pendbar span{flex:1 1 100%;min-width:0}
+.pendbar .btn{flex:1 1 auto;min-height:36px;padding:0 10px;font-size:13px;white-space:nowrap}
+.pendbar #b-pend-x{flex:0 0 36px;width:36px;padding:0}
+.reggrid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+@media(max-width:560px){.reggrid{grid-template-columns:1fr}}
+.req{color:#c0392b;font-weight:700}
+.dvpend{background:#fff;border:1px solid var(--rule);border-left:4px solid var(--saffron);border-radius:12px;padding:12px;margin-bottom:10px;box-shadow:var(--shadow-sm)}
+.dvpend b{display:block;font-size:var(--fs-15);line-height:1.35}
+.dvpend small{display:block;color:var(--muted);font-size:13px;line-height:1.45}
+.dvpend .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.msgprev{background:#e8f7ef;border:1px solid #a9dcc1;border-radius:12px;padding:12px;white-space:pre-wrap;font-size:var(--fs-14);line-height:1.55;color:#0b3d26;word-break:break-word;margin:0 0 var(--sp-3)}
+.stepnote{background:#eef2f9;border-radius:12px;padding:10px 12px;font-size:var(--fs-14);color:#2b3f9e;margin:0 0 var(--sp-3);line-height:1.5}
+.okbox{background:#e6f6ec;border:1px solid #a9dcc1;border-radius:12px;padding:12px;margin:0 0 var(--sp-3)}
+.okbox b{display:block;color:#1f6d40;margin-bottom:4px}
+.okbox span{font-size:var(--fs-14);line-height:1.5}
+
 </style>
 </head>
 <body>
@@ -697,7 +718,8 @@ td b{font-weight:600}
         <button type="button" class="eye" data-eye aria-label="पासवर्ड दाखवा">दाखवा</button></div></div>
       <button class="cta" id="b-login" type="button">Login करा</button>
       <div class="center"><button class="link" id="b-forgot" type="button">पासवर्ड विसरलात?</button></div>
-      <p class="hint center" style="margin-top:12px">नवीन शाळा जोडायची आहे? <a href="https://wa.me/917020302223" target="_blank" rel="noopener"><b>WhatsApp वर संपर्क करा</b></a></p>
+      <div class="regline"><span>नवीन शाळा आहे?<br>नोंदणी करून खाते तयार करा.</span><button class="btn" id="b-register" type="button">नोंदणी करा</button></div>
+      <div class="pendbar hide" id="pend-bar"><span id="pend-txt"></span><button class="btn alt" id="b-pend-wa" type="button">विनंती पाठवा</button><button class="btn alt" id="b-pend-x" type="button" aria-label="काढा">✕</button></div>
     </div>
 
     <div class="credit"><svg class="logo" width="22" height="22" aria-hidden="true"><use href="#logo"/></svg><span>संकल्पना व निर्मिती: <b>सोमनाथ गायकवाड</b> <em>(Digischool)</em></span></div>
@@ -790,6 +812,8 @@ td b{font-weight:600}
               <button class="btn" id="dv-go" type="button">शाळा तयार करा</button>
             </div>
             <div id="dv-cred" class="cred hide"></div>
+                        <div class="bar" style="margin-top:16px"><h2>प्रलंबित नोंदणी <span id="dv-pend-n" class="num"></span></h2></div>
+            <div id="dv-pend"></div>
             <div class="bar" style="margin-top:16px"><h2>शाळा यादी</h2></div>
             <div id="dv-list"></div>
           </div>
@@ -1055,6 +1079,78 @@ td b{font-weight:600}
 </div>
 
 <style id="pg-size">@page{size:A4 portrait;margin:0}</style>
+
+<!-- ============ नवीन शाळेची नोंदणी ============ -->
+<div id="v-reg" class="sheetwrap hide" role="dialog" aria-modal="true" aria-labelledby="rg-title">
+  <div class="sheetbox" tabindex="-1">
+    <div class="shead">
+      <h2 id="rg-title">नवीन शाळेची नोंदणी</h2>
+      <button class="sclose" id="rg-close" type="button" aria-label="बंद करा">✕</button>
+    </div>
+    <div class="sbody">
+      <p class="slead">खालील माहिती भरा. नोंदणीनंतर खाते <b>Admin मंजुरीसाठी प्रलंबित</b> राहील; मंजुरी मिळाल्यावर Login तपशील तुमच्या WhatsApp क्रमांकावर पाठवले जातील.</p>
+      <div class="field"><label for="rg-name">शाळेचे नाव <span class="req">*</span></label><input id="rg-name" autocomplete="organization"></div>
+      <div class="field"><label for="rg-udise">UDISE कोड <span class="req">*</span></label><input id="rg-udise" inputmode="numeric" maxlength="11" placeholder="११ अंकी"><p class="hint">शाळेचा ११ अंकी UDISE क्रमांक.</p></div>
+      <div class="field"><label for="rg-email">शाळेचा / मुख्याध्यापकांचा ई-मेल <span class="req">*</span></label><input id="rg-email" type="email" inputmode="email" autocomplete="email"><p class="hint">हाच ई-मेल पुढे Login साठी वापरला जाईल.</p></div>
+      <div class="field"><label for="rg-head">मुख्याध्यापकाचे नाव <span class="req">*</span></label><input id="rg-head" autocomplete="name"></div>
+      <div class="field"><label for="rg-mobile">WhatsApp क्रमांक <span class="req">*</span></label><input id="rg-mobile" type="tel" inputmode="numeric" maxlength="10" placeholder="१० अंकी"><p class="hint">मंजुरीनंतर Login तपशील याच क्रमांकावर पाठवले जातील.</p></div>
+      <div class="reggrid">
+        <div class="field"><label for="rg-taluka">तालुका <span class="req">*</span></label><input id="rg-taluka"></div>
+        <div class="field"><label for="rg-district">जिल्हा <span class="req">*</span></label><input id="rg-district"></div>
+      </div>
+      <p class="hint"><span class="req">*</span> सर्व माहिती आवश्यक आहे.</p>
+      <button class="cta" id="rg-go" type="button">नोंदणी करा</button>
+      <p class="calt">मदत हवी आहे? <a href="https://wa.me/917020302223" target="_blank" rel="noopener">WhatsApp वर संपर्क करा</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- ============ नोंदणी प्रलंबित (मंजुरीची विनंती) ============ -->
+<div id="v-pend" class="sheetwrap hide" role="dialog" aria-modal="true" aria-labelledby="pd-title">
+  <div class="sheetbox" tabindex="-1">
+    <div class="shead">
+      <h2 id="pd-title">नोंदणी झाली</h2>
+      <button class="sclose" id="pd-close" type="button" aria-label="बंद करा">✕</button>
+    </div>
+    <div class="sbody">
+      <div class="okbox"><b>तुमची नोंदणी नोंदवली गेली आहे.</b><span id="pd-who"></span></div>
+      <p class="slead">सदर खाते सध्या <b>निष्क्रिय</b> आहे व <b>Admin Approval</b> साठी प्रलंबित आहे. Approval घेण्यासाठी मेसेज करू का?</p>
+      <div class="msgprev" id="pd-msg"></div>
+      <button class="btn wa" id="pd-send" type="button"><svg width="20" height="20" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp वर विनंती पाठवा</button>
+      <button class="cta alt" id="pd-later" type="button">नंतर पाठवतो</button>
+      <p class="hint">विनंती पाठवल्यावर मंजुरी मिळाल्यास तुमच्या याच WhatsApp क्रमांकावर Login तपशील येतील.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============ प्रलंबित नोंदणी: तपासणी व मंजुरी (फक्त Developer) ============ -->
+<div id="v-act" class="sheetwrap hide" role="dialog" aria-modal="true" aria-labelledby="ac-title">
+  <div class="sheetbox" tabindex="-1">
+    <div class="shead">
+      <h2 id="ac-title">नोंदणी तपासणी व मंजुरी</h2>
+      <button class="sclose" id="ac-close" type="button" aria-label="बंद करा">✕</button>
+    </div>
+    <div class="sbody">
+      <div id="ac-step1">
+        <div id="ac-info"></div>
+        <div class="field"><label for="ac-email">Login ई-मेल</label><input id="ac-email" type="email" autocomplete="off"></div>
+        <div class="field"><label for="ac-head">मुख्याध्यापकाचे नाव</label><input id="ac-head"></div>
+        <div class="field"><label for="ac-pw">तात्पुरता पासवर्ड</label><input id="ac-pw" type="text" autocomplete="off"><p class="hint">"पासवर्ड तयार करा" दाबून नवीन पासवर्ड घ्या, किंवा स्वतः लिहा.</p></div>
+        <div class="actions" style="margin-top:.4rem">
+          <button class="btn alt" id="ac-gen" type="button">पासवर्ड तयार करा</button>
+          <button class="btn" id="ac-go" type="button">खाते सक्रिय करा</button>
+        </div>
+      </div>
+      <div id="ac-step2" class="hide">
+        <div class="okbox"><b>सदर अकाउंट सक्रिय झालेला आहे.</b><span>सदर User ला मेसेज करू का?</span></div>
+        <div class="msgprev" id="ac-msg"></div>
+        <button class="btn wa" id="ac-send" type="button"><svg width="20" height="20" aria-hidden="true"><use href="#i-wa"/></svg>होय, WhatsApp वर पाठवा</button>
+        <button class="cta alt" id="ac-later" type="button">नंतर</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div id="toast" class="hide" role="status" aria-live="polite"></div>
 <div id="instbar" class="instbar hide" role="region" aria-label="ॲप इन्स्टॉल">
   <div class="it"><b>Digischool App इन्स्टॉल करा</b></div>
@@ -1380,7 +1476,7 @@ function enterApp() {
   fillProfile();
   setLang((school.profile && school.profile.docLang) || 'mr');
   if ($('dev-panel')) $('dev-panel').classList.toggle('hide', !isDev());
-  if (isDev()) loadDevSchools();
+  if (isDev()) { loadDevSchools(); loadRegs(); }
   bkLabel();
   tab('dash');
   loadStudents().catch(() => {});
@@ -1569,9 +1665,11 @@ $('dv-list').onclick = async e => {
         us.docs.forEach(d => b2.delete(d.ref));
         await b2.commit();
       }
+      // याच UDISE ची नोंदणीही काढून टाका, नाहीतर पुन्हा नोंदणी करता येणार नाही
+      await deleteDoc(doc(db, 'registrations', ud || id));
       await deleteDoc(doc(db, 'schools', id));
       toast('शाळा डिलीट झाली.');
-      loadDevSchools();
+      loadDevSchools(); loadRegs();
     });
   }
 };
@@ -1617,6 +1715,177 @@ $('dv-go').onclick = e => busy(e.target, async () => {
   dvCred(em, pw, nm2);
   $('dv-name').value = $('dv-udise').value = $('dv-taluka').value = $('dv-dist').value = $('dv-head').value = $('dv-email').value = $('dv-pw').value = '';
   loadDevSchools();
+});
+
+/* ---------- नवीन शाळेची नोंदणी (सार्वजनिक) ---------- */
+const REG_KEY = 'ds_pending_reg';
+const DEV_WA = '917020302223';
+const regText = r => 'नमस्कार,\nDigischool वर नवीन शाळेची नोंदणी केली आहे. कृपया आमच्या Account ला Approval द्यावे ही विनंती.\n\n' +
+  'शाळेचे नाव: ' + r.name + '\nUDISE कोड: ' + r.udise + '\nमुख्याध्यापकाचे नाव: ' + r.head +
+  '\nई-मेल: ' + r.email + '\nWhatsApp: ' + r.mobile + '\nता. ' + r.taluka + '  जि. ' + r.district + '\n\nधन्यवाद!';
+const welcomeText = (r, pw) => 'नमस्कार,\nDigischool परिवारात स्वागत आहे. तुमचे Digischool खाते सक्रिय करण्यात आले आहे.\n\n' +
+  'User Name: ' + r.email + '\nपासवर्ड: ' + pw + '\n\nLogin: https://zpguruji.github.io/digischool\n\nपहिल्या Login ला पासवर्ड बदलून घ्या.\n\nधन्यवाद!\nWeb Developer: Somnath Gaikwad';
+const waOpen = (num, txt) => window.open('https://wa.me/' + String(num).replace(/\D/g, '') + '?text=' + encodeURIComponent(txt), '_blank');
+function pendGet() { try { return JSON.parse(localStorage.getItem(REG_KEY) || 'null'); } catch (e) { return null; } }
+function pendSet(r) { try { r ? localStorage.setItem(REG_KEY, JSON.stringify(r)) : localStorage.removeItem(REG_KEY); } catch (e) {} }
+function pendBar() {
+  const r = pendGet(), bar = $('pend-bar');
+  if (!bar) return;
+  if (!r || !r.name) { bar.classList.add('hide'); return; }
+  $('pend-txt').innerHTML = 'नोंदणी प्रलंबित: <b>' + esc(r.name) + '</b>';
+  bar.classList.remove('hide');
+}
+const REG_IN = ['rg-name','rg-udise','rg-email','rg-head','rg-mobile','rg-taluka','rg-district'];
+$('b-register').onclick = () => openPanel('v-reg');
+$('rg-close').onclick = closePanel;
+$('pd-close').onclick = closePanel;
+$('pd-later').onclick = closePanel;
+$('ac-close').onclick = closePanel;
+$('ac-later').onclick = closePanel;
+$('b-pend-x').onclick = () => { pendSet(null); pendBar(); };
+$('b-pend-wa').onclick = () => { const r = pendGet(); if (r) waOpen(DEV_WA, regText(r)); };
+
+$('rg-go').onclick = e => busy(e.target, async () => {
+  const name = $('rg-name').value.trim(), udise = $('rg-udise').value.replace(/\D/g, '');
+  const email = $('rg-email').value.trim().toLowerCase(), head = $('rg-head').value.trim();
+  const mobile = $('rg-mobile').value.replace(/\D/g, ''), taluka = $('rg-taluka').value.trim(), district = $('rg-district').value.trim();
+  if (!name) return toast('शाळेचे नाव भरा.', true);
+  if (!/^\d{11}$/.test(udise)) return toast('UDISE कोड ११ अंकी भरा.', true);
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return toast('ई-मेल बरोबर भरा.', true);
+  if (!head) return toast('मुख्याध्यापकाचे नाव भरा.', true);
+  if (!/^\d{10}$/.test(mobile)) return toast('WhatsApp क्रमांक १० अंकी भरा.', true);
+  if (!taluka) return toast('तालुका भरा.', true);
+  if (!district) return toast('जिल्हा भरा.', true);
+  const r = { name, udise, email, head, mobile, taluka, district, state: 'महाराष्ट्र' };
+  if (name.length > 120 || head.length > 120 || email.length > 120 || taluka.length > 80 || district.length > 80)
+    return toast('माहिती खूप लांब आहे. थोडक्यात लिहा.', true);
+  let tmo = 0;
+  const to = new Promise((_, rej) => { tmo = setTimeout(() => rej({ code: 'app/timeout' }), 15000); });
+  try {
+    await Promise.race([
+      setDoc(doc(db, 'registrations', udise), { ...r, status: 'pending', createdAt: serverTimestamp() }),
+      to
+    ]);
+    clearTimeout(tmo);
+  } catch (err) {
+    clearTimeout(tmo);
+    console.error(err);
+    if (err && err.code === 'app/timeout')
+      return toast('इंटरनेट तपासा. नोंदणी पाठवता आली नाही, पुन्हा प्रयत्न करा.', true);
+    if (err && err.code === 'permission-denied')
+      return toast('या UDISE साठी विनंती आधीच नोंदलेली आहे — Admin मंजुरीच्या प्रतीक्षेत आहे.', true);
+    return toast('नोंदणी जतन करता आली नाही. इंटरनेट तपासा किंवा WhatsApp वर संपर्क करा.', true);
+  }
+  pendSet(r);
+  pendBar();
+  REG_IN.forEach(id => { $(id).value = ''; });
+  closePanel();
+  $('pd-who').textContent = name + ' · UDISE ' + udise + ' · ' + email;
+  $('pd-msg').textContent = regText(r);
+  $('pd-send').onclick = () => waOpen(DEV_WA, regText(r));
+  openPanel('v-pend');
+});
+
+/* ---------- developer: प्रलंबित नोंदणी व मंजुरी ---------- */
+let regCache = {}, actReg = null;
+async function loadRegs() {
+  const box = $('dv-pend');
+  if (!box || !isDev()) return;
+  box.innerHTML = '<p class="lrempty">…</p>';
+  try {
+    const res = await Promise.all([
+      getDocs(query(collection(db, 'registrations'), where('status', '==', 'pending'))),
+      getDocs(collection(db, 'schools'))
+    ]);
+    const taken = new Set();
+    res[1].docs.forEach(d => {
+      const pf = (d.data() || {}).profile || {};
+      taken.add(d.id); if (pf.udise) taken.add(String(pf.udise));
+    });
+    const rows = res[0].docs.map(d => ({ id: d.id, ...d.data() }))
+      .sort((a, b) => ((b.createdAt && b.createdAt.seconds) || 0) - ((a.createdAt && a.createdAt.seconds) || 0));
+    regCache = {}; rows.forEach(r => { regCache[r.id] = r; });
+    $('dv-pend-n').textContent = rows.length ? '(' + rows.length + ')' : '';
+    if (!rows.length) { box.innerHTML = '<p class="lrempty">कोणतीही प्रलंबित नोंदणी नाही.</p>'; return; }
+    box.innerHTML = rows.map(r => {
+      const dup = taken.has(String(r.udise || ''));
+      return '<div class="dvpend"><b>' + esc(r.name) + '</b>' +
+        '<small>UDISE ' + esc(r.udise) + ' · ता. ' + esc(r.taluka) + ' · जि. ' + esc(r.district) + '</small>' +
+        '<small>' + esc(r.head) + ' · ' + esc(r.email) + '</small>' +
+        '<small>WhatsApp ' + esc(r.mobile) + '</small>' +
+        (dup ? '<small style="color:#b3261e">हा UDISE आधीच नोंदलेला आहे — तपासा.</small>' : '') +
+        '<div class="actions"><button class="btn sm" type="button" data-act="act" data-id="' + esc(r.id) + '">तपासणी व सक्रिय करा</button>' +
+        '<button class="btn sm alt" type="button" data-act="rej" data-id="' + esc(r.id) + '">नाकारा</button></div></div>';
+    }).join('');
+  } catch (e) { console.error(e); box.innerHTML = '<p class="lrempty">' + esc(emsg(e)) + '</p>'; }
+}
+$('dv-pend').onclick = async e => {
+  const b = e.target.closest('button[data-act]');
+  if (!b || !isDev()) return;
+  const r = regCache[b.dataset.id];
+  if (!r) return;
+  if (b.dataset.act === 'rej') {
+    if (!confirm('ही नोंदणी नाकारायची?\n\n' + (r.name || '') + ' · UDISE ' + (r.udise || '') + '\n\nनोंदणी यादीतून काढून टाकली जाईल.')) return;
+    await busy(b, async () => {
+      await deleteDoc(doc(db, 'registrations', r.id));
+      toast('नोंदणी नाकारली.');
+      loadRegs();
+    });
+    return;
+  }
+  actReg = r;
+  $('ac-info').innerHTML = '<p class="stepnote">नोंदणीतील तपशील तपासा. बरोबर असल्यास खाते सक्रिय करा.</p>' +
+    '<div class="dvpend" style="border-left-color:var(--brand)"><b>' + esc(r.name) + '</b>' +
+    '<small>UDISE ' + esc(r.udise) + ' · ता. ' + esc(r.taluka) + ' · जि. ' + esc(r.district) + '</small>' +
+    '<small>' + esc(r.head) + ' · WhatsApp ' + esc(r.mobile) + '</small></div>';
+  $('ac-email').value = r.email || '';
+  $('ac-head').value = r.head || '';
+  $('ac-pw').value = genPw();
+  $('ac-step1').classList.remove('hide'); $('ac-step2').classList.add('hide');
+  openPanel('v-act');
+};
+$('ac-gen').onclick = () => { $('ac-pw').value = genPw(); };
+$('ac-go').onclick = e => busy(e.target, async () => {
+  const r = actReg; if (!r) return;
+  const em = $('ac-email').value.trim().toLowerCase(), hd = $('ac-head').value.trim(), pw = $('ac-pw').value;
+  const ud = String(r.udise || '').replace(/\D/g, '');
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) return toast('ई-मेल बरोबर भरा.', true);
+  if (!hd) return toast('मुख्याध्यापकाचे नाव भरा.', true);
+  if (!pwOk(pw)) return toast(PWMSG, true);
+  if (!/^\d{11}$/.test(ud)) return toast('या नोंदणीतील UDISE बरोबर नाही.', true);
+  const dup = await getDoc(doc(db, 'schools', ud));
+  if (dup.exists()) return toast('हा UDISE आधीच नोंदलेला आहे: ' + (((dup.data() || {}).profile || {}).name || '—'), true);
+  let uid = '';
+  const sec = initializeApp(firebaseConfig, 'ap' + Date.now());
+  try {
+    const sAuth = getAuth(sec);
+    const cred = await createUserWithEmailAndPassword(sAuth, em, pw);
+    uid = cred.user.uid;
+    await signOut(sAuth);
+  } catch (err) {
+    await deleteApp(sec);
+    return toast(err && err.code === 'auth/email-already-in-use' ? 'हा ई-मेल आधीच वापरात आहे.' : emsg(err), true);
+  }
+  await deleteApp(sec);
+  const bt = writeBatch(db);
+  bt.set(doc(db, 'schools', ud), {
+    profile: { name: r.name, udise: ud, taluka: r.taluka || '', district: r.district || '',
+      state: r.state || 'महाराष्ट्र', head: hd, email: em, phone: r.mobile || '', docLang: 'mr' },
+    adminUid: uid, active: true, createdAt: serverTimestamp(), createdBy: me.uid, regId: r.id
+  });
+  bt.set(doc(db, 'users', uid), {
+    schoolId: ud, role: 'admin', name: hd, email: em, mobile: r.mobile || '', active: true,
+    mustChangePassword: true, createdAt: serverTimestamp()
+  });
+  bt.update(doc(db, 'registrations', r.id), { status: 'active', uid: uid, schoolId: ud, approvedAt: serverTimestamp(), approvedBy: me.uid });
+  try { await bt.commit(); }
+  catch (err) { console.error(err); return toast('खाते तयार झाले पण शाळा जोडता आली नाही: ' + emsg(err), true); }
+  const msg = welcomeText({ email: em, head: hd }, pw);
+  $('ac-msg').textContent = msg;
+  $('ac-send').onclick = () => waOpen('91' + String(r.mobile || '').replace(/\D/g, ''), msg);
+  $('ac-step1').classList.add('hide'); $('ac-step2').classList.remove('hide');
+  toast('खाते सक्रिय झाले.');
+  loadRegs(); loadDevSchools();
 });
 
 /* ---------- staff (admin) ---------- */
@@ -3647,6 +3916,7 @@ $('xl-close').onclick = () => { xlPending = null; closePanel(); };
 
 
 setLang('mr');
+pendBar();
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 
