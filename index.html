@@ -796,7 +796,8 @@ td b{font-weight:600}
             <button class="btn alt" id="q-reg" type="button"></button>
           </div>
           <div class="panel hide" id="dev-panel">
-            <div class="bar"><h2>शाळा जोडा</h2></div>
+            <div class="bar"><h2>शाळा जोडा</h2><button class="btn sm alt" id="dv-add-t" type="button" aria-expanded="false" aria-controls="dv-add-wrap">उघडा ▾</button></div>
+            <div id="dv-add-wrap" class="hide">
             <p class="hint">शाळा आणि मुख्याध्यापकाचं खातं एकाच वेळी तयार होईल. पहिल्या लॉगिनला ते स्वतःचा पासवर्ड ठरवतील.</p>
             <div class="grid">
               <div><label for="dv-name">शाळेचे नाव</label><input id="dv-name"></div>
@@ -812,6 +813,7 @@ td b{font-weight:600}
               <button class="btn" id="dv-go" type="button">शाळा तयार करा</button>
             </div>
             <div id="dv-cred" class="cred hide"></div>
+            </div>
                         <div class="bar" style="margin-top:16px"><h2>प्रलंबित नोंदणी <span id="dv-pend-n" class="num"></span></h2></div>
             <div id="dv-pend"></div>
             <div class="bar" style="margin-top:16px"><h2>शाळा यादी</h2></div>
@@ -1590,6 +1592,18 @@ $('b-profile').onclick = e => busy(e.target, async () => {
 
 /* ---------- developer: शाळा तयार करणे ---------- */
 const isDev = () => !!(me && DEV_UIDS.includes(me.uid));
+// "शाळा जोडा" फॉर्म — आठवण ठेवून उघडा/बंद
+const DVADD_KEY = 'ds_dev_add_open';
+function dvAddSet(open) {
+  const w = $('dv-add-wrap'), b = $('dv-add-t');
+  if (!w || !b) return;
+  w.classList.toggle('hide', !open);
+  b.setAttribute('aria-expanded', String(!!open));
+  b.textContent = open ? 'लपवा ▴' : 'उघडा ▾';
+  try { localStorage.setItem(DVADD_KEY, open ? '1' : '0'); } catch (e) {}
+}
+$('dv-add-t').onclick = () => dvAddSet($('dv-add-wrap').classList.contains('hide'));
+try { dvAddSet(localStorage.getItem(DVADD_KEY) === '1'); } catch (e) { dvAddSet(false); }
 function dvCred(em, pw, nm2) {
   const box = $('dv-cred');
   box.innerHTML = 'शाळा तयार झाली. हे मुख्याध्यापकांना कळवा:<br><b>शाळा:</b> ' + esc(nm2) +
@@ -1712,6 +1726,7 @@ $('dv-go').onclick = e => busy(e.target, async () => {
       mustChangePassword: true, createdAt: serverTimestamp()
     });
   } catch (err) { console.error(err); return toast('खातं तयार झालं पण शाळा जोडता आली नाही: ' + emsg(err), true); }
+  dvAddSet(true);
   dvCred(em, pw, nm2);
   $('dv-name').value = $('dv-udise').value = $('dv-taluka').value = $('dv-dist').value = $('dv-head').value = $('dv-email').value = $('dv-pw').value = '';
   loadDevSchools();
