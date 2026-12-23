@@ -2910,7 +2910,8 @@ async function ensureLcSerial(id) {   // प्रिंटच्या वे�
 function markMissing(keys) {
   document.querySelectorAll('#sf-secs .ferr').forEach(e => e.remove());
   document.querySelectorAll('#sf-secs .bad').forEach(e => e.classList.remove('bad'));
-  keys.forEach(k => {
+  /* एकच रकाना दोन्ही यादीत (LC + प्रवेश) असेल तर तो दोनदा येऊ नये */
+  [...new Set(keys)].forEach(k => {
     const el = $('f-' + k); if (!el) return;
     const wrap = el.closest('div'); if (!wrap) return;
     wrap.classList.add('bad');
