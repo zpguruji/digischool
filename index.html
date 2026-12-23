@@ -2741,7 +2741,17 @@ const FDEF = [
 const SEC_IDS = ['id', 'stu', 'sch', 'lc', 'par'];
 const LC_REQ = ['generalRegNo','surname','firstName','fatherName','motherName','dob','birthPlace','birthDistrict','religion','caste','motherTongue','admissionDate','admClass'];
 const LCX = LC_REQ.concat(['currentClass','leaveDate','leaveReason']);
+/* LC दस्तऐवजात जी माहिती छापली जाते ती सगळी भरली की "LC ✓".
+   छपाई/नोंद ही नंतरची गोष्ट - ती या अटीत नाही (नोंदवही व "दिलेले LC" वेगळे मोजतात).
+   (शेरा रिकामा चालतो, कारण रिकाम्या जागी "खाडाखोड नाही" छापले जाते.) */
+const LCF = LCX.concat(['bookNo','lcSerial','lcDate']);
+const lcDone = s => !miss(s, LCF).length;
 const ADM = ['address','mobile','fatherEdu','motherEdu'];
+/* प्रवेशासाठी लागणारी माहिती. जनरल रजि. नंबर इथे नाही - तो रजिस्टरात नोंद झाल्यावर येतो.
+   आई-वडिलांचे शिक्षणही इथे नाही (कमी महत्त्वाचे). हे सगळं भरलं तेव्हाच "प्रवेश ✓". */
+const ADMF = ['surname','firstName','fatherName','motherName','dob','birthPlace','birthDistrict','religion',
+  'caste','motherTongue','admissionDate','admClass','address','mobile','currentClass','academicYear'];
+const admDone = s => !miss(s, ADMF).length;
 const miss = (s, keys) => keys.filter(k => !String(s[k] ?? '').trim());
 const nm = s => [s.firstName, s.fatherName, s.surname].filter(Boolean).join(' ');
 const fmtD = iso => iso ? iso.split('-').reverse().join('-') : '';
@@ -2928,7 +2938,7 @@ function openForm(mode, id, prefill) {
   $('sf-danger').classList.toggle('hide', !(id && me.role === 'admin'));
   const m = [], bad = [];
   if (id) {
-    const a = miss(s, LC_REQ), c = miss(s, ADM);
+    const a = miss(s, LCF), c = miss(s, ADMF);
     if (a.length) { m.push('<b>' + esc(t.mLc) + '</b> ' + a.map(k => esc(FL[k])).join(', ')); bad.push(...a); }
     if (c.length) { m.push('<b>' + esc(t.mAdm) + '</b> ' + c.map(k => esc(FL[k])).join(', ')); bad.push(...c); }
   }
@@ -3108,7 +3118,7 @@ function renderRecent() {
 function renderStudents() {
   const t = t_(), all = liveStudents();
   $('d-stu').textContent = all.length; $('d-lc').textContent = all.filter(s => s.lcIssued).length;
-  $('d-reg').textContent = all.filter(s => !s.generalRegNo).length; $('d-inc').textContent = all.filter(s => miss(s, LC_REQ).length).length;
+  $('d-reg').textContent = all.filter(s => !s.generalRegNo).length; $('d-inc').textContent = all.filter(s => !lcDone(s)).length;
   if ($('d-left')) $('d-left').textContent = all.filter(s => String(s.leaveDate || '').trim()).length;
   const cls = [...new Set(all.map(s => s.currentClass).filter(Boolean))];
   const sel = $('st-class'), cur = sel.value;
@@ -3119,15 +3129,15 @@ function renderStudents() {
     if (q && !(nm(s) + ' ' + (s.pen || '') + ' ' + (s.generalRegNo || '')).toLowerCase().includes(q)) return false;
     if (sel.value && s.currentClass !== sel.value) return false;
     if (stFilter === 'reg') return !s.generalRegNo;
-    if (stFilter === 'lc') return miss(s, LC_REQ).length > 0;
-    if (stFilter === 'adm') return miss(s, ADM).length > 0;
+    if (stFilter === 'lc') return !lcDone(s);
+    if (stFilter === 'adm') return !admDone(s);
     if (stFilter === 'left') return !!String(s.leaveDate || '').trim();
     if (stFilter === 'aad') return !String(s.aadhaar || '').trim();
     return true;
   }).sort((a, b) => (parseInt(a.generalRegNo) || 1e9) - (parseInt(b.generalRegNo) || 1e9));
   $('st-count').textContent = '(' + rows.length + ' / ' + all.length + ')';
   $('st-rows').innerHTML = rows.length ? rows.map(s => {
-    const a = miss(s, LC_REQ).length, c = miss(s, ADM).length;
+    const a = lcDone(s) ? 0 : 1, c = admDone(s) ? 0 : 1;
     const tag = (n, x) => '<span class="tag ' + (n ? 'off' : 'ok') + '">' + x + (n ? ' ⚠' : ' ✓') + '</span>';
     const meta = [s.generalRegNo ? t.reg + ' ' + s.generalRegNo : t.regP, s.pen ? 'PEN ' + s.pen : t.penP, s.currentClass || ''].filter(Boolean).join(' · ');
     return '<button class="srow" type="button" data-id="' + esc(s.id) + '">' +
