@@ -28,7 +28,7 @@
   --num:'Outfit',var(--body);
   --serif:'Tiro Devanagari Marathi','Noto Serif Devanagari',serif;
   /* अक्षर आकार */
-  --fs-13:13px; --fs-15:15px; --fs-16:16px; --fs-20:20px; --fs-24:24px; --fs-32:32px;
+  --fs-12:12px; --fs-13:13px; --fs-14:14px; --fs-15:15px; --fs-16:16px; --fs-20:20px; --fs-24:24px; --fs-32:32px;
   /* radius */
   --r-in:10px; --r-card:16px; --r-pill:999px;
   /* अंतर */
@@ -260,6 +260,8 @@ main{max-width:100%;padding:var(--sp-4) var(--sp-4) calc(92px + env(safe-area-in
 .tile.t4 .ic{background:#fdeeec;color:var(--stamp)}
 .tile.t5 .ic{background:#e8f7ef;color:#0b7a4b}
 .tile.t6 .ic{background:#eaeefb;color:var(--brand)}
+.tile.t7 .ic{background:#f3ecfe;color:#6d28d9}
+.tile.t8 .ic{background:#fde9f1;color:#a81f56}
 .tile b{display:block;font-family:var(--num);font-size:19px;font-weight:600;line-height:1.15}
 .tile span{color:var(--muted);font-size:11.5px;line-height:1.25}
 .tile.link b{font-family:var(--body);font-size:13px;font-weight:700;line-height:1.2;color:var(--ink)}
@@ -322,18 +324,35 @@ table{width:100%;border-collapse:collapse;font-size:var(--fs-15)}
 th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
 th{font-size:var(--fs-13);color:var(--muted);font-weight:700;border-bottom:1px solid var(--rule)}
 td b{font-weight:600}
-.c-act{text-align:right;white-space:nowrap}
-.c-act .btn{margin:2px 0}
-.c-act .admnote{white-space:normal;max-width:200px;text-align:right}
+#staff-table th:last-child{text-align:right}
+@media(min-width:1000px){
+  #staff-table{table-layout:fixed}
+  #staff-table th:nth-child(1){width:18%}
+  #staff-table th:nth-child(2){width:20%}
+  #staff-table th:nth-child(3){width:12%}
+  #staff-table th:nth-child(4){width:9%}
+  #staff-table th:nth-child(5){width:12%}
+  #staff-table th:nth-child(6){width:29%}
+}
+#staff-table td:nth-child(2){overflow-wrap:anywhere}
+.c-act{text-align:right}
+.c-act .acts{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;max-width:330px;margin-left:auto}
+.c-act .acts .btn{margin:0}
+.c-act .admnote{white-space:normal;max-width:180px;text-align:right;display:inline-block;padding:4px 0}
 @media(max-width:999px){
   #staff-table thead{display:none}
   #staff-table,#staff-table tbody,#staff-table tr,#staff-table td{display:block;width:100%}
-  #staff-table tr{background:#f9fbfd;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:10px}
-  #staff-table td{border:0;padding:3px 0;display:flex;justify-content:space-between;gap:var(--sp-3);align-items:center}
-  #staff-table td::before{content:attr(data-l);color:var(--muted);font-size:var(--fs-13);font-weight:600;flex:none}
-  #staff-table td.c-act{display:flex;flex-wrap:wrap;justify-content:stretch;gap:8px;margin-top:8px}
+  #staff-table tr{background:#f9fbfd;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+  #staff-table td{border:0;padding:0;display:flex;justify-content:space-between;gap:var(--sp-3);align-items:center;min-height:26px;line-height:1.45;min-width:0}
+  #staff-table td+td{margin-top:3px}
+  #staff-table td::before{content:attr(data-l);color:var(--muted);font-size:var(--fs-13);font-weight:600;flex:none;padding-right:10px}
+  #staff-table td>b,#staff-table td>span{min-width:0}
+  #staff-table td.c-act{display:block;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
   #staff-table td.c-act::before{display:none}
-  #staff-table td.c-act .btn{flex:1;min-width:130px}
+  #staff-table td.c-act .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:none;margin:0}
+  #staff-table td.c-act .acts .btn{width:100%;min-width:0;justify-content:center;padding:0 8px;font-size:13.5px;min-height:42px}
+  #staff-table td.c-act .acts .btn.wide{grid-column:1/-1}
+  #staff-table td.c-act .acts .admnote{grid-column:1/-1;max-width:none;text-align:left;padding:2px 0}
 }
 
 /* ============ 9. छपाई (LC / प्रवेश अर्ज) ============ */
@@ -629,6 +648,61 @@ td b{font-weight:600}
 .okbox b{display:block;color:#1f6d40;margin-bottom:4px}
 .okbox span{font-size:var(--fs-14);line-height:1.5}
 
+/* ============ 12. ऑफलाइन / सिंक ============ */
+#netbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(72px + env(safe-area-inset-bottom));z-index:60;
+  display:flex;align-items:center;gap:8px;background:rgba(28,43,69,.94);color:#fff;border-radius:var(--r-pill);
+  padding:7px 14px;font-size:var(--fs-12);font-weight:600;box-shadow:0 4px 14px rgba(18,28,61,.28);
+  max-width:90vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#netbar .dot{width:8px;height:8px;border-radius:50%;background:var(--saffron);flex:none}
+#netbar.ok{background:#1f6d40}
+#netbar.ok .dot{background:#8ef0b8}
+body.offline #toast{bottom:calc(122px + env(safe-area-inset-bottom))}
+@media(min-width:1000px){#netbar{bottom:22px}}
+
+/* ============ 13. इयत्ता वाढ / डस्टबिन / एकत्र छपाई ============ */
+.prsum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 var(--sp-3)}
+@media(max-width:430px){.prsum{grid-template-columns:1fr}}
+.prbig{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-align:center;box-shadow:var(--shadow-sm)}
+.prbig b{display:block;font-family:var(--num);font-size:24px;line-height:1.1;color:var(--ink)}
+.prbig span{display:block;font-size:12px;color:var(--muted);line-height:1.3;margin-top:2px}
+.prbig.warn2 b{color:var(--stamp)}
+.prbox{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:0 0 var(--sp-3)}
+.prline{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 12px;border-bottom:1px solid var(--line);font-size:var(--fs-14)}
+.prline:last-child{border-bottom:0}
+.prline i{font-style:normal;color:var(--muted)}
+.prline b{font-family:var(--num);font-size:var(--fs-15)}
+.prsec{margin:var(--sp-3) 0 0}
+.prsec h3{font-size:var(--fs-14);margin:0 0 4px}
+.prsec .hint{margin:0 0 8px;line-height:1.5}
+.binrow{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.binm{flex:1;min-width:0}
+.binm b{display:block;font-size:var(--fs-15);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.binm small{display:block;color:var(--muted);font-size:var(--fs-12);line-height:1.4}
+.bina{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;flex:none}
+@media(max-width:470px){.binrow{flex-wrap:wrap}.bina{width:100%}.bina .btn{flex:1}}
+.bpkind{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 var(--sp-3)}
+.bpkind button{min-height:52px;border:1.5px solid var(--rule);background:#fff;border-radius:12px;font-weight:700;font-size:var(--fs-15);color:var(--ink);cursor:pointer}
+.bpkind button.on{border-color:var(--accent);background:#e8f4f8;box-shadow:inset 0 0 0 1px var(--accent)}
+.bpprog{margin:var(--sp-3) 0 0}
+.bpprog .pt{font-size:var(--fs-13);color:var(--muted);font-weight:600;margin-bottom:6px}
+.bpprog .pb{height:8px;border-radius:99px;background:#e6ecf4;overflow:hidden}
+.bpprog .pb span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--teal));transition:width .2s ease}
+#bp-stop{margin-top:10px}
+
+/* ============ 14. बटणांची एकजिनसी रचना (छोटा सुधारणा) ============ */
+.btn{border:1px solid transparent;padding:0 18px;gap:8px}
+.btn.sm{padding:0 13px;gap:6px}
+.btn svg{flex:none}
+.btn.primary{background:var(--ink);color:#fff}
+.btn.primary:hover{background:#243a5c}
+.btn.alt{border-color:#dbe3ee}
+.actions{gap:8px}
+.actions .btn{min-height:44px}
+.xlacts{gap:8px}
+.xlrow{gap:8px}
+.savebar{gap:8px}
+#sf-reports .actions{gap:8px}
+
 </style>
 </head>
 <body>
@@ -653,6 +727,8 @@ td b{font-weight:600}
 <symbol id="i-like" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21V10l4.6-7.2a1.9 1.9 0 0 1 3.2 1.9L13.5 9h4.9a2.5 2.5 0 0 1 2.4 3.1l-1.6 6.6A2.5 2.5 0 0 1 16.8 21H7z"/><rect x="2" y="10" width="4" height="11" rx="1.6"/></symbol>
 <symbol id="i-bulb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 18h5"/><path d="M10.5 21h3"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.5.4.9 1 .9 1.6v.6h5.4v-.6c0-.6.4-1.2.9-1.6A6 6 0 0 0 12 3z"/></symbol>
 <symbol id="i-help" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.7 9.3a2.4 2.4 0 1 1 3.5 2.2c-.7.4-1.2 1-1.2 1.8v.3"/><circle cx="12" cy="17.2" r=".9"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V6"/><path d="M6 12l6-6 6 6"/><path d="M4 4h16"/></symbol>
+<symbol id="i-bin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M9.5 7V4.8h5V7"/><path d="M6.5 7l1 12.2h9l1-12.2"/><path d="M10.2 10.8v5.4M13.8 10.8v5.4"/></symbol>
 </svg>
 
 <div id="splash">
@@ -789,6 +865,9 @@ td b{font-weight:600}
             <button class="tile t4" data-go="lc" type="button"><span class="ic"><svg aria-hidden="true"><use href="#i-inc"/></svg></span><b id="d-inc">0</b><span id="d-l-inc"></span></button>
             <button class="tile t2" id="t-left" type="button"><span class="ic"><svg aria-hidden="true"><use href="#i-reg"/></svg></span><b id="d-left">0</b><span>शाळा सोडलेले</span></button>
             <button class="tile t3 link" id="t-bulklc" type="button"><span class="ic"><svg aria-hidden="true"><use href="#i-lc"/></svg></span><b>एकत्रित LC</b><span>एकत्र प्रिंट</span></button>
+            <button class="tile t5 link" id="t-bprint" type="button"><span class="ic"><svg aria-hidden="true"><use href="#i-reg"/></svg></span><b>एकत्र छपाई</b><span>बोनाफाईड · ओळखपत्र</span></button>
+            <button class="tile t7 link hide" id="t-promo" type="button"><span class="ic"><svg aria-hidden="true"><use href="#i-up"/></svg></span><b>इयत्ता वाढ</b><span>पुढील वर्गात</span></button>
+            <button class="tile t8 link hide" id="t-bin" type="button"><span class="ic"><svg aria-hidden="true"><use href="#i-bin"/></svg></span><b>डस्टबिन</b><span id="t-bin-n">रिकामे</span></button>
             <button class="tile t6 link" id="t-backup" type="button"><span class="ic"><svg aria-hidden="true"><use href="#i-sch"/></svg></span><b id="d-bk">—</b><span>शेवटचा बॅकअप</span></button>
             <button class="tile t5 link" id="t-contact" type="button"><span class="ic"><svg aria-hidden="true"><use href="#i-chat"/></svg></span><b>संपर्क</b><span>WhatsApp</span></button>
             <button class="tile t6 link" id="t-guide" type="button"><span class="ic"><svg aria-hidden="true"><use href="#i-guide"/></svg></span><b>गाईड</b><span>पायऱ्या</span></button>
@@ -887,6 +966,14 @@ td b{font-weight:600}
             <input type="file" id="xl-file" accept=".xlsx,.xls,.csv" class="hide" aria-hidden="true" tabindex="-1">
             <input type="file" id="bk-file" accept=".json,application/json" class="hide" aria-hidden="true" tabindex="-1">
           </div>
+          <div class="panel hide" id="st-admin">
+            <div class="bar"><h2>इयत्ता व व्यवस्थापन</h2></div>
+            <p class="hint">वर्षाअंती सर्वांची इयत्ता एकाच वेळी वाढवा. हटवलेले विद्यार्थी डस्टबिनमध्ये राहतात व तिथून परत आणता येतात.</p>
+            <div class="actions" style="margin-top:12px">
+              <button class="btn" id="st-promo" type="button">इयत्ता वाढ</button>
+              <button class="btn alt" id="st-bin" type="button">डस्टबिन <span id="st-bin-n" class="num"></span></button>
+            </div>
+          </div>
           <div id="st-form" class="hide">
             <div class="panel">
               <div class="bar sf-bar"><h2 id="sf-title"></h2>
@@ -915,7 +1002,7 @@ td b{font-weight:600}
             </div>
             <div class="panel" id="sf-danger">
               <h3>धोकादायक</h3>
-              <p class="hint">विद्यार्थी हटवल्यास त्याची सर्व माहिती व फोटो कायमचे जाते.</p>
+              <p class="hint">विद्यार्थी हटवल्यास तो यादीतून, शोधातून व अहवालांतून निघून जाईल — मात्र माहिती व फोटो डस्टबिनमध्ये सुरक्षित राहतात आणि तिथून परत आणता येतात. कायमचे डिलीट फक्त डस्टबिनमधून होते.</p>
               <button class="btn danger" id="sf-del" type="button">विद्यार्थी हटवा</button>
             </div>
           </div>
@@ -939,6 +1026,15 @@ td b{font-weight:600}
               <div><label for="pf-medium">माध्यम</label><input id="pf-medium" value="मराठी"></div>
               <div><label for="pf-rte">RTE मान्यता क्र.</label><input id="pf-rte"></div>
               <div><label for="pf-recog">शाळा मान्यता क्र.</label><input id="pf-recog"></div>
+              <div><label for="pf-final">अंतिम इयत्ता</label>
+                <select id="pf-final">
+                  <option value="4">४ थी</option>
+                  <option value="7">७ वी</option>
+                  <option value="8">८ वी</option>
+                  <option value="10">१० वी</option>
+                  <option value="12">१२ वी</option>
+                </select>
+                <p class="hint" id="pf-final-note"></p></div>
               <div class="full"><label for="pf-lang">कागदपत्रांची भाषा / Document language</label>
                 <select id="pf-lang"><option value="mr">मराठी</option><option value="en">English</option></select></div>
             </div>
@@ -1077,6 +1173,70 @@ td b{font-weight:600}
       <div class="xlacts">
         <button class="btn alt" id="bk-cancel" type="button">रद्द करा</button>
         <button class="btn primary" id="bk-go" type="button">निवडलेल्या LC तयार करा</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="netbar" class="hide" role="status" aria-live="polite"><span class="dot"></span><span id="netbar-t"></span></div>
+
+<!-- ============ इयत्ता वाढ ============ -->
+<div id="v-promo" class="sheetwrap hide" role="dialog" aria-modal="true" aria-labelledby="pr-title">
+  <div class="sheetbox" tabindex="-1">
+    <div class="shead">
+      <h2 id="pr-title">इयत्ता वाढ</h2>
+      <button class="sclose" id="pr-close" type="button" aria-label="बंद करा">✕</button>
+    </div>
+    <div class="sbody">
+      <p class="slead">सर्व विद्यार्थ्यांची सध्याची इयत्ता पुढील इयत्तेत बदलेल. आधी खालील आढावा पहा.</p>
+      <div id="pr-body"></div>
+      <div class="xlacts">
+        <button class="btn alt" id="pr-cancel" type="button">रद्द करा</button>
+        <button class="btn primary" id="pr-go" type="button">इयत्ता वाढ करा</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ डस्टबिन ============ -->
+<div id="v-bin" class="sheetwrap hide" role="dialog" aria-modal="true" aria-labelledby="bin-title">
+  <div class="sheetbox" tabindex="-1">
+    <div class="shead">
+      <h2 id="bin-title">डस्टबिन</h2>
+      <button class="sclose" id="bin-close" type="button" aria-label="बंद करा">✕</button>
+    </div>
+    <div class="sbody">
+      <p class="slead">हटवलेले विद्यार्थी. येथून परत आणता येतात. कायमचे डिलीट फक्त याच ठिकाणाहून होते.</p>
+      <div id="bin-list"></div>
+      <div class="actions" style="margin-top:14px"><button class="btn alt" id="bin-cancel" type="button">बंद करा</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ एकत्र छपाई ============ -->
+<div id="v-bprint" class="sheetwrap hide" role="dialog" aria-modal="true" aria-labelledby="bp-title">
+  <div class="sheetbox" tabindex="-1">
+    <div class="shead">
+      <h2 id="bp-title">एकत्र छपाई</h2>
+      <button class="sclose" id="bp-close" type="button" aria-label="बंद करा">✕</button>
+    </div>
+    <div class="sbody">
+      <p class="slead">एका वर्गातील सर्व विद्यार्थ्यांचे कागदपत्र एकाच वेळी छापा. प्रत्येक विद्यार्थी एका पानावर येईल.</p>
+      <div class="bpkind" id="bp-kind">
+        <button type="button" data-k="bf" class="on">बोनाफाईड</button>
+        <button type="button" data-k="id">ओळखपत्र</button>
+      </div>
+      <label for="bp-class">वर्ग</label>
+      <select id="bp-class"></select>
+      <p class="hint" id="bp-n"></p>
+      <div class="bpprog hide" id="bp-prog">
+        <div class="pt" id="bp-prog-t"></div>
+        <div class="pb"><span id="bp-bar"></span></div>
+        <button class="btn sm alt" id="bp-stop" type="button">थांबवा</button>
+      </div>
+      <div class="xlacts">
+        <button class="btn alt" id="bp-cancel" type="button">रद्द करा</button>
+        <button class="btn primary" id="bp-go" type="button">छपाई तयार करा</button>
       </div>
     </div>
   </div>
@@ -1289,8 +1449,9 @@ import { initializeApp, deleteApp } from "https://www.gstatic.com/firebasejs/13.
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword,
   signOut, updatePassword, updateEmail, verifyBeforeUpdateEmail, sendPasswordResetEmail, reauthenticateWithCredential, EmailAuthProvider
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager, doc, getDoc, setDoc,
-  updateDoc, deleteDoc, writeBatch, runTransaction, collection, query, where, getDocs, serverTimestamp
+import { initializeFirestore, getFirestore, persistentLocalCache, persistentMultipleTabManager, doc, getDoc,
+  setDoc as rawSetDoc, updateDoc as rawUpdateDoc, deleteDoc as rawDeleteDoc, writeBatch as rawWriteBatch, runTransaction as rawRunTransaction,
+  collection, query, where, getDocs, serverTimestamp, waitForPendingWrites
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -1305,9 +1466,73 @@ const firebaseConfig = {
 const DEV_UIDS = ['mgizQpLoKkPSu8WoEybTBsz2oPP2', 'cNmV8CDWEYWO6uzsv4coqaP5EJH3'];   // फक्त ही खाती शाळा तयार करू शकतात
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
-const db = initializeFirestore(app, {
-  localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() })
-});
+/* ऑफलाइन: Firestore ची स्थायी स्थानिक cache — इंटरनेट नसतानाही डेटा वाचता येतो
+   आणि बदल साठवून ठेवून जोडणी आल्यावर आपोआप पाठवले जातात. */
+let db;
+try {
+  db = initializeFirestore(app, {
+    localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() })
+  });
+} catch (e) {
+  console.warn('persistent cache उपलब्ध नाही', e);
+  db = getFirestore(app);           // जुना ब्राउझर / खाजगी मोड
+}
+
+/* ---------- ऑफलाइन / सिंक स्थिती ---------- */
+let pendW = 0, netOK = navigator.onLine !== false, netShown = false, syncFlashT, slowT;
+function netPill(txt, kind) {
+  const el = $('netbar'); if (!el) return;
+  el.className = kind || '';
+  const t = $('netbar-t'); if (t) t.textContent = txt;
+  document.body.classList.add('offline');
+  clearTimeout(syncFlashT);
+  if (kind === 'ok') syncFlashT = setTimeout(() => { el.classList.add('hide'); document.body.classList.remove('offline'); }, 2600);
+}
+function offlineUI(synced) {
+  const el = $('netbar'); if (!el) return;
+  if (synced) {                       // जोडणी परत आली आणि सर्व बदल पोहोचले
+    if (netShown && netOK && pendW === 0) { netShown = false; netPill('सिंक झाले ✓', 'ok'); }
+    return;
+  }
+  if (!netOK) {
+    netShown = true;
+    netPill('ऑफलाइन' + (pendW ? ' · ' + pendW + ' बदल साठवले' : ''), '');
+    return;
+  }
+  if (netShown) { netPill('सिंक होत आहे…', ''); return; }
+  if (el.className !== 'ok') { el.classList.add('hide'); document.body.classList.remove('offline'); }
+}
+function wSync() {
+  if (!db) return;
+  clearTimeout(slowT);
+  /* जोडणी दिसते पण Firestore पर्यंत पोहोचत नसेल तर ४ सेकंदांनी ऑफलाइन दाखवा */
+  slowT = setTimeout(() => { if (pendW && netOK) { netOK = false; offlineUI(); } }, 4000);
+  waitForPendingWrites(db).then(() => {
+    clearTimeout(slowT);
+    const back = !netOK;
+    netOK = true;
+    pendW = 0;
+    offlineUI(back || netShown);
+  }, () => { clearTimeout(slowT); });
+}
+function wTrack(p) {
+  pendW++;
+  if (!netOK) offlineUI();
+  return Promise.resolve(p).then(r => { wSync(); return r; }, e => {
+    pendW = Math.max(0, pendW - 1);
+    if (e && (e.code === 'unavailable' || e.code === 'deadline-exceeded')) { netOK = false; }
+    offlineUI();
+    throw e;
+  });
+}
+/* सर्व लेखन (write) याच मार्गाने जाते — म्हणजे "किती बदल साठवले" हे मोजता येते */
+const setDoc = (...a) => wTrack(rawSetDoc(...a));
+const updateDoc = (...a) => wTrack(rawUpdateDoc(...a));
+const deleteDoc = (...a) => wTrack(rawDeleteDoc(...a));
+const writeBatch = d => { const b = rawWriteBatch(d), c = b.commit.bind(b); b.commit = () => wTrack(c()); return b; };
+const runTransaction = (...a) => wTrack(rawRunTransaction(...a));
+window.addEventListener('online', () => { netOK = true; offlineUI(); wSync(); });
+window.addEventListener('offline', () => { netOK = false; offlineUI(); });
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1405,8 +1630,20 @@ onAuthStateChanged(auth, async u => {
   catch (e) { console.error(e); toast(emsg(e), true); await signOut(auth); }
 });
 
+/* शेवटचं यशस्वी लॉगिन स्थानिक पातळीवर ठेवतो — इंटरनेट नसताना ॲप उघडल्यास तेच वापरतो */
+const SESS_KEY = 'ds_sess_v1';
+function sessGet() { try { const v = JSON.parse(localStorage.getItem(SESS_KEY) || 'null'); return v && v.uid ? v : null; } catch (e) { return null; } }
+function sessSave() { try { localStorage.setItem(SESS_KEY, JSON.stringify({ uid: me.uid, me: me, profile: (school && school.profile) || {}, at: Date.now() })); } catch (e) {} }
+function sessClear() { try { localStorage.removeItem(SESS_KEY); } catch (e) {} }
+
 async function loadSession(u, boot) {
-  let s = await getDoc(doc(db, 'users', u.uid));
+  let s = null, offlineRead = false;
+  try { s = await getDoc(doc(db, 'users', u.uid)); }
+  catch (e) {
+    const c = sessGet();
+    if (!c || c.uid !== u.uid) throw e;
+    s = { exists: () => true, data: () => c.me }; offlineRead = true; netOK = false; offlineUI();
+  }
   // developer खातं: प्रोफाइल नसेल किंवा बंद असेल तर आपोआप सुरू करा
   const cur = s.exists() ? s.data() : null;
   if (!boot && DEV_UIDS.includes(u.uid) && (!cur || cur.active === false)) {
@@ -1441,13 +1678,17 @@ async function loadSession(u, boot) {
       toast('ही शाळा निष्क्रिय केली आहे किंवा तुमचं खातं बंद आहे. निर्मात्याशी संपर्क करा.', true);
       await signOut(auth); return;
     }
-    throw e;
+    const c = sessGet();
+    if (!c || !c.profile) throw e;
+    sc = { exists: () => true, data: () => ({ profile: c.profile }) };
+    offlineRead = true; netOK = false; offlineUI();
   }
   school = sc.exists() ? sc.data() : { profile: {} };
   if (school.active === false && !DEV_UIDS.includes(me.uid)) {
     toast('ही शाळा निष्क्रिय केली आहे. निर्मात्याशी संपर्क करा.', true);
     await signOut(auth); return;
   }
+  if (!offlineRead) sessSave();
   enterApp();
 }
 
@@ -1464,8 +1705,9 @@ $('b-force').onclick = e => busy(e.target, async () => {
   await loadSession(auth.currentUser);
 });
 $('b-force-out').onclick = () => signOut(auth);
-$('b-logout').onclick = () => signOut(auth);
-$('b-logout-side').onclick = () => signOut(auth);
+const doLogout = () => { sessClear(); signOut(auth); };
+$('b-logout').onclick = doLogout;
+$('b-logout-side').onclick = doLogout;
 
 /* ---------- app shell ---------- */
 function enterApp() {
@@ -1502,12 +1744,24 @@ $('nav').onclick = e => { const b = e.target.closest('button[data-tab]'); if (b)
 /* ---------- school profile ---------- */
 const PF = { name:'pf-name', udise:'pf-udise', phone:'pf-phone', email:'pf-email', village:'pf-village',
   taluka:'pf-taluka', district:'pf-dist', state:'pf-state', head:'pf-head', medium:'pf-medium',
-  rte:'pf-rte', recog:'pf-recog', docLang:'pf-lang' };
+  rte:'pf-rte', recog:'pf-recog', docLang:'pf-lang', finalClass:'pf-final' };
 let logoData = '';
+/* अंतिम इयत्ता: शाळा कुठपर्यंत चालते. यावरच इयत्ता वाढ ठरते. */
+function finalNote(v) {
+  const el = $('pf-final-note'); if (!el) return;
+  const s = String(v || '8');
+  el.textContent = s === '4' ? 'इयत्ता वाढ: १-३ पुढे जातील, ४ थी शाळा सोडले असे नोंदवले जाईल.'
+    : s === '7' ? 'इयत्ता वाढ: १-६ पुढे जातील, ७ वी शाळा सोडले असे नोंदवले जाईल.'
+    : s === '10' ? 'इयत्ता वाढ: १-९ पुढे जातील, १० वी शाळा सोडले असे नोंदवले जाईल.'
+    : s === '12' ? 'इयत्ता वाढ: १-११ पुढे जातील, १२ वी शाळा सोडले असे नोंदवले जाईल.'
+    : 'इयत्ता वाढ: १-७ पुढे जातील; ८ वी व १० वी शाळा सोडले असे नोंदवले जाईल.';
+}
 function fillProfile() {
   const p = school.profile || {}, admin = me.role === 'admin';
   for (const k in PF) { const el = $(PF[k]); el.value = p[k] ?? el.value; el.disabled = !admin; }
   logoData = safeLogo(p.logo);
+  $('pf-final').value = String(p.finalClass || '8');
+  finalNote($('pf-final').value);
   $('pf-logo').disabled = !admin;
   $('pf-logo-btn').classList.toggle('hide', !admin);
   $('pf-savebar').classList.toggle('hide', !admin);
@@ -1587,7 +1841,7 @@ $('b-profile').onclick = e => busy(e.target, async () => {
   if ((p.docLang || 'mr') !== oldL && !confirm(T[p.docLang].langChange)) return;
   p.logo = logoData;
   await updateDoc(doc(db, 'schools', me.schoolId), { profile: p });
-  school.profile = p; $('h-school').textContent = p.name; $('sb-school').textContent = p.name;
+  school.profile = p; $('h-school').textContent = p.name; $('sb-school').textContent = p.name; sessSave();
   if ((p.docLang || 'mr') !== oldL) setLang(p.docLang);
   toast('प्रोफाइल जतन केले.');
 });
@@ -1975,7 +2229,7 @@ async function loadStaff() {
         '<td data-l="भूमिका"><span class="tag n">' + (staff ? 'Staff' : 'Admin') + '</span></td>' +
         '<td data-l="स्थिती"><span class="tag ' + (off ? 'off">निष्क्रिय' : 'ok">सक्रिय') + '</span>' +
         (u.mustChangePassword ? ' <span class="tag n">पासवर्ड बदल बाकी</span>' : '') + '</td>' +
-        '<td class="c-act">' + (staff
+        '<td class="c-act"><div class="acts">' + (staff
           ? '<button class="btn sm alt" data-act="toggle" data-id="' + esc(u.id) + '" data-off="' + (off ? 1 : 0) + '" type="button">' +
             (off
               ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>सक्रिय करा'
@@ -1988,8 +2242,8 @@ async function loadStaff() {
                 '<svg width="14" height="14" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</button>'
               : '')
           : '<span class="admnote">Admin खाते — काढता येत नाही</span>') +
-          (staff ? '<button class="btn sm danger" data-act="del" data-id="' + esc(u.id) + '" data-nm="' + esc(u.name || u.email) + '" type="button">काढून टाका</button>' : '') +
-          '</td></tr>';
+          (staff ? '<button class="btn sm danger wide" data-act="del" data-id="' + esc(u.id) + '" data-nm="' + esc(u.name || u.email) + '" type="button">काढून टाका</button>' : '') +
+          '</div></td></tr>';
     }).join('');
   } catch (e) { body.innerHTML = ''; toast(emsg(e), true); }
 }
@@ -2174,9 +2428,9 @@ function dateFieldsOk() {
 /* ---------- भाषा (शाळेची कागदपत्रांची भाषा) ---------- */
 let LANG = 'mr', FIELDS = [], FL = {};
 const I = () => LANG === 'en' ? 1 : 0;
-const CL = [['पहिली','दुसरी','तिसरी','चौथी','पाचवी','सहावी','सातवी','आठवी','नववी','दहावी'], ['1st','2nd','3rd','4th','5th','6th','7th','8th','9th','10th']];
-const MNUM = ['१ ली','२ री','३ री','४ थी','५ वी','६ वी','७ वी','८ वी','९ वी','१० वी'];
-const CWORDS = ['पहिली','दुसरी','तिसरी','चौथी','पाचवी','सहावी','सातवी','आठवी','नववी','दहावी'];
+const CL = [['पहिली','दुसरी','तिसरी','चौथी','पाचवी','सहावी','सातवी','आठवी','नववी','दहावी','अकरावी','बारावी'], ['1st','2nd','3rd','4th','5th','6th','7th','8th','9th','10th','11th','12th']];
+const MNUM = ['१ ली','२ री','३ री','४ थी','५ वी','६ वी','७ वी','८ वी','९ वी','१० वी','११ वी','१२ वी'];
+const CWORDS = ['पहिली','दुसरी','तिसरी','चौथी','पाचवी','सहावी','सातवी','आठवी','नववी','दहावी','अकरावी','बारावी'];
 const cwords = c => {
   const v = String(c ?? '').trim();
   if (!v) return '';
@@ -2226,7 +2480,8 @@ const T = {
     bkOk:'बॅकअप परत आणला.',
     penDup: n => 'हा PEN दुसऱ्या विद्यार्थ्याकडे आहे: ' + n, regDup: n => 'हा जनरल रजि. नं. दुसऱ्या विद्यार्थ्याकडे आहे: ' + n,
     merge: (n, r) => 'हा विद्यार्थी आधीच यादीत आहे: ' + n + (r ? ' (ज.नं. ' + r + ')' : '') + '.\nनवीन माहिती त्यात एकत्र करायची?\n(रिकामी माहिती जुनी माहिती पुसणार नाही.)',
-    merged:'माहिती एकत्र केली.', saved:'विद्यार्थी जतन केला.', deleted:'विद्यार्थी हटवला.', delQ: n => n + ' हा विद्यार्थी कायमचा हटवायचा?',
+    merged:'माहिती एकत्र केली.', saved:'विद्यार्थी जतन केला.', deleted:'विद्यार्थी डस्टबिनमध्ये हटवला.',
+    delQ: n => n + ' हा विद्यार्थी हटवायचा?\n\nनोंद डस्टबिनमध्ये जाईल — यादी, शोध व अहवालांतून निघून जाईल. फोटो व माहिती सुरक्षित राहते आणि डस्टबिनमधून परत आणता येते.',
     dirtyQ:'जतन न केलेली माहिती जाईल. बाहेर पडायचे?',
     nextRegToast:'यादीतील सर्वात मोठा क्रमांक + १ भरला. रजिस्टरशी जुळतो का तपासा.',
     lcMissQ: l => 'LC साठी ही माहिती बाकी आहे:\n' + l + '\n\nतरीही पुढे जायचे?',
@@ -2271,7 +2526,7 @@ const T = {
         'एका ओळीत एकच विद्यार्थी. मधल्या रिकाम्या ओळी सोडल्या तरी चालतील.',
         'आडनाव, विद्यार्थ्याचे नाव, वडिलांचे नाव आणि जन्म तारीख — हे चार भरलेच पाहिजेत.',
         'तारीख dd/mm/yyyy या क्रमाने लिहा (उदा. 05/06/2019).',
-        'वर्ग पहिली ते दहावी (1st … 10th असेही चालेल).',
+        'वर्ग पहिली ते बारावी (1st … 12th असेही चालेल).',
         'जनरल रजि. क्रमांक किंवा PEN जुळला तर तोच विद्यार्थी अद्ययावत होतो; रिकाम्या जागा जुनी माहिती पुसत नाहीत.',
         'अक्षरी जन्म तारीख फॉर्ममध्ये नाही — LC व प्रवेश अर्जात जन्मतारखेवरून आपोआप छापली जाते.',
         'फोटो Excel मधून येत नाहीत — ते ॲपमध्ये जोडा.',
@@ -2311,7 +2566,8 @@ const T = {
     bkOk:'Backup restored.',
     penDup: n => 'This PEN belongs to another student: ' + n, regDup: n => 'This General Register No. belongs to another student: ' + n,
     merge: (n, r) => 'This student is already in the list: ' + n + (r ? ' (Reg. No. ' + r + ')' : '') + '.\nMerge the new details into that record?\n(Blank fields will not erase existing details.)',
-    merged:'Details merged.', saved:'Student saved.', deleted:'Student deleted.', delQ: n => 'Delete ' + n + ' permanently?',
+    merged:'Details merged.', saved:'Student saved.', deleted:'Student moved to the dustbin.',
+    delQ: n => 'Remove ' + n + '?\n\nThe record goes to the dustbin: it disappears from lists, search and reports, but the details and photo stay and it can be restored.',
     dirtyQ:'Unsaved changes will be lost. Leave this form?',
     nextRegToast:'Filled highest number in the list + 1. Check it against your register.',
     lcMissQ: l => 'These details are pending for the LC:\n' + l + '\n\nContinue anyway?',
@@ -2356,7 +2612,7 @@ const T = {
         'One student per row. Blank rows in between are fine.',
         'Surname, student name, father name and date of birth are compulsory.',
         'Write dates as dd/mm/yyyy (e.g. 05/06/2019).',
-        'Class: 1st to 10th (पहिली … दहावी also works).',
+        'Class: 1st to 12th (पहिली … बारावी also works).',
         'If the General Register No. or PEN matches, that student is updated; blank cells do not erase existing details.',
         'Date of birth in words is not a form field — the LC and admission form print it automatically from the date.',
         'Photos do not come from Excel — add them in the app.',
@@ -2374,7 +2630,7 @@ const FDEF = [
   { s:'id', k:'saralId', l:['SARAL वरील Student ID','SARAL Student ID'], x:14 },
   { s:'id', k:'admissionDate', l:['दाखल तारीख','Date of admission'], t:'date' },
   { s:'id', k:'admClass', l:['प्रवेश दिलेला वर्ग','Class admitted'], t:'select', o:CL },
-  { s:'id', k:'academicYear', l:['शैक्षणिक वर्ष (उदा. 2026-27)','Academic year (e.g. 2026-27)'], x:9 },
+  { s:'id', k:'academicYear', l:['प्रवेशाचे शैक्षणिक वर्ष (उदा. 2026-27)','Year of admission (e.g. 2026-27)'], x:9 },
   { s:'stu', k:'surname', l:['आडनाव','Surname'], r:1 },
   { s:'stu', k:'firstName', l:['विद्यार्थ्याचे नाव',"Student's name"], r:1 },
   { s:'stu', k:'fatherName', l:['वडिलांचे नाव',"Father's name"], r:1 },
@@ -2738,15 +2994,37 @@ async function bkRestore(file) {
     if (profSkipped) setTimeout(() => toast('फाईल दुसऱ्या शाळेची दिसते (UDISE वेगळा) — शाळेचे प्रोफाईल बदलले नाही.', true), 2600);
   } catch (e) { console.error(e); toast(emsg(e), true); }
 }
+/* यादीची स्थानिक प्रत — ऑफलाइन असताना ॲप उघडल्यासही विद्यार्थी दिसतात */
+const ST_KEY = 'ds_students_v1';
+function stMirrorSet() {
+  try {
+    localStorage.setItem(ST_KEY, JSON.stringify({ at: Date.now(), school: me && me.schoolId, list: students }));
+  } catch (e) { /* जागा नाही — सोडून द्या */ }
+}
+function stMirrorGet() {
+  try {
+    const v = JSON.parse(localStorage.getItem(ST_KEY) || 'null');
+    if (!v || !v.list || !me || v.school !== me.schoolId) return null;
+    return v;
+  } catch (e) { return null; }
+}
 async function loadStudents(force) {
   if (stLoaded && !force) return;
-  const snap = await getDocs(collection(db, 'schools', me.schoolId, 'students'));
-  students = {}; snap.forEach(d => { students[d.id] = { id: d.id, ...d.data() }; });
-  stLoaded = true; renderStudents();
+  try {
+    const snap = await getDocs(collection(db, 'schools', me.schoolId, 'students'));
+    students = {}; snap.forEach(d => { students[d.id] = { id: d.id, ...d.data() }; });
+    stLoaded = true; stMirrorSet(); renderStudents();
+  } catch (e) {
+    const m = stMirrorGet();
+    if (!m) throw e;
+    if (e && (e.code === 'unavailable' || e.code === 'deadline-exceeded')) { netOK = false; offlineUI(); }
+    students = m.list; stLoaded = true; renderStudents();
+    toast('ऑफलाइन — शेवटची जतन केलेली यादी दाखवत आहे.', false);
+  }
 }
 function renderRecent() {
   const el = $('d-recent'); if (!el) return;
-  const rows = Object.values(students)
+  const rows = liveStudents()
     .sort((a, b) => (parseInt(b.generalRegNo) || 0) - (parseInt(a.generalRegNo) || 0)).slice(0, 5);
   el.innerHTML = rows.length ? rows.map(s =>
     '<button class="rrow" type="button" data-id="' + esc(s.id) + '"><b>' + esc(nm(s)) + '</b><span>' +
@@ -2754,7 +3032,7 @@ function renderRecent() {
     '</span></button>').join('') : '<p class="hint">' + esc(t_().none) + '</p>';
 }
 function renderStudents() {
-  const t = t_(), all = Object.values(students);
+  const t = t_(), all = liveStudents();
   $('d-stu').textContent = all.length; $('d-lc').textContent = all.filter(s => s.lcIssued).length;
   $('d-reg').textContent = all.filter(s => !s.generalRegNo).length; $('d-inc').textContent = all.filter(s => miss(s, LC_REQ).length).length;
   if ($('d-left')) $('d-left').textContent = all.filter(s => String(s.leaveDate || '').trim()).length;
@@ -2783,7 +3061,7 @@ function renderStudents() {
       '<span class="c-tags">' + tag(a, t.lcTag) + tag(c, t.admTag) + '</span>' +
       '<span class="c-go" aria-hidden="true">›</span></button>';
   }).join('') : '<p class="hint">' + esc(all.length ? t.noMatch : t.none) + '</p>';
-  renderRecent();
+  renderRecent(); binCount();
 }
 function collect() {
   const v = {}; FIELDS.forEach(f => {
@@ -2803,7 +3081,7 @@ async function saveStudent(opts = {}) {
   if (v.parentAadhaar && v.parentAadhaar.length !== 12) return toast(t.paad12, true);
   if (v.mobile && !/^\d{10}$/.test(v.mobile)) return toast(t.mob10, true);
   if (v.dob && v.dob > dgToday()) return toast(t.dobFut, true);
-  const others = Object.values(students).filter(s => s.id !== editingId);
+  const others = liveStudents().filter(s => s.id !== editingId);
   const nk = s => [s.surname, s.firstName, s.fatherName].map(x => (x || '').replace(/\s+/g, '').toLowerCase()).join('|') + '|' + (s.dob || '');
   const byPen = v.pen && others.find(s => s.pen === v.pen);
   const byReg = v.generalRegNo && others.find(s => s.generalRegNo === v.generalRegNo);
@@ -2827,7 +3105,12 @@ async function saveStudent(opts = {}) {
   const ref = doc(db, 'schools', me.schoolId, 'students', id);
   await setDoc(ref, data, { merge: true });
   if (sfPhotoDirty) await setDoc(doc(db, 'schools', me.schoolId, 'photos', id), { data: sfPhoto || '', updatedAt: serverTimestamp() });
-  students[id] = { id, ...(await getDoc(ref)).data() };
+  /* स्थानिक नोंद लगेच ठेवा — ऑफलाइन असताना यादीत व छपाईत दिसते आणि पुन्हा जतन केल्यास
+     दुसरी नोंद तयार होत नाही. */
+  const localRec = { ...(students[id] || {}), ...data, id };
+  delete localRec.updatedAt; delete localRec.createdAt;
+  students[id] = localRec;
+  stMirrorSet();
   formDirty = false;
   toast(merge ? t.merged : t.saved);
   if (opts.stay) { editingId = id; sfMode = 'edit'; sfPhotoDirty = false; applyMode(); return id; }
@@ -2853,9 +3136,13 @@ $('sf-save-top').onclick = e => busy(e.target, () => dateFieldsOk() ? saveStuden
 $('sf-del').onclick = e => busy(e.target, async () => {
   const s = students[editingId];
   if (!s || !confirm(t_().delQ(nm(s)))) return;
-  await deleteDoc(doc(db, 'schools', me.schoolId, 'students', editingId));
-  await deleteDoc(doc(db, 'schools', me.schoolId, 'photos', editingId)).catch(() => {});
-  delete students[editingId]; toast(t_().deleted); formDirty = false; backToList(true);
+  const id = editingId;
+  await updateDoc(doc(db, 'schools', me.schoolId, 'students', id), {
+    deleted: true, deletedAt: serverTimestamp(), deletedBy: me.uid
+  });
+  students[id] = { ...students[id], deleted: true, deletedAt: new Date().toISOString(), deletedBy: me.uid };
+  stMirrorSet();
+  toast(t_().deleted); formDirty = false; backToList(true);
 });
 $('st-q').oninput = renderStudents;
 $('st-class').onchange = renderStudents;
@@ -2868,6 +3155,7 @@ $('st-chips').onclick = e => {
 $('st-rows').onclick = e => { const b = e.target.closest('.srow'); if (b) openForm('edit', b.dataset.id); };
 $('d-recent').onclick = e => { const b = e.target.closest('.rrow'); if (b) openForm('edit', b.dataset.id); };
 $('pf-lang').onchange = () => showLangMsg('pf-lang-msg', $('pf-lang').value, true);
+$('pf-final').onchange = () => finalNote($('pf-final').value);
 function resetStudents() {
   students = {}; stLoaded = false; editingId = null; stFilter = 'all'; sfPhoto = null; sfPhotoDirty = false; formDirty = false; showPhoto(null);
   $('st-rows').innerHTML = ''; $('st-count').textContent = ''; $('d-stu').textContent = '0'; $('d-lc').textContent = '0'; $('d-reg').textContent = '0'; $('d-inc').textContent = '0';
@@ -3278,7 +3566,7 @@ function askLcIssued(studentId) {
   setTimeout(() => { if (confirm(t_().lcAskDone)) lcNoteIssued(studentId); }, 250);
 }
 $('pv-print').onclick = e => busy(e.target, async () => {
-  if (curRep && curRep.kind === 'bulk') { window.print(); return; }
+  if (curRep && (curRep.kind === 'bulk' || curRep.kind === 'bulkprint')) { window.print(); return; }
   if (curRep && curRep.kind === 'lc' && me.role !== 'admin') return toast('LC प्रिंट फक्त मुख्याध्यापक करू शकतात.', true);
   if (curRep && curRep.kind === 'ng' && me.role !== 'admin') return toast(t_().ngLockToast, true);
   const isLc = !!(curRep && curRep.kind === 'lc');
@@ -3328,7 +3616,7 @@ $('t-backup').onclick = () => { tab('students'); };
 /* ---------- एकत्रित LC (bulk) ---------- */
 let bulkSel = new Set();
 function bulkEligible() {
-  return Object.values(students).filter(s => String(s.leaveDate || '').trim())
+  return liveStudents().filter(s => String(s.leaveDate || '').trim())
     .sort((a, b) => nm(a).localeCompare(nm(b), 'mr'));
 }
 function bulkRender() {
@@ -3445,6 +3733,281 @@ $('bk-go').onclick = e => busy(e.target, async () => {
   window.print();
 });
 
+/* ---------- इयत्ता वाढ (promotion) ---------- */
+/* शाळेची अंतिम इयत्ता. ४ / ७ / १० निवडल्यास फक्त तीच अंतिम.
+   ८ वी किंवा काहीच निवडले नसेल तर जुना नियम (८ वी व १० वी) — जुना डेटा बदलत नाही. */
+function finalClasses() {
+  const v = parseInt(((school && school.profile) || {}).finalClass, 10);
+  if (v === 4 || v === 7 || v === 10 || v === 12) return [v];
+  return [8, 10];
+}
+function liveStudents() { return Object.values(students).filter(s => s && !s.deleted); }
+function classIdx(v) {
+  const s = String(v ?? '').trim(); if (!s) return 0;
+  const d = s.match(/^(\d{1,2})/);
+  if (d) { const i = +d[1]; return i >= 1 && i <= 12 ? i : 0; }
+  const i = CL[0].indexOf(s); if (i >= 0) return i + 1;
+  const j = CL[1].indexOf(s); return j >= 0 ? j + 1 : 0;
+}
+function classLike(idx, like) {
+  const raw = String(like ?? '').trim();
+  const en = /^\d/.test(raw) || CL[1].indexOf(raw) >= 0;
+  return (en ? CL[1] : CL[0])[idx - 1] || '';
+}
+function promoPlan() {
+  const fin = finalClasses(), top = Math.max.apply(null, fin);
+  const out = { move: [], final: [], noclass: [], left: [], above: [], fin: fin };
+  liveStudents().forEach(s => {
+    if (String(s.leaveDate || '').trim()) { out.left.push(s); return; }
+    const i = classIdx(s.currentClass);
+    if (!i) { out.noclass.push(s); return; }
+    if (fin.indexOf(i) >= 0) { out.final.push({ s: s, i: i }); return; }
+    if (i > top) { out.above.push({ s: s, i: i }); return; }
+    out.move.push({ s: s, i: i, to: classLike(i + 1, s.currentClass) });
+  });
+  return out;
+}
+let prPlan = null;
+function prRender() {
+  const p = promoPlan(); prPlan = p;
+  const g = {};
+  p.move.forEach(x => { (g[x.i] = g[x.i] || []).push(x); });
+  const lines = Object.keys(g).sort((a, b) => a - b).map(k => {
+    const arr = g[k], f = arr[0];
+    return '<div class="prline"><span>' + esc(classLike(+k, f.s.currentClass)) + ' <i>→</i> ' +
+      esc(classLike(+k + 1, f.s.currentClass)) + '</span><b class="num">' + arr.length + '</b></div>';
+  }).join('');
+  const nmList = arr => arr.length
+    ? arr.slice(0, 30).map(s => esc(nm(s))).join(', ') + (arr.length > 30 ? ' …' : '') : '—';
+  const fin = p.final.map(x => x.s);
+  const finTxt = p.fin.map(n => MNUM[n - 1] || n).join(' / ');
+  let h = '<p class="hint">अंतिम इयत्ता: <b>' + esc(finTxt) + '</b> · शाळा प्रोफाइलमधून बदला.</p>' +
+    '<div class="prsum">' +
+    '<div class="prbig"><b class="num">' + p.move.length + '</b><span>पुढील इयत्तेत जातील</span></div>' +
+    '<div class="prbig warn2"><b class="num">' + fin.length + '</b><span>इयत्ता ' + esc(finTxt) + ' — शाळा सोडले</span></div>' +
+    '<div class="prbig"><b class="num">' + p.noclass.length + '</b><span>इयत्ता नाही (बदल नाही)</span></div></div>';
+  if (lines) h += '<div class="prbox">' + lines + '</div>';
+  if (fin.length) h += '<div class="prsec"><h3>इयत्ता ' + esc(finTxt) + ' — शाळा सोडले अशी नोंद होईल</h3>' +
+    '<p class="hint">' + nmList(fin) + '</p>' +
+    '<label class="chk"><input type="checkbox" id="pr-left" checked><span>यांची शाळा सोडल्याची तारीख आजची नोंदवा (LC साठी)</span></label></div>';
+  if (p.above.length) h += '<div class="prsec"><h3>अंतिम इयत्तेपेक्षा मोठी इयत्ता — यांच्यात बदल होणार नाही</h3>' +
+    '<p class="hint">' + nmList(p.above.map(x => x.s)) + '</p>' +
+    '<p class="hint">या विद्यार्थ्यांची इयत्ता शाळेच्या अंतिम इयत्तेपेक्षा मोठी आहे. आधी त्यांची इयत्ता तपासा किंवा प्रोफाइलमधील अंतिम इयत्ता बदला.</p></div>';
+  if (p.noclass.length) h += '<div class="prsec"><h3>इयत्ता नाही — यांच्यात बदल होणार नाही</h3><p class="hint">' + nmList(p.noclass) + '</p></div>';
+  if (p.left.length) h += '<div class="prsec"><h3>आधीच शाळा सोडलेले (वगळले)</h3><p class="hint">' + nmList(p.left) + '</p></div>';
+  h += '<div class="warn" style="margin-top:14px">बदल करण्यापूर्वी बॅकअप घ्या. <button class="btn sm alt" id="pr-backup" type="button" style="margin-left:6px">⬇︎ बॅकअप घ्या</button></div>';
+  h += '<p class="hint">फक्त सध्याची इयत्ता बदलेल. जुनी इयत्ता (prevClass), प्रवेशाची इयत्ता व प्रवेशाचे शैक्षणिक वर्ष बदलणार नाही.</p>';
+  $('pr-body').innerHTML = h;
+  const bb = $('pr-backup'); if (bb) bb.onclick = e => busy(e.target, bkExport);
+  $('pr-go').disabled = !p.move.length && !fin.length;
+}
+function openPromo() {
+  if (!me || me.role !== 'admin') return toast('हे फक्त मुख्याध्यापक (Admin) करू शकतात.', true);
+  if (!stLoaded) return toast('विद्यार्थी यादी लोड होत आहे — थोड्या वेळाने पुन्हा पहा.', true);
+  prRender(); openPanel('v-promo');
+}
+$('st-promo').onclick = openPromo;
+$('t-promo').onclick = openPromo;
+$('pr-close').onclick = closePanel;
+$('pr-cancel').onclick = closePanel;
+$('pr-go').onclick = e => busy(e.target, async () => {
+  const p = prPlan || promoPlan();
+  const markLeft = !!($('pr-left') && $('pr-left').checked);
+  const fin = markLeft ? p.final.map(x => x.s) : [];
+  if (!p.move.length && !fin.length) return toast('बदलण्यासारखे काही नाही.', true);
+  if (!confirm(p.move.length + ' विद्यार्थ्यांची इयत्ता वाढेल' +
+    (fin.length ? ' व ' + fin.length + ' विद्यार्थ्यांची शाळा सोडल्याची नोंद होईल' : '') +
+    '.\n\nपुढे जायचं?')) return;
+  const total = p.move.length + fin.length;
+  const rl = t_().reasons[3][0];
+  let done = 0, batch = writeBatch(db), n = 0;
+  const commit = async () => { if (n) { await batch.commit(); batch = writeBatch(db); n = 0; } };
+  const prog = () => { $('pr-go').textContent = 'इयत्ता वाढ… ' + done + ' / ' + total; };
+  try {
+    for (const x of p.move) {
+      batch.update(doc(db, 'schools', me.schoolId, 'students', x.s.id), {
+        currentClass: x.to, updatedAt: serverTimestamp(), updatedBy: me.uid
+      });
+      n++; done++; if (n >= 400) { await commit(); prog(); }
+    }
+    for (const s of fin) {
+      batch.update(doc(db, 'schools', me.schoolId, 'students', s.id), {
+        leaveDate: dgToday(), leaveReason: rl, updatedAt: serverTimestamp(), updatedBy: me.uid
+      });
+      n++; done++; if (n >= 400) { await commit(); prog(); }
+    }
+    await commit();
+  } catch (err) {
+    console.error(err); $('pr-go').textContent = 'इयत्ता वाढ करा';
+    return toast(emsg(err), true);
+  }
+  p.move.forEach(x => { if (students[x.s.id]) students[x.s.id].currentClass = x.to; });
+  fin.forEach(s => { if (students[s.id]) { students[s.id].leaveDate = dgToday(); students[s.id].leaveReason = rl; } });
+  stMirrorSet(); renderStudents();
+  $('pr-go').textContent = 'इयत्ता वाढ करा';
+  closePanel();
+  toast(p.move.length + ' विद्यार्थ्यांची इयत्ता वाढली' + (fin.length ? ' · ' + fin.length + ' शाळा सोडले' : '') + '.');
+});
+
+/* ---------- डस्टबिन (soft delete) ---------- */
+const ts2d = v => !v ? null : (v.toDate ? v.toDate() : new Date(v));
+function deletedList() {
+  return Object.values(students).filter(s => s && s.deleted)
+    .sort((a, b) => String(b.deletedAt || '').localeCompare(String(a.deletedAt || '')));
+}
+function binCount() {
+  const admin = !!(me && me.role === 'admin');
+  const n = deletedList().length;
+  const el = $('st-bin-n'); if (el) el.textContent = n ? '(' + n + ')' : '';
+  if ($('st-admin')) $('st-admin').classList.toggle('hide', !admin);
+  ['t-promo', 't-bin'].forEach(id => { const b = $(id); if (b) b.classList.toggle('hide', !admin); });
+  const tn = $('t-bin-n'); if (tn) tn.textContent = n ? n + ' विद्यार्थी' : 'रिकामे';
+}
+function binRender() {
+  const box = $('bin-list'); if (!box) return;
+  const list = deletedList();
+  if (!list.length) { box.innerHTML = '<p class="lrempty">डस्टबिन रिकामे आहे.</p>'; return; }
+  box.innerHTML = list.map(s => {
+    const d = ts2d(s.deletedAt);
+    const sub = [s.currentClass ? 'इयत्ता ' + s.currentClass : '',
+      s.generalRegNo ? 'ज.नं. ' + s.generalRegNo : '',
+      d && !isNaN(d.getTime()) ? 'हटवले: ' + fmtDT(d) : ''].filter(Boolean).join(' · ');
+    return '<div class="binrow"><div class="binm"><b>' + esc(nm(s) || '—') + '</b><small>' + esc(sub) + '</small></div>' +
+      '<div class="bina"><button class="btn sm alt" data-act="restore" data-id="' + esc(s.id) + '" type="button">परत आणा</button>' +
+      '<button class="btn sm danger" data-act="purge" data-id="' + esc(s.id) + '" data-nm="' + esc(nm(s)) + '" type="button">कायमचे डिलीट</button></div></div>';
+  }).join('');
+}
+function openBin() {
+  if (!me || me.role !== 'admin') return;
+  binRender(); openPanel('v-bin');
+}
+$('st-bin').onclick = openBin;
+$('t-bin').onclick = openBin;
+$('bin-close').onclick = closePanel;
+$('bin-cancel').onclick = closePanel;
+$('bin-list').onclick = e => {
+  const b = e.target.closest('button[data-act]'); if (!b) return;
+  busy(b, async () => {
+    const s = students[b.dataset.id]; if (!s) return;
+    if (b.dataset.act === 'restore') {
+      await updateDoc(doc(db, 'schools', me.schoolId, 'students', s.id), { deleted: false, deletedAt: null, deletedBy: '' });
+      s.deleted = false; delete s.deletedAt; delete s.deletedBy;
+      stMirrorSet(); binRender(); renderStudents();
+      toast('विद्यार्थी परत आणला.');
+      return;
+    }
+    if (!confirm('"' + (b.dataset.nm || '') + '" यांची सर्व माहिती व फोटो कायमचे डिलीट होईल.\n\nहे पुन्हा उलट करता येणार नाही. पक्कं?')) return;
+    const typed = prompt('खात्री असेल तर विद्यार्थ्याचे नाव टाइप करा:');
+    if (!typed || typed.trim() !== String(b.dataset.nm || '').trim()) return toast('नाव जुळले नाही, डिलीट केले नाही.', true);
+    try { await deleteDoc(doc(db, 'schools', me.schoolId, 'photos', s.id)); } catch (err) { /* फोटो नसेल तर चालेल */ }
+    await deleteDoc(doc(db, 'schools', me.schoolId, 'students', s.id));
+    delete students[s.id]; stMirrorSet(); binRender(); renderStudents();
+    toast('कायमचे डिलीट झाले.');
+  });
+};
+
+/* ---------- एकत्र छपाई: वर्गानुसार बोनाफाईड / ओळखपत्र ---------- */
+let bpKind = 'bf', bpStop = false, bpBusy = false;
+function bpClasses() {
+  const vals = new Set(liveStudents().map(s => String(s.currentClass || '').trim()).filter(Boolean));
+  const ordered = CL[I()].filter(c => vals.has(c));
+  const extra = [...vals].filter(v => CL[0].indexOf(v) < 0 && CL[1].indexOf(v) < 0).sort();
+  return ordered.concat(extra);
+}
+function bpCount() {
+  const cls = $('bp-class') ? $('bp-class').value : '';
+  const n = liveStudents().filter(s => String(s.currentClass || '').trim() === cls).length;
+  $('bp-n').textContent = n ? n + ' विद्यार्थी · ' + n + (n === 1 ? ' पान' : ' पाने') + ' (A4 उभे)' : 'या वर्गात विद्यार्थी नाही';
+  $('bp-go').disabled = !n;
+}
+function bpRender() {
+  const sel = $('bp-class'); if (!sel) return;
+  const cur = sel.value, list = bpClasses();
+  sel.innerHTML = list.length ? list.map(c => '<option>' + esc(c) + '</option>').join('') : '<option value="">वर्ग नाही</option>';
+  if (cur && list.indexOf(cur) >= 0) sel.value = cur;
+  document.querySelectorAll('#bp-kind button').forEach(b => b.classList.toggle('on', b.dataset.k === bpKind));
+  bpCount();
+}
+function bpProg(txt, a, b) {
+  const box = $('bp-prog'); if (!box) return;
+  box.classList.remove('hide');
+  $('bp-prog-t').textContent = txt + ' ' + a + ' / ' + b;
+  $('bp-bar').style.width = Math.max(2, Math.round(a / b * 100)) + '%';
+}
+async function bpPhotos(list) {
+  const out = {}, CH = 4;
+  for (let i = 0; i < list.length; i += CH) {
+    if (bpStop) return out;
+    await Promise.all(list.slice(i, i + CH).map(async s => {
+      if (!s.hasPhoto) return;
+      try { const d = await getDoc(doc(db, 'schools', me.schoolId, 'photos', s.id)); if (d.exists()) out[s.id] = d.data().data || ''; }
+      catch (e) { /* फोटो सोडा */ }
+    }));
+    bpProg('फोटो', Math.min(i + CH, list.length), list.length);
+  }
+  return out;
+}
+$('t-bprint').onclick = () => {
+  if (!stLoaded) return toast('विद्यार्थी यादी लोड होत आहे — थोड्या वेळाने पुन्हा पहा.', true);
+  bpKind = 'bf'; bpStop = false;
+  $('bp-prog').classList.add('hide'); $('bp-bar').style.width = '0%';
+  bpRender(); openPanel('v-bprint');
+};
+$('bp-kind').onclick = e => {
+  const b = e.target.closest('button[data-k]'); if (!b) return;
+  bpKind = b.dataset.k; bpRender();
+};
+$('bp-class').onchange = bpCount;
+$('bp-close').onclick = closePanel;
+$('bp-cancel').onclick = closePanel;
+$('bp-stop').onclick = () => { bpStop = true; $('bp-prog-t').textContent = 'थांबवत आहे…'; };
+$('bp-go').onclick = async () => {
+  if (bpBusy) return;
+  const cls = $('bp-class').value;
+  if (!cls) return toast('आधी वर्ग निवडा.', true);
+  const list = liveStudents().filter(s => String(s.currentClass || '').trim() === cls)
+    .sort((a, b) => (parseInt(a.generalRegNo) || 1e9) - (parseInt(b.generalRegNo) || 1e9) || nm(a).localeCompare(nm(b), 'mr'));
+  if (!list.length) return toast('या वर्गात विद्यार्थी नाही.', true);
+  const docName = bpKind === 'bf' ? 'बोनाफाईड' : 'ओळखपत्र';
+  if (!confirm(list.length + ' विद्यार्थ्यांचे ' + docName + ' एकत्र तयार होतील.\nप्रत्येक विद्यार्थी एका पानावर (A4 उभे).\n\nपुढे जायचं?')) return;
+  bpBusy = true; bpStop = false;
+  $('bp-go').disabled = true; $('bp-stop').classList.remove('hide');
+  try {
+    const photos = await bpPhotos(list);
+    if (bpStop) { toast('थांबवले.'); return; }
+    const p = (school && school.profile) || {};
+    const pages = [];
+    for (let i = 0; i < list.length; i++) {
+      if (bpStop) { toast('थांबवले.'); return; }
+      const s = list[i];
+      pages.push('<div class="sheet ' + (bpKind === 'bf' ? 'bf' : 'idc') + '">' +
+        (bpKind === 'bf' ? reportBonafide(s, p, photos[s.id]) : reportIdCard(s, p, photos[s.id])) + '</div>');
+      if (i % 6 === 5) { bpProg('पाने', i + 1, list.length); await new Promise(r => setTimeout(r, 0)); }
+    }
+    bpProg('पाने', list.length, list.length);
+    const sh = $('pv-sheet');
+    sh.className = 'sheetbulk';
+    sh.innerHTML = pages.join('');
+    $('pv-title').textContent = 'एकत्रित ' + docName + ' (' + list.length + ')';
+    curRep = { kind: 'bulkprint' };
+    $('pg-size').textContent = '@page{size:A4 portrait;margin:0}';
+    $('v-print').style.setProperty('--z', Math.min(1, (window.innerWidth - 20) / 794));
+    $('pv-lcnote').classList.add('hide');
+    $('pv-note').classList.add('hide');
+    closePanel();
+    $('v-print').classList.remove('hide');
+    window.print();
+  } catch (err) {
+    console.error(err); toast(emsg(err), true);
+  } finally {
+    bpBusy = false;
+    $('bp-go').disabled = false;
+    $('bp-stop').classList.add('hide');
+    $('bp-prog').classList.add('hide');
+    $('bp-bar').style.width = '0%';
+  }
+};
+
 /* ---------- पॅनेल: App गाईड व संपर्क साधा ---------- */
 const WA_NUM = '917020302223';
 let panelBack = null;
@@ -3540,7 +4103,7 @@ function xlOpt(c, raw) {
   const ci = CL[0].findIndex(x => xlNorm(x) === n), cj = CL[1].findIndex(x => xlNorm(x) === n), cm = MNUM.findIndex(x => xlNorm(x) === n);
   const k = ci >= 0 ? ci : (cj >= 0 ? cj : cm);
   if (k >= 0) return CL[I()][k];
-  const d = v.match(/^([1-9]|10)$/); if (d) return CL[I()][+d[1] - 1];
+  const d = v.match(/^([1-9]|1[0-2])$/); if (d) return CL[I()][+d[1] - 1];
   return v;
 }
 /* ---- एक्सपोर्ट ---- */
@@ -3553,7 +4116,7 @@ function xlSheetRows(blank) {
   });
   const rows = [head1, head2];
   if (!blank) {
-    const list = Object.values(students).sort((a, b) => {
+    const list = liveStudents().sort((a, b) => {
       const ca = CL[I()].indexOf(a.currentClass), cb = CL[I()].indexOf(b.currentClass);
       if (ca !== cb) return (ca < 0 ? 99 : ca) - (cb < 0 ? 99 : cb);
       return (parseInt(a.generalRegNo) || 1e9) - (parseInt(b.generalRegNo) || 1e9);
@@ -3936,6 +4499,7 @@ $('xl-close').onclick = () => { xlPending = null; closePanel(); };
 
 setLang('mr');
 pendBar();
+offlineUI();
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 
