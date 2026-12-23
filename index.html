@@ -237,6 +237,11 @@ main{max-width:100%;padding:var(--sp-4) var(--sp-4) calc(92px + env(safe-area-in
 @media(min-width:1000px){.savebar{bottom:0;justify-content:flex-end}.savebar .btn{flex:0 0 auto}.savebar .btn.primary{flex:0 0 auto;min-width:180px}}
 /* फॉर्मच्या आत, पानाच्या ओघात असलेला जतन-पट्टा (sticky नाही) */
 .savebar.flow{position:static;background:transparent;box-shadow:none;padding:0;margin:0 0 var(--sp-4)}
+/* तीन बटणे एका ओळीत (मोबाईल): समान रुंदी, समान उंची, मजकूर मोडकनार नाही */
+@media(max-width:999px){
+  .savebar.three{gap:6px}
+  .savebar.three .btn{flex:1 1 0;min-width:0;padding:0 5px;white-space:nowrap;font-size:14px}
+}
 .sf-bar{flex-wrap:wrap;gap:8px}
 .sf-acts{display:flex;gap:8px;width:100%}
 .sf-acts .btn{flex:1}
@@ -985,9 +990,10 @@ body.offline #toast{bottom:calc(122px + env(safe-area-inset-bottom))}
               <div id="sf-missing" class="warn hide"></div>
             </div>
             <div id="sf-secs"></div>
-            <div class="savebar flow">
+            <div class="savebar flow" id="sf-savebar">
               <button class="btn alt" id="sf-back" type="button">← यादी</button>
               <button class="btn primary" id="sf-save" type="button">जतन करा</button>
+              <button class="btn alt" id="sf-next" type="button">जतन + पुढचा</button>
             </div>
             <div class="panel" id="sf-reports">
               <h3 id="sf-rep-h"></h3>
@@ -2452,7 +2458,7 @@ const T = {
     students:'विद्यार्थी', addAdm:'+ प्रवेश फॉर्म', addReg:'+ रजिस्टर एंट्री', newStu:'+ नवीन विद्यार्थी',
     hint:'नवीन विद्यार्थी: प्रवेश फॉर्म. जुना विद्यार्थी (LC साठी): रजिस्टर एंट्री.',
     search:'नाव, PEN किंवा जनरल रजि. नं. शोधा', fAll:'सर्व', fReg:'रजिस्टर नं. बाकी', fLc:'LC अपूर्ण', fAdm:'प्रवेश अपूर्ण', allClass:'सर्व वर्ग',
-    back:'← यादी', save:'जतन करा', del:'विद्यार्थी हटवा', printH:'कागदपत्रे', repAdm:'प्रवेश अर्ज (नवीन)', repAdmOld:'प्रवेश अर्ज (जुना)', repLc:'LC पहा / प्रिंट करा', repLcView:'LC पहा (Preview)',
+    back:'← यादी', save:'जतन करा', next:'जतन + पुढचा', del:'विद्यार्थी हटवा', printH:'कागदपत्रे', repAdm:'प्रवेश अर्ज (नवीन)', repAdmOld:'प्रवेश अर्ज (जुना)', repLc:'LC पहा / प्रिंट करा', repLcView:'LC पहा (Preview)',
     close:'← परत', tAdm:'नवीन प्रवेश फॉर्म', tReg:'रजिस्टर एंट्री (जुना विद्यार्थी)', tEdit:'विद्यार्थी माहिती',
     secs:{ id:'ओळख', stu:'विद्यार्थ्याची माहिती', sch:'शैक्षणिक माहिती', lc:'शाळा सोडल्याची / LC माहिती', par:'पालकांची माहिती (प्रवेश फॉर्म)' },
     photo:'फोटो निवडा', camPhoto:'कॅमेऱ्याने फोटो', noPhoto:'फोटो<br>नाही', rmPhoto:'फोटो काढून टाका',
@@ -2538,7 +2544,7 @@ const T = {
     students:'Students', addAdm:'+ Admission form', addReg:'+ Register entry', newStu:'+ New student',
     hint:'New student: Admission form. Older student (for LC): Register entry.',
     search:'Search by name, PEN or General Register No.', fAll:'All', fReg:'Reg. No. pending', fLc:'LC incomplete', fAdm:'Admission incomplete', allClass:'All classes',
-    back:'← List', save:'Save', del:'Delete student', printH:'Documents', repAdm:'Admission form (new)', repAdmOld:'Admission form (old)', repLc:'View / print LC', repLcView:'View LC (Preview)',
+    back:'← List', save:'Save', next:'Save + next', del:'Delete student', printH:'Documents', repAdm:'Admission form (new)', repAdmOld:'Admission form (old)', repLc:'View / print LC', repLcView:'View LC (Preview)',
     close:'← Back', tAdm:'New admission form', tReg:'Register entry (older student)', tEdit:'Student details',
     secs:{ id:'Identity', stu:"Student's information", sch:'Academic information', lc:'Leaving / LC details', par:"Parent's information (admission form)" },
     photo:'Choose photo', camPhoto:'Take photo', noPhoto:'No<br>photo', rmPhoto:'Remove photo',
@@ -2702,7 +2708,7 @@ function applyLang() {
   $('st-hint').textContent = t.hint; $('st-q').placeholder = t.search; $('st-q').setAttribute('aria-label', t.search);
   document.querySelectorAll('#st-chips button').forEach(b => { b.textContent = t['f' + b.dataset.f[0].toUpperCase() + b.dataset.f.slice(1)]; });
   $('sf-back').textContent = t.back; $('sf-back-top').textContent = t.back;
-  $('sf-save').textContent = t.save; $('sf-del').textContent = t.del;
+  $('sf-save').textContent = t.save; $('sf-del').textContent = t.del; $('sf-next').textContent = t.next;
   $('sf-rep-h').textContent = t.printH; $('sf-rep-adm').textContent = t.repAdm;
   $('sf-rep-admg').textContent = t.repAdmOld;
   $('sf-rep-lc').textContent = (me && me.role === 'admin') ? t.repLc : t.repLcView;
@@ -2796,6 +2802,10 @@ function showPhoto(u) {
   const rd = $('sf-photo-del'); if (rd) rd.classList.toggle('hide', !u);
 }
 function applyMode() {
+  /* नवीन नोंद भरतानाच तिसरे बटण; जुना विद्यार्थी संपादित करताना दोनच */
+  const sb = $('sf-savebar'), nx = $('sf-next');
+  if (sb) sb.classList.toggle('three', sfMode !== 'edit');
+  if (nx) nx.classList.toggle('hide', sfMode === 'edit');
   document.querySelector('[data-sec="par"]').classList.toggle('hide', sfMode === 'reg');
   document.querySelector('[data-sec="lc"]').classList.toggle('hide', sfMode !== 'edit');
   $('sf-rep-lc').classList.toggle('hide', sfMode !== 'edit');
@@ -2836,12 +2846,14 @@ function markMissing(keys) {
   });
 }
 
-function openForm(mode, id) {
+function openForm(mode, id, prefill) {
   const t = t_();
   sfMode = mode; editingId = id || null;
   const s = id ? students[id] : {}, p = (school && school.profile) || {};
   const def = id ? {} : { nationality: t.nat, birthState: p.state || t.state, birthTaluka: p.taluka || '', birthDistrict: p.district || '' };
-  FIELDS.forEach(f => { const v = s[f.k] ?? def[f.k] ?? ''; $('f-' + f.k).value = f.t === 'date' ? isoToDmy(v) : v; });
+  /* जतन + पुढचा: नवीन फॉर्म उघडताना फक्त पुरवलेली मूल्ये (prefill) भरा */
+  const seed = id ? s : Object.assign({}, def, prefill || {});
+  FIELDS.forEach(f => { const v = seed[f.k] ?? ''; $('f-' + f.k).value = f.t === 'date' ? isoToDmy(v) : v; });
   applyDisability();
   sfPhoto = null; sfPhotoDirty = false; formDirty = false; showPhoto(null); $('sf-photo-in').value = '';
   if (id && s.hasPhoto) getDoc(doc(db, 'schools', me.schoolId, 'photos', id)).then(d => {
@@ -3114,6 +3126,11 @@ async function saveStudent(opts = {}) {
   formDirty = false;
   toast(merge ? t.merged : t.saved);
   if (opts.stay) { editingId = id; sfMode = 'edit'; sfPhotoDirty = false; applyMode(); return id; }
+  if (opts.next) {
+    /* जतन + पुढचा: तोच प्रकारचा कोरा फॉर्म; इयत्ता व प्रवेशाचे शैक्षणिक वर्ष तसेच ठेवून */
+    openForm(sfMode, null, { currentClass: v.currentClass, academicYear: v.academicYear });
+    return id;
+  }
   backToList(true);
   return id;
 }
@@ -3133,6 +3150,7 @@ $('sf-back').onclick = () => backToList();
 $('sf-back-top').onclick = () => backToList();
 $('sf-save').onclick = e => busy(e.target, () => dateFieldsOk() ? saveStudent() : undefined);
 $('sf-save-top').onclick = e => busy(e.target, () => dateFieldsOk() ? saveStudent() : undefined);
+$('sf-next').onclick = e => busy(e.target, () => dateFieldsOk() ? saveStudent({ next: true }) : undefined);
 $('sf-del').onclick = e => busy(e.target, async () => {
   const s = students[editingId];
   if (!s || !confirm(t_().delQ(nm(s)))) return;
