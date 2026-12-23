@@ -1,4 +1,4 @@
-const CACHE = 'digischool-v11';
+const CACHE = 'digischool-v12';
 const SHELL = ['./', './index.html', './manifest.json', './logo.svg', './icon-192.png', './icon-512.png', './xlsx.full.min.js'];
 
 self.addEventListener('install', e => {
