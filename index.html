@@ -945,35 +945,35 @@ body.offline #toast{bottom:calc(122px + env(safe-area-inset-bottom))}
               <div id="st-thead" aria-hidden="true"><span>नाव</span><span>ज.नं.</span><span>वर्ग</span><span>स्थिती</span><span></span></div>
               <div id="st-rows"></div>
             </div>
+            <div class="panel" id="xl-panel">
+              <div class="bar"><h2 id="xl-h">Excel — माहिती आयात / एक्सपोर्ट</h2></div>
+              <details class="xlhelp"><summary><span id="xl-help-t">कसे भरायचे?</span></summary><p class="hint" id="xl-hint"></p></details>
+              <div class="xlrow">
+                <button class="btn alt" id="xl-exp" type="button">⬇︎ Excel एक्सपोर्ट</button>
+                <button class="btn alt" id="xl-tpl" type="button">⬇︎ रिकामा नमुना</button>
+              </div>
+              <label class="chk"><input type="checkbox" id="xl-aad"><span id="xl-aad-l">आधार क्रमांक समाविष्ट करा</span></label>
+              <div class="xlrow one">
+                <button class="btn primary" id="xl-imp" type="button">⬆︎ Excel आयात करा</button>
+              </div>
+              <div class="xlrow bkrow">
+                <button class="btn alt" id="bk-exp" type="button">⬇︎ पूर्ण बॅकअप (फोटोसह)</button>
+                <button class="btn alt" id="bk-imp" type="button">⬆︎ बॅकअप परत आणा</button>
+              </div>
+              <input type="file" id="xl-file" accept=".xlsx,.xls,.csv" class="hide" aria-hidden="true" tabindex="-1">
+              <input type="file" id="bk-file" accept=".json,application/json" class="hide" aria-hidden="true" tabindex="-1">
+            </div>
+            <div class="panel hide" id="st-admin">
+              <div class="bar"><h2>इयत्ता व व्यवस्थापन</h2></div>
+              <p class="hint">वर्षाअंती सर्वांची इयत्ता एकाच वेळी वाढवा. हटवलेले विद्यार्थी डस्टबिनमध्ये राहतात व तिथून परत आणता येतात.</p>
+              <div class="actions" style="margin-top:12px">
+                <button class="btn" id="st-promo" type="button">इयत्ता वाढ</button>
+                <button class="btn alt" id="st-bin" type="button">डस्टबिन <span id="st-bin-n" class="num"></span></button>
+              </div>
+            </div>
           </div>
 
 
-          <div class="panel" id="xl-panel">
-            <div class="bar"><h2 id="xl-h">Excel — माहिती आयात / एक्सपोर्ट</h2></div>
-            <details class="xlhelp"><summary><span id="xl-help-t">कसे भरायचे?</span></summary><p class="hint" id="xl-hint"></p></details>
-            <div class="xlrow">
-              <button class="btn alt" id="xl-exp" type="button">⬇︎ Excel एक्सपोर्ट</button>
-              <button class="btn alt" id="xl-tpl" type="button">⬇︎ रिकामा नमुना</button>
-            </div>
-            <label class="chk"><input type="checkbox" id="xl-aad"><span id="xl-aad-l">आधार क्रमांक समाविष्ट करा</span></label>
-            <div class="xlrow one">
-              <button class="btn primary" id="xl-imp" type="button">⬆︎ Excel आयात करा</button>
-            </div>
-            <div class="xlrow bkrow">
-              <button class="btn alt" id="bk-exp" type="button">⬇︎ पूर्ण बॅकअप (फोटोसह)</button>
-              <button class="btn alt" id="bk-imp" type="button">⬆︎ बॅकअप परत आणा</button>
-            </div>
-            <input type="file" id="xl-file" accept=".xlsx,.xls,.csv" class="hide" aria-hidden="true" tabindex="-1">
-            <input type="file" id="bk-file" accept=".json,application/json" class="hide" aria-hidden="true" tabindex="-1">
-          </div>
-          <div class="panel hide" id="st-admin">
-            <div class="bar"><h2>इयत्ता व व्यवस्थापन</h2></div>
-            <p class="hint">वर्षाअंती सर्वांची इयत्ता एकाच वेळी वाढवा. हटवलेले विद्यार्थी डस्टबिनमध्ये राहतात व तिथून परत आणता येतात.</p>
-            <div class="actions" style="margin-top:12px">
-              <button class="btn" id="st-promo" type="button">इयत्ता वाढ</button>
-              <button class="btn alt" id="st-bin" type="button">डस्टबिन <span id="st-bin-n" class="num"></span></button>
-            </div>
-          </div>
           <div id="st-form" class="hide">
             <div class="panel">
               <div class="bar sf-bar"><h2 id="sf-title"></h2>
