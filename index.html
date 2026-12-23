@@ -2741,17 +2741,21 @@ const FDEF = [
 const SEC_IDS = ['id', 'stu', 'sch', 'lc', 'par'];
 const LC_REQ = ['generalRegNo','surname','firstName','fatherName','motherName','dob','birthPlace','birthDistrict','religion','caste','motherTongue','admissionDate','admClass'];
 const LCX = LC_REQ.concat(['currentClass','leaveDate','leaveReason']);
-/* LC दस्तऐवजात जी माहिती छापली जाते ती सगळी भरली की "LC ✓".
-   छपाई/नोंद ही नंतरची गोष्ट - ती या अटीत नाही (नोंदवही व "दिलेले LC" वेगळे मोजतात).
-   (शेरा रिकामा चालतो, कारण रिकाम्या जागी "खाडाखोड नाही" छापले जाते.) */
-const LCF = LCX.concat(['bookNo','lcSerial','lcDate']);
-const lcDone = s => !miss(s, LCF).length;
+/* LCX = छपाईच्या वेळी विचारली जाणारी जुनी तपासणी (बदललेली नाही). */
 const ADM = ['address','mobile','fatherEdu','motherEdu'];
 /* प्रवेशासाठी लागणारी माहिती. जनरल रजि. नंबर इथे नाही - तो रजिस्टरात नोंद झाल्यावर येतो.
    आई-वडिलांचे शिक्षणही इथे नाही (कमी महत्त्वाचे). हे सगळं भरलं तेव्हाच "प्रवेश ✓". */
 const ADMF = ['surname','firstName','fatherName','motherName','dob','birthPlace','birthDistrict','religion',
   'caste','motherTongue','admissionDate','admClass','address','mobile','currentClass','academicYear'];
 const admDone = s => !miss(s, ADMF).length;
+/* "LC ✓" ची अट: प्रवेशाची सगळी माहिती (ADMF) + LC माहिती (शेरा सोडून)
+   + शैक्षणिक माहितीतील ५ रकाने ("यापूर्वीची शाळा" सोडून).
+   छपाई/नोंद या अटीत नाही (नोंदवही व "दिलेले LC" वेगळे मोजतात).
+   शेरा रिकामा चालतो, कारण रिकाम्या जागी "खाडाखोड नाही" छापले जाते. */
+const LCSCH = ['prevClass', 'currentClass', 'sinceDate', 'progress', 'conduct'];
+const LCL = ['bookNo', 'lcSerial', 'leaveDate', 'lcDate', 'leaveReason'];
+const LCF = [...new Set([...ADMF, ...LCSCH, ...LCL])];
+const lcDone = s => !miss(s, LCF).length;
 const miss = (s, keys) => keys.filter(k => !String(s[k] ?? '').trim());
 const nm = s => [s.firstName, s.fatherName, s.surname].filter(Boolean).join(' ');
 const fmtD = iso => iso ? iso.split('-').reverse().join('-') : '';
