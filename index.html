@@ -703,6 +703,49 @@ body.offline #toast{bottom:calc(122px + env(safe-area-inset-bottom))}
 .bpkind{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 var(--sp-3)}
 .bpkind button{min-height:52px;border:1.5px solid var(--rule);background:#fff;border-radius:12px;font-weight:700;font-size:var(--fs-15);color:var(--ink);cursor:pointer}
 .bpkind button.on{border-color:var(--accent);background:#e8f4f8;box-shadow:inset 0 0 0 1px var(--accent)}
+/* विद्यार्थी ओळखपत्र कार्ड (उभे / आडवे) */
+.sheet.cards{padding:6mm 0}
+.cardgrid{display:grid;gap:3mm;justify-content:center;align-content:start}
+.cardgrid.v{grid-template-columns:repeat(3,54mm)}
+.cardgrid.h{grid-template-columns:repeat(2,86mm)}
+.icard{box-sizing:border-box;border-radius:3mm;overflow:hidden;background:#fff;color:#000;display:flex;flex-direction:column;break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.icard.v{width:54mm;height:86mm}
+.icard.h{width:86mm;height:54mm}
+.icard .hd{background:#1c2b45;color:#fff;display:flex;flex-direction:column;align-items:center;text-align:center;gap:.3mm;padding:1.1mm 2mm 1.3mm;flex:none}
+.icard .hd .lg{width:4.4mm;height:4.4mm;object-fit:contain;background:#fff;border-radius:50%;flex:none;display:block;margin-bottom:.3mm}
+.icard .hd .hn{font-size:7.8px;line-height:1.14;font-weight:700;max-width:100%;text-align:center;overflow-wrap:anywhere}
+.icard .hd .hs{font-size:6.2px;line-height:1.15;font-weight:600;opacity:.9;max-width:100%;text-align:center;overflow-wrap:anywhere}
+.icard .hd .pill{margin-top:.5mm;font-size:6.2px;font-weight:700;line-height:1;padding:.55mm 2.2mm;border:.22mm solid rgba(255,255,255,.6);border-radius:99px;white-space:nowrap}
+.icard .wv{flex:none;height:3.6mm;background:#f5a524;position:relative}
+.icard .wv svg{display:block;width:100%;height:100%}
+.icard .pw{flex:none;box-sizing:border-box;background:#fff;border:.3mm solid #f5a524;border-radius:1.8mm;padding:.55mm}
+.icard .pw .ph{display:block;width:100%;height:100%;object-fit:cover;border-radius:1.3mm;background:#eef2f9}
+.icard .pw .no{display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-size:7.6px;color:#6b7f96;border:1px dashed #b9c6d8;border-radius:1.3mm;box-sizing:border-box;background:#f7fafd}
+.icard.v .pw{width:16mm;height:21mm;margin:-2.4mm auto 0;position:relative;z-index:2}
+.icard.v .nm{text-align:center;font-size:11px;font-weight:700;line-height:1.18;padding:.9mm 2mm 0;color:#1c2b45}
+.icard .cp{align-self:center;max-width:90%;background:#1c2b45;color:#f5a524;font-size:6.6px;font-weight:700;line-height:1;padding:.7mm 2.2mm;border-radius:99px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-sizing:border-box}
+.icard.v .cp{margin-top:.8mm}
+.icard .bx{flex:1;min-height:0;margin:.8mm 2.6mm .8mm;box-sizing:border-box;border:.25mm solid #c9d3e2;border-radius:1.4mm;background:#f7f9fc;padding:.9mm 1.4mm;display:flex;flex-direction:column;justify-content:space-evenly}
+.icard .rw{display:flex;gap:.8mm;font-size:7.9px;line-height:1.34}
+.icard .rw i{font-style:normal;color:#1c2b45;font-weight:700;width:12.6mm;flex:none;white-space:nowrap}
+.icard .rw span{font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#111}
+.icard .ft{margin-top:auto;flex:none;background:#1c2b45;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:1.5mm;padding:.9mm 2.6mm;font-size:6.2px;font-weight:700}
+.icard .ft span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.icard.h{border:.25mm solid #1c2b45}
+.icard.h .hd{flex-direction:row;align-items:center;justify-content:space-between;gap:2mm;text-align:left;padding:1.2mm 2.2mm}
+.icard.h .hl{display:flex;align-items:center;gap:1.2mm;min-width:0;flex:1;text-align:left}
+.icard.h .hd .lg{width:4.2mm;height:4.2mm;margin:0;flex:none}
+.icard.h .hd .hn{font-size:7.8px;line-height:1.15;text-align:left}
+.icard.h .ypill{flex:none;background:#f5a524;color:#1c2b45;font-size:6.6px;font-weight:700;line-height:1;padding:.75mm 2mm;border-radius:99px;white-space:nowrap}
+.icard.h .sub{flex:none;background:#eef3f9;color:#1c2b45;font-size:6.2px;font-weight:700;text-align:center;padding:.75mm 2mm;border-bottom:.25mm solid #cfdae8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.icard.h .bd{display:flex;gap:3mm;padding:1.5mm 2.6mm .8mm;flex:1;min-height:0;align-items:center}
+.icard.h .pw{width:18mm;height:23mm;margin:0;position:static;z-index:auto;align-self:center}
+.icard.h .rt{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;align-self:stretch}
+.icard.h .rws{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-evenly}
+.icard.h .nm{font-size:10.6px;font-weight:700;line-height:1.16;color:#1c2b45;max-width:100%;overflow-wrap:anywhere;margin-bottom:.7mm}
+.icard.h .rw{font-size:7.8px;line-height:1.46}
+.icard.h .rw i{width:14mm}
+.icard.h .ft{margin-top:auto;flex:none;background:#eef3f9;color:#1c2b45;border-top:.25mm dashed #a8b7c9;display:flex;justify-content:space-between;align-items:center;gap:1.5mm;padding:.8mm 2.6mm;font-size:6.2px;font-weight:700}
 .bpprog{margin:var(--sp-3) 0 0}
 .bpprog .pt{font-size:var(--fs-13);color:var(--muted);font-weight:600;margin-bottom:6px}
 .bpprog .pb{height:8px;border-radius:99px;background:#e6ecf4;overflow:hidden}
@@ -1242,10 +1285,12 @@ body.offline #toast{bottom:calc(122px + env(safe-area-inset-bottom))}
       <button class="sclose" id="bp-close" type="button" aria-label="बंद करा">✕</button>
     </div>
     <div class="sbody">
-      <p class="slead">एका वर्गातील सर्व विद्यार्थ्यांचे कागदपत्र एकाच वेळी छापा. प्रत्येक विद्यार्थी एका पानावर येईल.</p>
+      <p class="slead">एका वर्गातील सर्व विद्यार्थ्यांचे कागदपत्र एकाच वेळी छापा. ओळखपत्र कार्ड एका A4 वर ९–१० येतात; बाकी कागदपत्रे प्रत्येकी एक पान.</p>
       <div class="bpkind" id="bp-kind">
         <button type="button" data-k="bf" class="on">बोनाफाईड</button>
-        <button type="button" data-k="id">ओळखपत्र</button>
+        <button type="button" data-k="cv">ओळखपत्र कार्ड — उभे</button>
+        <button type="button" data-k="ch">ओळखपत्र कार्ड — आडवे</button>
+        <button type="button" data-k="id">खेळ-उड्डाण ओळखपत्र</button>
       </div>
       <label for="bp-class">वर्ग</label>
       <select id="bp-class"></select>
@@ -2507,9 +2552,9 @@ const T = {
     nextRegToast:'यादीतील सर्वात मोठा क्रमांक + १ भरला. रजिस्टरशी जुळतो का तपासा.',
     lcMissQ: l => 'LC साठी ही माहिती बाकी आहे:\n' + l + '\n\nतरीही पुढे जायचे?',
     reasons:[['पालकांच्या स्थलांतरामुळे'], ['पुढील शिक्षणासाठी दुसऱ्या शाळेत प्रवेश'], ['पालकांच्या विनंतीवरून'], ['वर्ग पूर्ण केला']],
-    pv:{ adm:'प्रवेश अर्ज', admg:'प्रवेश अर्ज (जुना)', lc:'LC', ng:'निर्गम उतारा', id:'ओळखपत्र', bf:'बोनाफाईड' },
+    pv:{ adm:'प्रवेश अर्ज', admg:'प्रवेश अर्ज (जुना)', lc:'LC', ng:'निर्गम उतारा', id:'ओळखपत्र', bf:'बोनाफाईड', cv:'ओळखपत्र कार्ड (उभे)', ch:'ओळखपत्र कार्ड (आडवे)' },
     repNg:'निर्गम उतारा पहा / छापा', repNgView:'निर्गम उतारा पहा',
-    repId:'ओळखपत्र पहा / छापा', repIdView:'ओळखपत्र पहा',
+    repId:'खेळ-उड्डाण ओळखपत्र', repIdView:'खेळ-उड्डाण ओळखपत्र पहा',
     repBf:'बोनाफाईड पहा / छापा', repBfView:'बोनाफाईड पहा',
     idLock:'ओळखपत्र प्रिंट फक्त मुख्याध्यापक (Admin) करू शकतात. तुम्ही preview पाहू शकता.',
     idLockToast:'ओळखपत्र प्रिंट फक्त मुख्याध्यापक करू शकतात.',
@@ -2593,9 +2638,9 @@ const T = {
     nextRegToast:'Filled highest number in the list + 1. Check it against your register.',
     lcMissQ: l => 'These details are pending for the LC:\n' + l + '\n\nContinue anyway?',
     reasons:[["Due to parents' migration"], ['Admitted to another school for further education'], ["On parents' request"], ['Completed the standard']],
-    pv:{ adm:'Admission form', admg:'Admission form (old)', lc:'LC', ng:'Leaving record', id:'ID card' },
+    pv:{ adm:'Admission form', admg:'Admission form (old)', lc:'LC', ng:'Leaving record', id:'Khel-Udaan ID card', bf:'Bonafide', cv:'ID card (portrait)', ch:'ID card (landscape)' },
     repNg:'View / print leaving record', repNgView:'View leaving record',
-    repId:'View / print ID card', repIdView:'View ID card',
+    repId:'View / print Khel-Udaan ID card', repIdView:'View Khel-Udaan ID card',
     repBf:'View / print bonafide', repBfView:'View bonafide',
     idLock:'Only the headmaster (Admin) can print the ID card. You can preview it.',
     idLockToast:'Only the headmaster can print the ID card.',
@@ -3546,8 +3591,10 @@ async function openReport(kind) {
   sh.classList.toggle('ng', kind === 'ng');
   sh.classList.toggle('idc', kind === 'id');
   sh.classList.toggle('bf', kind === 'bf');
+  sh.classList.toggle('cards', kind === 'cv' || kind === 'ch');
   sh.innerHTML = kind === 'adm' ? reportAdm(s, p, sfPhoto) : kind === 'admg' ? reportAdmGov(s, p, sfPhoto) : kind === 'ng' ? reportNirgam(s, p)
     : kind === 'id' ? reportIdCard(s, p, sfPhoto) : kind === 'bf' ? reportBonafide(s, p, sfPhoto)
+    : (kind === 'cv' || kind === 'ch') ? cardGrid([s], p, { [s.id]: sfPhoto }, kind === 'cv' ? 'v' : 'h')
     : (LANG === 'en' ? reportLcEn(s, p) : reportLcMr(s, p));
   $('v-print').classList.remove('big');
   const pw = kind === 'ng' ? 1123 : 794;
@@ -3939,6 +3986,59 @@ $('bin-list').onclick = e => {
   });
 };
 
+/* ---------- विद्यार्थी ओळखपत्र कार्ड (उभे / आडवे) ---------- */
+const sPh = d => (typeof d === 'string' && d.length < 900000 && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(d)) ? d : '';
+function reportCard(s, p, photo, o) {
+  const en = LANG === 'en';
+  const yr = en ? acadYear() : dvNum(acadYear());
+  const ph = sPh(photo) ? '<img class="ph" src="' + sPh(photo) + '" alt="">'
+    : '<div class="ph no">' + (en ? 'Photo' : 'फोटो') + '</div>';
+  const rw = (a, b) => '<div class="rw"><i>' + a + ' :</i><span>' + (b ? esc(b) : '—') + '</span></div>';
+  const lg = safeLogo(p.logo);
+  /* शाळेचे नाव; खूप लांब नाव असेल तर अक्षर थोडे लहान, म्हणजे दोन ओळींत बसते */
+  const sN = String(p.name || '').trim();
+  const nFs = sN.length > 62 ? ' style="font-size:7.2px"' : sN.length > 44 ? ' style="font-size:7.5px"' : '';
+  const tl = String(p.taluka || '').trim(), ds = String(p.district || '').trim(), vil = String(p.village || '').trim();
+  const sub = [tl ? (en ? 'Ta. ' : 'ता. ') + tl : '', ds ? (en ? 'Dist. ' : 'जि. ') + ds : ''].filter(Boolean).join(', ');
+  const cls = String(s.currentClass || '').trim().replace(/^(इयत्ता|Class)\s*/i, '');
+  const ud = String(p.udise || '').trim();
+  const n = '<div class="nm">' + esc(nm(s)) + '</div>';
+  if (o === 'h') {
+    /* आडवे: नाव डावीकडे, वर्ष उजवीकडे; खाली पट्टी; फोटो डावीकडे व माहिती उजवीकडे */
+    const lbh = en ? ['Class', 'Reg. No.', 'DOB', 'Parent', 'Mobile', 'PEN No.']
+      : ['इयत्ता', 'रजि. नं.', 'जन्मदिनांक', 'पालक', 'मोबाईल', 'PEN क्र.'];
+    const rr = String(s.generalRegNo || '').trim();
+    const rows = rw(lbh[0], cls) + rw(lbh[1], rr) + rw(lbh[2], fmtD(s.dob)) +
+      rw(lbh[3], s.fatherName || s.motherName) + rw(lbh[4], s.mobile) + rw(lbh[5], s.pen);
+    const place = [vil, tl ? (en ? 'Ta. ' : 'ता. ') + tl : '', ds ? (en ? 'Dist. ' : 'जि. ') + ds : '']
+      .filter(Boolean).join(', ');
+    return '<div class="icard h">' +
+      '<div class="hd"><span class="hl">' + (lg ? '<img class="lg" src="' + lg + '" alt="">' : '') +
+      '<b class="hn"' + nFs + '>' + esc(sN) + '</b></span>' +
+      '<span class="ypill">' + esc(yr) + '</span></div>' +
+      '<div class="sub">' + (en ? 'Student ID Card' : 'विद्यार्थी ओळखपत्र') + ' • UDISE: ' + (ud ? esc(ud) : '—') + '</div>' +
+      '<div class="bd"><div class="pw">' + ph + '</div><div class="rt">' + n + '<div class="rws">' + rows + '</div></div></div>' +
+      '<div class="ft"><span>' + (place ? esc(place) : '—') + '</span><span>' + (en ? 'Principal' : 'मुख्याध्यापक सही') + '</span></div>' +
+      '</div>';
+  }
+  /* उभे: मध्यभागी लोगो, नाव, ता./जि., ओळखपत्र पट्टी, सोनेरी लाट, फोटो, नाव, वर्ग, माहितीचा खोका */
+  const lb = en ? ['Reg. No.', 'DOB', 'Parent', 'Mobile', 'Address', 'PEN No.']
+    : ['रजि. नं.', 'जन्मदिनांक', 'पालक', 'मोबाईल', 'पत्ता', 'PEN क्र.'];
+  const rows = rw(lb[0], s.generalRegNo) + rw(lb[1], fmtD(s.dob)) + rw(lb[2], s.fatherName || s.motherName) +
+    rw(lb[3], s.mobile) + rw(lb[4], s.address) + rw(lb[5], s.pen);
+  const hd = '<div class="hd">' + (lg ? '<img class="lg" src="' + lg + '" alt="">' : '') +
+    '<b class="hn"' + nFs + '>' + esc(sN) + '</b>' + (sub ? '<span class="hs">' + esc(sub) + '</span>' : '') +
+    '<span class="pill">' + (en ? 'ID Card' : 'ओळखपत्र') + ' • ' + esc(yr) + '</span></div>' +
+    '<div class="wv"><svg viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M0,0 H100 V5 C68,16 32,16 0,5 Z" fill="#1c2b45"/></svg></div>';
+  const cp = '<div class="cp">' + (en ? 'Class : ' : 'इयत्ता : ') + esc(cls || '—') + '</div>';
+  const ft = '<div class="ft"><span>UDISE: ' + (ud ? esc(ud) : '—') +
+    '</span><span>' + (en ? 'Principal' : 'मुख्याध्यापक सही') + '</span></div>';
+  return '<div class="icard v">' + hd + '<div class="pw">' + ph + '</div>' + n + cp + '<div class="bx">' + rows + '</div>' + ft + '</div>';
+}
+function cardGrid(list, p, photos, o) {
+  return '<div class="cardgrid ' + o + '">' + list.map(s => reportCard(s, p, photos[s.id] || '', o)).join('') + '</div>';
+}
+
 /* ---------- एकत्र छपाई: वर्गानुसार बोनाफाईड / ओळखपत्र ---------- */
 let bpKind = 'bf', bpStop = false, bpBusy = false;
 function bpClasses() {
@@ -3950,7 +4050,8 @@ function bpClasses() {
 function bpCount() {
   const cls = $('bp-class') ? $('bp-class').value : '';
   const n = liveStudents().filter(s => String(s.currentClass || '').trim() === cls).length;
-  $('bp-n').textContent = n ? n + ' विद्यार्थी · ' + n + (n === 1 ? ' पान' : ' पाने') + ' (A4 उभे)' : 'या वर्गात विद्यार्थी नाही';
+  const pg = n ? Math.ceil(n / (bpKind === 'cv' ? 9 : bpKind === 'ch' ? 10 : 1)) : 0;
+  $('bp-n').textContent = n ? n + ' विद्यार्थी · ' + pg + (pg === 1 ? ' पान' : ' पाने') + ' (A4 उभे)' : 'या वर्गात विद्यार्थी नाही';
   $('bp-go').disabled = !n;
 }
 function bpRender() {
@@ -4001,8 +4102,9 @@ $('bp-go').onclick = async () => {
   const list = liveStudents().filter(s => String(s.currentClass || '').trim() === cls)
     .sort((a, b) => (parseInt(a.generalRegNo) || 1e9) - (parseInt(b.generalRegNo) || 1e9) || nm(a).localeCompare(nm(b), 'mr'));
   if (!list.length) return toast('या वर्गात विद्यार्थी नाही.', true);
-  const docName = bpKind === 'bf' ? 'बोनाफाईड' : 'ओळखपत्र';
-  if (!confirm(list.length + ' विद्यार्थ्यांचे ' + docName + ' एकत्र तयार होतील.\nप्रत्येक विद्यार्थी एका पानावर (A4 उभे).\n\nपुढे जायचं?')) return;
+  const isCard = bpKind === 'cv' || bpKind === 'ch', per = bpKind === 'cv' ? 9 : 10;
+  const docName = bpKind === 'bf' ? 'बोनाफाईड' : bpKind === 'id' ? 'खेळ-उड्डाण ओळखपत्र' : 'ओळखपत्र कार्ड';
+  if (!confirm(list.length + ' विद्यार्थ्यांचे ' + docName + ' एकत्र तयार होतील.\n' + (isCard ? 'एका A4 पानावर ' + per + ' कार्ड (कापून वापरा).' : 'प्रत्येक विद्यार्थी एका पानावर (A4 उभे).') + '\n\nपुढे जायचं?')) return;
   bpBusy = true; bpStop = false;
   $('bp-go').disabled = true; $('bp-stop').classList.remove('hide');
   try {
@@ -4010,7 +4112,11 @@ $('bp-go').onclick = async () => {
     if (bpStop) { toast('थांबवले.'); return; }
     const p = (school && school.profile) || {};
     const pages = [];
-    for (let i = 0; i < list.length; i++) {
+    if (isCard) {
+      const o = bpKind === 'cv' ? 'v' : 'h';
+      for (let i = 0; i < list.length; i += per) pages.push('<div class="sheet cards">' + cardGrid(list.slice(i, i + per), p, photos, o) + '</div>');
+    }
+    if (!isCard) for (let i = 0; i < list.length; i++) {
       if (bpStop) { toast('थांबवले.'); return; }
       const s = list[i];
       pages.push('<div class="sheet ' + (bpKind === 'bf' ? 'bf' : 'idc') + '">' +
