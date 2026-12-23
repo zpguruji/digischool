@@ -926,7 +926,7 @@ body.offline #toast{bottom:calc(122px + env(safe-area-inset-bottom))}
             <button class="tile t2" data-go="lcreg" type="button"><span class="ic"><svg aria-hidden="true"><use href="#i-lc"/></svg></span><b id="d-lc">0</b><span id="d-l-lc"></span></button>
             <button class="tile t3" data-go="reg" type="button"><span class="ic"><svg aria-hidden="true"><use href="#i-reg"/></svg></span><b id="d-reg">0</b><span id="d-l-reg"></span></button>
             <button class="tile t4" data-go="lc" type="button"><span class="ic"><svg aria-hidden="true"><use href="#i-inc"/></svg></span><b id="d-inc">0</b><span id="d-l-inc"></span></button>
-            <button class="tile t2" id="t-left" type="button"><span class="ic"><svg aria-hidden="true"><use href="#i-reg"/></svg></span><b id="d-left">0</b><span>शाळा सोडलेले</span></button>
+            <button class="tile t2" id="t-left" data-go="left" type="button"><span class="ic"><svg aria-hidden="true"><use href="#i-reg"/></svg></span><b id="d-left">0</b><span>शाळा सोडलेले</span></button>
             <button class="tile t3 link" id="t-bulklc" type="button"><span class="ic"><svg aria-hidden="true"><use href="#i-lc"/></svg></span><b>एकत्रित LC</b><span>एकत्र प्रिंट</span></button>
             <button class="tile t5 link" id="t-bprint" type="button"><span class="ic"><svg aria-hidden="true"><use href="#i-reg"/></svg></span><b>एकत्र छपाई</b><span>बोनाफाईड · ओळखपत्र</span></button>
             <button class="tile t7 link hide" id="t-promo" type="button"><span class="ic"><svg aria-hidden="true"><use href="#i-up"/></svg></span><b>इयत्ता वाढ</b><span>पुढील वर्गात</span></button>
@@ -1003,6 +1003,8 @@ body.offline #toast{bottom:calc(122px + env(safe-area-inset-bottom))}
                 <button data-f="reg" type="button"></button>
                 <button data-f="lc" type="button"></button>
                 <button data-f="adm" type="button"></button>
+                <button data-f="left" type="button"></button>
+                <button data-f="aad" type="button"></button>
                 <select id="st-class" aria-label="वर्ग"><option value=""></option></select>
               </div>
               <div id="st-thead" aria-hidden="true"><span>नाव</span><span>ज.नं.</span><span>वर्ग</span><span>स्थिती</span><span></span></div>
@@ -2517,7 +2519,7 @@ const T = {
   mr: {
     students:'विद्यार्थी', addAdm:'+ प्रवेश फॉर्म', addReg:'+ रजिस्टर एंट्री', newStu:'+ नवीन विद्यार्थी',
     hint:'नवीन विद्यार्थी: प्रवेश फॉर्म. जुना विद्यार्थी (LC साठी): रजिस्टर एंट्री.',
-    search:'नाव, PEN किंवा जनरल रजि. नं. शोधा', fAll:'सर्व', fReg:'रजिस्टर नं. बाकी', fLc:'LC अपूर्ण', fAdm:'प्रवेश अपूर्ण', allClass:'सर्व वर्ग',
+    search:'नाव, PEN किंवा जनरल रजि. नं. शोधा', fAll:'सर्व', fReg:'रजिस्टर नं. बाकी', fLc:'LC अपूर्ण', fAdm:'प्रवेश अपूर्ण', fLeft:'शाळा सोडलेले', fAad:'आधार बाकी', allClass:'सर्व वर्ग',
     back:'← यादी', save:'जतन करा', next:'जतन + पुढचा', del:'विद्यार्थी हटवा', printH:'कागदपत्रे', repAdm:'प्रवेश अर्ज (नवीन)', repAdmOld:'प्रवेश अर्ज (जुना)', repLc:'LC पहा / प्रिंट करा', repLcView:'LC पहा (Preview)',
     close:'← परत', tAdm:'नवीन प्रवेश फॉर्म', tReg:'रजिस्टर एंट्री (जुना विद्यार्थी)', tEdit:'विद्यार्थी माहिती',
     secs:{ id:'ओळख', stu:'विद्यार्थ्याची माहिती', sch:'शैक्षणिक माहिती', lc:'शाळा सोडल्याची / LC माहिती', par:'पालकांची माहिती (प्रवेश फॉर्म)' },
@@ -2603,7 +2605,7 @@ const T = {
   en: {
     students:'Students', addAdm:'+ Admission form', addReg:'+ Register entry', newStu:'+ New student',
     hint:'New student: Admission form. Older student (for LC): Register entry.',
-    search:'Search by name, PEN or General Register No.', fAll:'All', fReg:'Reg. No. pending', fLc:'LC incomplete', fAdm:'Admission incomplete', allClass:'All classes',
+    search:'Search by name, PEN or General Register No.', fAll:'All', fReg:'Reg. No. pending', fLc:'LC incomplete', fAdm:'Admission incomplete', fLeft:'Left school', fAad:'Aadhaar pending', allClass:'All classes',
     back:'← List', save:'Save', next:'Save + next', del:'Delete student', printH:'Documents', repAdm:'Admission form (new)', repAdmOld:'Admission form (old)', repLc:'View / print LC', repLcView:'View LC (Preview)',
     close:'← Back', tAdm:'New admission form', tReg:'Register entry (older student)', tEdit:'Student details',
     secs:{ id:'Identity', stu:"Student's information", sch:'Academic information', lc:'Leaving / LC details', par:"Parent's information (admission form)" },
@@ -3119,6 +3121,8 @@ function renderStudents() {
     if (stFilter === 'reg') return !s.generalRegNo;
     if (stFilter === 'lc') return miss(s, LC_REQ).length > 0;
     if (stFilter === 'adm') return miss(s, ADM).length > 0;
+    if (stFilter === 'left') return !!String(s.leaveDate || '').trim();
+    if (stFilter === 'aad') return !String(s.aadhaar || '').trim();
     return true;
   }).sort((a, b) => (parseInt(a.generalRegNo) || 1e9) - (parseInt(b.generalRegNo) || 1e9));
   $('st-count').textContent = '(' + rows.length + ' / ' + all.length + ')';
@@ -3700,6 +3704,9 @@ document.querySelectorAll('.tile[data-go]').forEach(b => { b.onclick = () => {
   stFilter = b.dataset.go;
   document.querySelectorAll('#st-chips button').forEach(x => x.classList.toggle('on', x.dataset.f === stFilter));
   tab('students');
+  /* tab() मधला loadStudents() आधीच लोड झालेली यादी पुन्हा रंगवत नाही,
+     म्हणून निवडलेला फिल्टर लागू करून यादी इथेच रंगवा. */
+  if (stLoaded) renderStudents();
 }; });
 $('q-adm').onclick = () => { tab('students'); loadStudents().then(() => openForm('adm')).catch(e => toast(emsg(e), true)); };
 $('q-reg').onclick = () => { tab('students'); loadStudents().then(() => openForm('reg')).catch(e => toast(emsg(e), true)); };
@@ -3746,7 +3753,6 @@ function openBulk() {
   openPanel('v-bulk');
 }
 $('t-bulklc').onclick = openBulk;
-$('t-left').onclick = openBulk;
 $('bk-close').onclick = closePanel;
 $('bk-cancel').onclick = closePanel;
 $('bk-list').onchange = e => {
