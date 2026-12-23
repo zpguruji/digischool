@@ -556,6 +556,14 @@ td b{font-weight:600}
 .bkrow .bkm b{display:block;font-size:var(--fs-14);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .bkrow .bkm small{color:var(--muted);font-size:var(--fs-12)}
 .bkrow .done{font-size:var(--fs-12);color:#0b7a4b;font-weight:600;flex:none}
+.bkwarn{margin:12px 0 0;border:1px solid #efc46a;background:#fff9ec;border-radius:10px;padding:10px 12px}
+.bkwarn>b{display:block;font-size:var(--fs-14);margin-bottom:4px}
+.bkwarn .wrow{display:flex;gap:8px;align-items:baseline;padding:6px 0;border-top:1px solid #f3e3c2}
+.bkwarn .wrow:first-of-type{border-top:0}
+.bkwarn .wrow b{flex:none;max-width:46%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:var(--fs-13)}
+.bkwarn .wrow small{color:var(--danger);font-size:var(--fs-12)}
+.bkwarn .wissued{margin:8px 0 0;font-size:var(--fs-13);color:#0b7a4b;font-weight:600}
+.bkwarn .whint{margin:6px 0 0;font-size:var(--fs-12);color:var(--muted)}
 .sheetbulk{background:transparent;width:auto;height:auto;padding:0;box-shadow:none;overflow:visible}
 @media print{
   .sheetbulk .sheet{break-after:page;page-break-after:always;margin:0}
@@ -1236,6 +1244,7 @@ body.offline #toast{bottom:calc(122px + env(safe-area-inset-bottom))}
         <span id="bk-count">0 निवडले</span>
       </div>
       <div id="bk-list"></div>
+      <div id="bk-warn" class="bkwarn hide"></div>
       <div class="xlacts">
         <button class="btn alt" id="bk-cancel" type="button">रद्द करा</button>
         <button class="btn primary" id="bk-go" type="button">निवडलेल्या LC तयार करा</button>
@@ -3599,7 +3608,8 @@ async function openReport(kind) {
   if (!id) return;
   const s = students[id], t = t_();
   if (lc) {
-    const m = miss(s, LCX);
+    /* छपाईपूर्वीची तपासणीही "LC ✓" च्याच नव्या यादीवर (v96 पासून) */
+    const m = miss(s, LCF);
     if (m.length && !confirm(t.lcMissQ(m.map(k => FL[k]).join(', ')))) return;
   }
   curRep = { kind, id };
@@ -3740,11 +3750,33 @@ $('t-backup').onclick = () => { tab('students'); };
 
 /* ---------- एकत्रित LC (bulk) ---------- */
 let bulkSel = new Set();
+let bkOk = null;   /* अपूर्ण यादी दाखवल्यावरच दुसऱ्या टॅपला छपाई सुरू होते */
+const BK_GO = 'निवडलेल्या LC तयार करा';
+function bkClear() {
+  bkOk = null;
+  const w = $('bk-warn'); if (w) { w.classList.add('hide'); w.innerHTML = ''; }
+  const g = $('bk-go'); if (g) g.textContent = BK_GO;
+}
+/* शाळेला न दिसता एकही विद्यार्थी वगळला जाऊ नये - नाव व बाकी रकाने दाखवा */
+function bkWarn(badList, okCount, issuedCount) {
+  const w = $('bk-warn'); if (!w) return;
+  w.innerHTML = (badList.length ? '<b>' + badList.length + ' विद्यार्थी अपूर्ण असल्याने वगळले जातील</b>' +
+    badList.map(x => '<div class="wrow"><b>' + esc(nm(x.s)) + '</b><small>बाकी: ' + esc(x.m.map(k => FL[k]).join(', ')) + '</small></div>').join('') : '') +
+    (issuedCount ? '<p class="wissued">' + issuedCount + ' जणांचा LC आधीच दिला आहे — ते या छपाईत येत नाहीत.</p>' : '') +
+    '<p class="whint">' + (okCount
+      ? okCount + ' विद्यार्थ्यांची माहिती पूर्ण आहे. खालच्या बटणाला पुन्हा दाबल्यावर फक्त त्यांच्याच LC तयार होतील.'
+      : 'छपाईसाठी तयार विद्यार्थी नाही — एकही LC तयार होणार नाही.') + '</p>';
+  w.classList.remove('hide');
+  $('bk-go').textContent = okCount ? ('अपूर्ण वगळून तयार करा (' + okCount + ')') : BK_GO;
+  bkOk = okCount ? true : null;
+  if (w.scrollIntoView) w.scrollIntoView({ block: 'nearest' });
+}
 function bulkEligible() {
   return liveStudents().filter(s => String(s.leaveDate || '').trim())
     .sort((a, b) => nm(a).localeCompare(nm(b), 'mr'));
 }
 function bulkRender() {
+  bkClear();
   const box = $('bk-list'); if (!box) return;
   const list = bulkEligible();
   if (!list.length) {
@@ -3774,6 +3806,7 @@ $('bk-list').onchange = e => {
   const c = e.target.closest('input[type=checkbox]'); if (!c) return;
   if (c.checked) bulkSel.add(c.dataset.id); else bulkSel.delete(c.dataset.id);
   $('bk-count').textContent = bulkSel.size + ' निवडले';
+  bkClear();
 };
 $('bk-all').onchange = e => {
   const on = e.target.checked;
@@ -3823,10 +3856,24 @@ $('bk-go').onclick = e => busy(e.target, async () => {
   if (me.role !== 'admin') return toast('LC प्रिंट फक्त मुख्याध्यापक करू शकतात.', true);
   const ids = [...bulkSel];
   if (!ids.length) return toast('किमान एक विद्यार्थी निवडा.', true);
-  const okIds = ids.filter(id => !miss(students[id], LCX).length);
-  const bad = ids.length - okIds.length;
-  if (!okIds.length) return toast('निवडलेल्या विद्यार्थ्यांची LC साठीची माहिती अपूर्ण आहे. आधी प्रोफाइल पूर्ण करा.', true);
-  if (!confirm(okIds.length + ' विद्यार्थ्यांच्या LC तयार होतील' + (bad ? ' (' + bad + ' अपूर्ण माहितीमुळे वगळले)' : '') + '.\n\nपुढे जायचं?')) return;
+  /* "LC ✓" च्याच नव्या यादीवर (v96 पासून).
+     आधीच LC दिलेले विद्यार्थी अपूर्ण नाहीत आणि या छपाईतही येत नाहीत - त्यांची वेगळी ओळ. */
+  const issued = ids.filter(id => students[id] && students[id].lcIssued);
+  const rest = ids.filter(id => students[id] && !students[id].lcIssued);
+  const okIds = rest.filter(id => !miss(students[id], LCF).length);
+  const badList = rest.filter(id => miss(students[id], LCF).length)
+    .map(id => ({ s: students[id], m: miss(students[id], LCF) }))
+    .sort((a, b) => nm(a.s).localeCompare(nm(b.s), 'mr'));
+  if ((badList.length || issued.length) && !bkOk) {
+    bkWarn(badList, okIds.length, issued.length);
+    if (!okIds.length) return toast(badList.length
+      ? 'निवडलेल्या विद्यार्थ्यांची LC साठीची माहिती अपूर्ण आहे.'
+      : 'निवडलेल्या सर्वांचा LC आधीच दिला आहे.', true);
+    return;   /* यादी दाखवली - दुसऱ्या टॅपला छपाई */
+  }
+  if (!okIds.length) return toast('छपाईसाठी तयार विद्यार्थी नाही.', true);
+  if (!bkOk && !confirm(okIds.length + ' विद्यार्थ्यांच्या LC तयार होतील.\n\nपुढे जायचं?')) return;
+  bkClear();
   try { await ensureLcSerials(okIds); }
   catch (err) {
     console.error(err);
