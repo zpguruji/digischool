@@ -1,5 +1,5 @@
-const CACHE = 'digischool-v3';
-const SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './xlsx.full.min.js'];
+const CACHE = 'digischool-v8';
+const SHELL = ['./', './index.html', './manifest.json', './logo.svg', './icon-192.png', './icon-512.png', './xlsx.full.min.js'];
 
 self.addEventListener('install', e => {
   e.waitUntil(
