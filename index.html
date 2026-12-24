@@ -1281,7 +1281,7 @@ body.offline #toast{bottom:calc(122px + env(safe-area-inset-bottom))}
       <button class="sclose" id="bin-close" type="button" aria-label="बंद करा">✕</button>
     </div>
     <div class="sbody">
-      <p class="slead">हटवलेले विद्यार्थी. येथून परत आणता येतात. कायमचे डिलीट फक्त याच ठिकाणाहून होते.</p>
+      <p class="slead" id="bin-lead">हटवलेले विद्यार्थी. येथून परत आणता येतात. कायमचे डिलीट फक्त याच ठिकाणाहून होते.</p>
       <div id="bin-list"></div>
       <div class="actions" style="margin-top:14px"><button class="btn alt" id="bin-cancel" type="button">बंद करा</button></div>
     </div>
@@ -3974,7 +3974,7 @@ function prRender() {
   $('pr-go').disabled = !p.move.length && !fin.length;
 }
 function openPromo() {
-  if (!me || me.role !== 'admin') return toast('हे फक्त मुख्याध्यापक (Admin) करू शकतात.', true);
+  if (!me) return;
   if (!stLoaded) return toast('विद्यार्थी यादी लोड होत आहे — थोड्या वेळाने पुन्हा पहा.', true);
   prRender(); openPanel('v-promo');
 }
@@ -4032,11 +4032,17 @@ function binCount() {
   const n = deletedList().length;
   const el = $('st-bin-n'); if (el) el.textContent = n ? '(' + n + ')' : '';
   if ($('st-admin')) $('st-admin').classList.toggle('hide', !admin);
-  ['t-promo', 't-bin'].forEach(id => { const b = $(id); if (b) b.classList.toggle('hide', !admin); });
+  /* इयत्ता वाढ व डस्टबिन दोन्ही भूमिकांना दिसतात. डस्टबिन staff साठी फक्त पाहण्यासाठी. */
+  ['t-promo', 't-bin'].forEach(id => { const b = $(id); if (b) b.classList.remove('hide'); });
   const tn = $('t-bin-n'); if (tn) tn.textContent = n ? n + ' विद्यार्थी' : 'रिकामे';
 }
 function binRender() {
   const box = $('bin-list'); if (!box) return;
+  const admin = !!(me && me.role === 'admin');
+  const lead = $('bin-lead');
+  if (lead) lead.textContent = admin
+    ? 'हटवलेले विद्यार्थी. येथून परत आणता येतात. कायमचे डिलीट फक्त याच ठिकाणाहून होते.'
+    : 'हटवलेले विद्यार्थी — फक्त पाहण्यासाठी. परत आणणे व कायमचे डिलीट करणे फक्त मुख्याध्यापक करू शकतात.';
   const list = deletedList();
   if (!list.length) { box.innerHTML = '<p class="lrempty">डस्टबिन रिकामे आहे.</p>'; return; }
   box.innerHTML = list.map(s => {
@@ -4044,13 +4050,14 @@ function binRender() {
     const sub = [s.currentClass ? 'इयत्ता ' + s.currentClass : '',
       s.generalRegNo ? 'ज.नं. ' + s.generalRegNo : '',
       d && !isNaN(d.getTime()) ? 'हटवले: ' + fmtDT(d) : ''].filter(Boolean).join(' · ');
-    return '<div class="binrow"><div class="binm"><b>' + esc(nm(s) || '—') + '</b><small>' + esc(sub) + '</small></div>' +
-      '<div class="bina"><button class="btn sm alt" data-act="restore" data-id="' + esc(s.id) + '" type="button">परत आणा</button>' +
-      '<button class="btn sm danger" data-act="purge" data-id="' + esc(s.id) + '" data-nm="' + esc(nm(s)) + '" type="button">कायमचे डिलीट</button></div></div>';
+    /* staff ला फक्त यादी - कोणतीही क्रिया नाही */
+    const acts = admin ? '<div class="bina"><button class="btn sm alt" data-act="restore" data-id="' + esc(s.id) + '" type="button">परत आणा</button>' +
+      '<button class="btn sm danger" data-act="purge" data-id="' + esc(s.id) + '" data-nm="' + esc(nm(s)) + '" type="button">कायमचे डिलीट</button></div>' : '';
+    return '<div class="binrow"><div class="binm"><b>' + esc(nm(s) || '—') + '</b><small>' + esc(sub) + '</small></div>' + acts + '</div>';
   }).join('');
 }
 function openBin() {
-  if (!me || me.role !== 'admin') return;
+  if (!me) return;
   binRender(); openPanel('v-bin');
 }
 $('st-bin').onclick = openBin;
@@ -4059,6 +4066,7 @@ $('bin-close').onclick = closePanel;
 $('bin-cancel').onclick = closePanel;
 $('bin-list').onclick = e => {
   const b = e.target.closest('button[data-act]'); if (!b) return;
+  if (!me || me.role !== 'admin') return;
   busy(b, async () => {
     const s = students[b.dataset.id]; if (!s) return;
     if (b.dataset.act === 'restore') {
