@@ -124,6 +124,9 @@ button,input,select,textarea{font:inherit;color:inherit}
 .switch{margin:var(--sp-4) 0 0;padding-top:var(--sp-3);border-top:1px solid var(--line);text-align:center;color:var(--muted)}
 .link{background:none;border:0;color:var(--accent);text-decoration:underline;cursor:pointer;padding:0 .35rem;min-height:44px;font-weight:600}
 .tr-re{min-height:auto;padding:2px 0;font-size:12.5px;font-weight:600;text-align:left;display:block;opacity:.92}
+.chk-perm{display:flex;gap:8px;align-items:flex-start;margin-top:8px;font-size:13.5px;font-weight:600;color:#33415c;min-height:34px;cursor:pointer}
+.chk-perm input{width:19px;height:19px;margin:0;flex:none;accent-color:#16324f}
+.chk-perm span{padding-top:1px}
 .field{position:relative}
 label{display:block;font-weight:600;font-size:var(--fs-15);margin:var(--sp-3) 0 6px}
 input,select,textarea{width:100%;min-height:44px;padding:8px 12px;border:1.5px solid var(--field);border-radius:var(--r-in);background:var(--white);font-size:var(--fs-16)}
@@ -2994,7 +2997,8 @@ function fieldHTML(f) {
   else if (f.t === 'date') inp = '<input id="' + id + '" class="date" type="text" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="dd/mm/yyyy" aria-label="' + esc(f.l) + ' (dd/mm/yyyy)">';
   else inp = '<input id="' + id + '" type="' + (f.t || 'text') + '"' + (f.m ? ' inputmode="' + f.m + '"' : '') + (f.x ? ' maxlength="' + f.x + '"' : '') + (f.ph ? ' placeholder="' + esc(f.ph) + '" autocapitalize="characters" style="text-transform:uppercase"' : '') + (f.list ? ' list="' + f.list + '" autocomplete="off"' : '') + '>';
   const redo = TR_EN[f.k] ? '<button class="link tr-re" type="button" data-k="' + f.k + '">↻ ' + esc(LANG === 'en' ? 'Convert again' : 'पुन्हा रूपांतर करा') + '</button>' : '';
-  return '<div' + (f.w ? ' class="full"' : '') + '><label for="' + id + '">' + esc(f.l) + (f.r ? ' *' : '') + '</label>' + inp + redo + '</div>';
+  const perm = f.k === 'address' ? '<label class="chk-perm"><input type="checkbox" id="f-permSame"> <span>' + esc(LANG === 'en' ? 'Permanent address (same as above)' : 'कायमचा पत्ता (वरील पत्ताच)') + '</span></label>' : '';
+  return '<div' + (f.w ? ' class="full"' : '') + '><label for="' + id + '">' + esc(f.l) + (f.r ? ' *' : '') + '</label>' + inp + redo + perm + '</div>';
 }
 /* नावांच्या जोड्या: इंग्रजी रकाना आधी, मराठी त्याखाली (फक्त दिसण्याचा क्रम; FDEF व Excel तसेच) */
 const TR_ORD = { surnameEn: 1, surname: 2, firstNameEn: 3, firstName: 4, fatherNameEn: 6, fatherName: 7, motherNameEn: 8, motherName: 9 };
@@ -3124,6 +3128,7 @@ function openForm(mode, id, prefill) {
   /* जतन + पुढचा: नवीन फॉर्म उघडताना फक्त पुरवलेली मूल्ये (prefill) भरा */
   const seed = id ? s : Object.assign({}, def, prefill || {});
   FIELDS.forEach(f => { const v = seed[f.k] ?? ''; $('f-' + f.k).value = f.t === 'date' ? isoToDmy(v) : v; });
+  if ($('f-permSame')) $('f-permSame').checked = !!seed.permAddress;
   trAuto.clear();
   applyDisability();
   sfPhoto = null; sfPhotoDirty = false; formDirty = false; showPhoto(null); $('sf-photo-in').value = '';
@@ -3356,6 +3361,9 @@ function collect() {
   ['aadhaar', 'parentAadhaar'].forEach(k => { v[k] = v[k].replace(/\D/g, ''); });
   // दिव्यांगत्व "होय" नसेल तर प्रकार जतन करत नाही (जुना मजकूर शिल्लक राहू नये)
   if (v.disability !== (LANG === 'en' ? 'Yes' : 'आहे')) v.disabilityType = '';
+  /* कायमचा पत्ता: चेकबॉक्स टिक असेल तर वरील पत्ताच, नाहीतर रिकामा */
+  const ps = $('f-permSame');
+  v.permAddress = (ps && ps.checked) ? (v.address || '') : '';
   return v;
 }
 async function saveStudent(opts = {}) {
@@ -3712,7 +3720,7 @@ function reportAdmPdf(s, p, photo) {
     '<table class="ap-t">' +
       '<tr><td class="k">पालकाचे पूर्ण नाव</td><td class="v" colspan="3">' + v([s.fatherName, s.surname].filter(Boolean).join(' ')) + '</td></tr>' +
       '<tr><td class="k">सध्याचा पत्ता</td><td class="v" colspan="3">' + v(s.address) + '</td></tr>' +
-      '<tr><td class="k">कायमचा पत्ता</td><td class="v" colspan="3">&nbsp;</td></tr>' +
+      '<tr><td class="k">कायमचा पत्ता</td><td class="v" colspan="3">' + v(s.permAddress) + '</td></tr>' +
       '<tr><td class="k">मोबाईल नंबर</td><td class="v">' + v(s.mobile) + '</td><td class="k">पालकाचा आधार क्र.</td><td class="v">' + v(fmtAad(s.parentAadhaar)) + '</td></tr>' +
     '</table>' +
 
