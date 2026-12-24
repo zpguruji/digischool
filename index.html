@@ -474,6 +474,23 @@ td b{font-weight:600}
 .lce .top{display:flex;justify-content:space-between;padding:4px 8px 6px;font-size:17px;font-weight:700;border-bottom:2px solid #000}
 .lce td,.lce th{padding:3px 6px;height:25px}.lce td.n{width:4%;text-align:center}
 .lce .cert{margin-top:6px}
+/* ---- आधार कार्ड नसल्यास प्रतिज्ञापत्र ---- */
+#sf-rep-aff:disabled{opacity:.45;cursor:not-allowed}
+.affd{border:1.2px solid #333;padding:11mm 12mm 12mm;color:#000;font-size:13.4px;line-height:1.95;min-height:262mm;box-sizing:border-box}
+.affd .aff-t{text-align:center;font-size:17px;font-weight:800;margin:0 0 4mm;letter-spacing:.2px}
+.affd .aff-ref{text-align:center;font-size:11.4px;font-weight:700;line-height:1.65;margin:0 0 7mm}
+.affd p{margin:0 0 4.5mm;text-align:justify}
+.affd .fv{font-weight:700}
+.affd .fl{display:inline-block;min-width:52mm;border-bottom:1px dotted #333;height:1.15em;vertical-align:bottom}
+.affd .fl.sm{min-width:20mm}
+.affd .fl.xs{min-width:10mm}
+.affd .fl.lg{min-width:58mm}
+.affd .aff-l{display:flex;align-items:baseline;gap:2.5mm;white-space:nowrap;margin:0 0 4mm}
+.affd .aff-sg{width:76mm;margin:16mm 0 0 auto}
+.affd .aff-sgl{text-align:center;margin-bottom:13mm}
+.affd .aff-line{border-bottom:1px dotted #333;height:0;margin:0}
+.affd .aff-par{text-align:center;margin-top:2.5mm;white-space:nowrap}
+.affd .aff-w{margin-top:14mm;line-height:1.8}
 /* ---- नवीन प्रवेश अर्ज (PDF नमुना) ---- */
 .afp{font-size:11.6px;line-height:1.32;color:#000}
 .afp table{width:100%;border-collapse:collapse;table-layout:fixed}
@@ -1084,7 +1101,9 @@ body.offline #toast{bottom:calc(122px + env(safe-area-inset-bottom))}
                 <button class="btn alt" id="sf-rep-ng" type="button"></button>
                 <button class="btn alt" id="sf-rep-id" type="button"></button>
                 <button class="btn alt" id="sf-rep-bf" type="button"></button>
+                <button class="btn alt" id="sf-rep-aff" type="button"></button>
               </div>
+              <p class="hint hide" id="sf-rep-affh"></p>
             </div>
             <div class="panel" id="sf-danger">
               <h3>धोकादायक</h3>
@@ -2575,7 +2594,7 @@ const T = {
     nextRegToast:'यादीतील सर्वात मोठा क्रमांक + १ भरला. रजिस्टरशी जुळतो का तपासा.',
     lcMissQ: l => 'LC साठी ही माहिती बाकी आहे:\n' + l + '\n\nतरीही पुढे जायचे?',
     reasons:[['पालकांच्या स्थलांतरामुळे'], ['पुढील शिक्षणासाठी दुसऱ्या शाळेत प्रवेश'], ['पालकांच्या विनंतीवरून'], ['वर्ग पूर्ण केला']],
-    pv:{ adm:'प्रवेश अर्ज', lc:'LC', ng:'निर्गम उतारा', id:'ओळखपत्र', bf:'बोनाफाईड', cv:'ओळखपत्र कार्ड (उभे)', ch:'ओळखपत्र कार्ड (आडवे)' },
+    pv:{ adm:'प्रवेश अर्ज', lc:'LC', ng:'निर्गम उतारा', id:'ओळखपत्र', bf:'बोनाफाईड', aff:'प्रतिज्ञापत्र', cv:'ओळखपत्र कार्ड (उभे)', ch:'ओळखपत्र कार्ड (आडवे)' },
     repNg:'निर्गम उतारा पहा / छापा', repNgView:'निर्गम उतारा पहा',
     repId:'खेळ-उड्डाण ओळखपत्र', repIdView:'खेळ-उड्डाण ओळखपत्र पहा',
     repBf:'बोनाफाईड पहा / छापा', repBfView:'बोनाफाईड पहा',
@@ -2661,7 +2680,7 @@ const T = {
     nextRegToast:'Filled highest number in the list + 1. Check it against your register.',
     lcMissQ: l => 'These details are pending for the LC:\n' + l + '\n\nContinue anyway?',
     reasons:[["Due to parents' migration"], ['Admitted to another school for further education'], ["On parents' request"], ['Completed the standard']],
-    pv:{ adm:'Admission form', lc:'LC', ng:'Leaving record', id:'Khel-Udaan ID card', bf:'Bonafide', cv:'ID card (portrait)', ch:'ID card (landscape)' },
+    pv:{ adm:'Admission form', lc:'LC', ng:'Leaving record', id:'Khel-Udaan ID card', bf:'Bonafide', aff:'Affidavit (no Aadhaar)', cv:'ID card (portrait)', ch:'ID card (landscape)' },
     repNg:'View / print leaving record', repNgView:'View leaving record',
     repId:'View / print Khel-Udaan ID card', repIdView:'View Khel-Udaan ID card',
     repBf:'View / print bonafide', repBfView:'View bonafide',
@@ -2817,6 +2836,7 @@ function applyLang() {
   $('sf-rep-ng').textContent = (me && me.role === 'admin') ? t.repNg : t.repNgView;
   $('sf-rep-id').textContent = (me && me.role === 'admin') ? t.repId : t.repIdView;
   $('sf-rep-bf').textContent = (me && me.role === 'admin') ? t.repBf : t.repBfView;
+  $('sf-rep-aff').textContent = LANG === 'en' ? 'Affidavit (no Aadhaar)' : 'प्रतिज्ञापत्र';
   $('pv-close').textContent = t.close;
   document.querySelector('#nav [data-tab="students"] .nl').textContent = t.students;
   xlLabels();
@@ -3053,6 +3073,7 @@ $('sf-secs').addEventListener('input', e => {
   if (el.classList && el.classList.contains('date')) maskDate(el);
   formDirty = true;
   if (el.id && el.id.indexOf('f-') === 0) trInput(el.id.slice(2), el.value);
+  if (el.id === 'f-aadhaar') applyAff();
   const wrap = el.closest('div');
   if (wrap) { wrap.classList.remove('bad'); const f = wrap.querySelector('.ferr'); if (f && !f.dataset.stay) f.remove(); }
 });
@@ -3085,6 +3106,20 @@ function applyMode() {
   $('sf-rep-ng').classList.toggle('hide', sfMode !== 'edit');
   $('sf-rep-id').classList.toggle('hide', sfMode !== 'edit');
   $('sf-rep-bf').classList.toggle('hide', sfMode !== 'edit');
+  $('sf-rep-aff').classList.toggle('hide', sfMode !== 'edit');
+  applyAff();
+}
+/* प्रतिज्ञापत्र फक्त आधार क्रमांक नसलेल्या विद्यार्थ्यांसाठी */
+function applyAff() {
+  const b = $('sf-rep-aff'), h = $('sf-rep-affh');
+  if (!b) return;
+  const aad = String(($('f-aadhaar') ? $('f-aadhaar').value : '') || '').replace(/\D/g, '');
+  b.disabled = !!aad;
+  b.title = aad ? (LANG === 'en' ? 'This student has an Aadhaar number — affidavit not needed' : 'या विद्यार्थ्याचा आधार क्रमांक आहे — प्रतिज्ञापत्र लागत नाही') : '';
+  if (h) {
+    h.classList.toggle('hide', !aad);
+    h.textContent = aad ? (LANG === 'en' ? 'Affidavit is only for students without an Aadhaar number.' : 'प्रतिज्ञापत्र फक्त आधार क्रमांक नसलेल्या विद्यार्थ्यांसाठी आहे.') : '';
+  }
 }
 const localLcMax = () => Math.max(0, ...Object.values(students).map(s => parseInt(s.lcSerial) || 0));
 async function peekLc() {   // फक्त सुचवतो, क्रमांक राखीव करत नाही
@@ -3659,6 +3694,23 @@ function reportBonafide(s, p, photo) {
 }
 /* नवीन प्रवेश अर्ज — शाळेच्या (PDF) नमुन्याच्या रचनेत, ॲपमधली माहिती थेट छापून.
    हाताने लिहिण्यासाठी फक्त जे ॲपमध्ये नाही ते रिकामे ठेवले आहे. */
+function reportAffidavit(s, p) {
+  const F = (v, c) => v ? '<span class="fv">' + esc(v) + '</span>' : '<span class="fl ' + (c || '') + '"></span>';
+  const parentName = [s.fatherName, s.surname].filter(Boolean).join(' ');
+  return '<div class="affd">' +
+    '<div class="aff-t">विद्यार्थ्याचे आधार कार्ड नसल्यास द्यावयाचे प्रतिज्ञापत्र</div>' +
+    '<div class="aff-ref">(संदर्भ: शासन निर्णय महाराष्ट्र शासन, शालेय शिक्षण व क्रीडा विभाग शासन परिपत्रक क्र.प्रवेश-०१२३/प्र.क्र.०३/एसडी-२<br>मंत्रालय मुंबई-३२ दि.२७ जानेवारी, २०२३)</div>' +
+    '<p>मी खाली स्वाक्षरी करणार, ' + F(parentName) + ' प्रतिज्ञापत्रावर लिहून देतो की, माझे/माझ्या पाल्याचे आधारकार्ड काही कारणाने काढलेले नाही/नोंदणी केलेली आहे, पण आधार कार्ड प्राप्त नाही. तरी पुढील ' + F('', 'sm') + ' दिवसात मी माझे/माझ्या पाल्याचे आधारकार्ड आपणास सादर करीन, असे सत्यप्रतिज्ञेवर लिहून देत आहे.</p>' +
+    '<p>जोपर्यंत आधार कार्ड सादर केले जाणार नाही, तोपर्यंत माझ्या पाल्याचा शाळा प्रवेश आधार कार्ड सादर करण्याच्या अधीन राहून तात्पुरता राहील याची मला पूर्ण जाणीव आहे.</p>' +
+    '<p>आधारकार्ड नसल्यामुळे शासकीय योजना नाही मिळाल्यास मी काही तक्रार करणार नाही.</p>' +
+    '<div class="aff-l"><b>पालकाचे पूर्ण नाव:</b> ' + F(parentName, 'lg') + '</div>' +
+    '<div class="aff-l"><b>विद्यार्थ्याचे नाव :</b> ' + F(nm(s), 'lg') + '</div>' +
+    '<div class="aff-l"><b>ठिकाण:</b> <span class="fl" style="min-width:55mm"></span></div>' +
+    '<div class="aff-l"><b>दिनांक:</b> <span class="fl xs"></span> / <span class="fl xs"></span> / <span>२०२<span class="fl xs"></span></span></div>' +
+    '<div class="aff-sg"><div class="aff-sgl">स्वाक्षरी</div><div class="aff-line"></div><div class="aff-par">( ' + (parentName ? '<span class="fv">' + esc(parentName) + '</span>' : '<span class="fl lg"></span>') + ' )</div></div>' +
+    '<div class="aff-w"><b>समक्ष:</b><br>प्रवेश देखरेख समिती तथा शाळा व्यवस्थापन समिती</div>' +
+    '</div>';
+}
 function reportAdmPdf(s, p, photo) {
   const v = x => dash(x) || '';
   const lg = safeLogo(p.logo);
@@ -3774,6 +3826,7 @@ async function openReport(kind) {
     const m = miss(s, LCF);
     if (m.length && !confirm(t.lcMissQ(m.map(k => FL[k]).join(', ')))) return;
   }
+  if (kind === 'aff' && String(s.aadhaar || '').trim()) return toast(LANG === 'en' ? 'This student has an Aadhaar number — affidavit not needed.' : 'या विद्यार्थ्याचा आधार क्रमांक आहे — प्रतिज्ञापत्र लागत नाही.', true);
   curRep = { kind, id };
   const p = (school && school.profile) || {};
   $('pv-title').textContent = (t.pv[kind] || (LANG === 'en' ? 'Admission form' : 'प्रवेश अर्ज')) + ' - ' + nm(s);
@@ -3785,7 +3838,7 @@ async function openReport(kind) {
   sh.classList.toggle('cards', kind === 'cv' || kind === 'ch');
   sh.classList.toggle('apf', kind === 'adm');   /* प्रवेश अर्ज दोन पानांचा */
   sh.innerHTML = kind === 'adm' ? reportAdmPdf(s, p, sfPhoto) : kind === 'ng' ? reportNirgam(s, p)
-    : kind === 'id' ? reportIdCard(s, p, sfPhoto) : kind === 'bf' ? reportBonafide(s, p, sfPhoto)
+    : kind === 'id' ? reportIdCard(s, p, sfPhoto) : kind === 'bf' ? reportBonafide(s, p, sfPhoto) : kind === 'aff' ? reportAffidavit(s, p)
     : (kind === 'cv' || kind === 'ch') ? cardGrid([s], p, { [s.id]: sfPhoto }, kind === 'cv' ? 'v' : 'h')
     : (LANG === 'en' ? reportLcEn(s, p) : reportLcMr(s, p));
   $('v-print').classList.remove('big');
@@ -3807,6 +3860,7 @@ $('sf-rep-lc').onclick = e => busy(e.target, () => openReport('lc'));
 $('sf-rep-ng').onclick = e => busy(e.target, () => openReport('ng'));
 $('sf-rep-id').onclick = e => busy(e.target, () => openReport('id'));
 $('sf-rep-bf').onclick = e => busy(e.target, () => openReport('bf'));
+$('sf-rep-aff').onclick = e => busy(e.target, () => openReport('aff'));
 $('pv-close').onclick = () => { $('v-print').classList.add('hide'); $('pg-size').textContent = '@page{size:A4 portrait;margin:0}'; const sh = $('pv-sheet'); sh.className = 'sheet'; sh.innerHTML = ''; curRep = null; };
 async function lcNoteIssued(studentId) {
   const s = students[studentId];
