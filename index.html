@@ -2735,7 +2735,6 @@ const FDEF = [
   { s:'id', k:'pen', l:['PEN क्रमांक','PEN No.'], m:'numeric', x:11 },
   { s:'id', k:'generalRegNo', l:['जनरल रजि. क्रमांक','General Register No.'], m:'numeric', x:8 },
   { s:'id', k:'aadhaar', l:['विद्यार्थी आधार क्रमांक','Student Aadhaar No.'], m:'numeric', x:12 },
-  { s:'id', k:'saralId', l:['SARAL वरील Student ID','SARAL Student ID'], m:'numeric', x:19 },
   { s:'id', k:'admissionDate', l:['दाखल तारीख','Date of admission'], t:'date' },
   { s:'id', k:'admClass', l:['प्रवेश दिलेला वर्ग','Class admitted'], t:'select', o:CL },
   { s:'id', k:'academicYear', l:['प्रवेशाचे शैक्षणिक वर्ष (उदा. 2026-27)','Year of admission (e.g. 2026-27)'], x:9 },
@@ -3520,7 +3519,7 @@ function reportLcMr(s, p) {
     '<div class="mt"><div>फोन नंबर : ' + dash(p.phone) + '<br>UDISE CODE : ' + dash(p.udise) + '<br>RTE मान्यता क्र. : ' + (dash(p.rte) || '---') + '</div>' +
     '<div>ई - मेल : ' + dash(p.email) + '<br>जनरल रजि. नंबर : ' + dash(s.generalRegNo) + ' &nbsp; बुक नंबर- ' + dash(s.bookNo) + '<br>Serial No : ' + dash(s.lcSerial) + '</div></div>' +
     '<div class="pill">शाळा सोडल्याचे प्रमाणपत्र</div>' +
-    '<div class="ids"><span>स्टुडंट आय.डी : ' + (dash(s.pen) || '—') + '</span><span>आधार क्रमांक : ' + (dash(fmtAad(s.aadhaar)) || '—') + '</span></div>' +
+    '<div class="ids"><span>विद्यार्थी PEN क्रमांक : ' + (dash(s.pen) || '—') + '</span><span>आधार क्रमांक : ' + (dash(fmtAad(s.aadhaar)) || '—') + '</span></div>' +
     '<table><colgroup><col style="width:34%"><col style="width:10%"><col></colgroup>' +
     T3('विद्यार्थ्याचे संपूर्ण नाव', nm(s)) + T3('आईचे नाव', s.motherName) + T3('मातृभाषा', s.motherTongue) + T3('राष्ट्रीयत्व', s.nationality || 'भारतीय') +
     T3('धर्म', s.religion) + T3('जात', [s.caste, s.subCaste].filter(Boolean).join(' / ')) +
@@ -3550,7 +3549,7 @@ function reportLcEn(s, p) {
     '<div class="title">Leaving Certificate</div>' +
     '<div class="top"><div>Original<br><span style="display:inline-block;margin-top:14px">Book No. ' + dash(s.bookNo) + '</span></div><div>LC No. ' + dash(s.lcSerial) + '<br><span style="display:inline-block;margin-top:14px">Regi No. <span style="font-weight:400">' + dash(s.generalRegNo) + '</span></span></div></div>' +
     '<table><colgroup><col style="width:4%"><col style="width:27%"><col style="width:12%"><col style="width:35%"><col style="width:12%"><col style="width:10%"></colgroup>' +
-    R(1, 'Student ID No.', s.pen) + R(2, 'Aadhar No.', fmtAad(s.aadhaar)) + R(3, "Student Name<br><span style='font-weight:400'>(Surname, Name, Father's name)</span>", name) +
+    R(1, 'Student PEN No.', s.pen) + R(2, 'Aadhar No.', fmtAad(s.aadhaar)) + R(3, "Student Name<br><span style='font-weight:400'>(Surname, Name, Father's name)</span>", name) +
     R2(4, "Mother's Name", s.motherName, 'Mother tongue', s.motherTongue) +
     R(5, 'Nationality', s.nationality || 'Indian') +
     R(6, 'Race, Caste and sub - Caste', [s.religion, s.caste, s.subCaste].filter(Boolean).join(' - ')) +
@@ -3585,7 +3584,7 @@ function reportNirgam(s, p) {
   const cols = '<colgroup>' + CW.map(w => '<col style="width:' + w + '%">').join('') + '</colgroup>';
   const head = '<tr class="h1">' +
     V('जनरल रजिस्टर क्रमांक', ' rowspan="2"') +
-    V('स्टुडंट आय.डी (सरल मधील)', ' rowspan="2"') +
+    V('विद्यार्थी PEN क्रमांक', ' rowspan="2"') +
     V('यु.आय.डी (आधार क्रमांक)', ' rowspan="2"') +
     V('विद्यार्थ्याचे पूर्ण नाव (नाव, वडिलांचे नाव, आडनाव)', ' rowspan="2"') +
     V('आईचे नाव', ' rowspan="2"') +
@@ -3645,10 +3644,9 @@ function reportIdCard(s, p, photo) {
     '<tr>' + l('४. जन्मतारीख (अंकी व अक्षरी)') + v(s.dob ? fmtD(s.dob) + ' (' + dobWords(s.dob)[0] + ')' : '') + '</tr>' +
     '<tr>' + l('५. जनरल रजिस्टर नंबर (G.R. No.)') + v(s.generalRegNo, ' colspan="2"') + '</tr>' +
     '<tr>' + l('६. UDISE वरील PEN No.') + v(s.pen, ' colspan="2"') + '</tr>' +
-    '<tr>' + l('७. SARAL वरील Student ID') + v(s.saralId, ' colspan="2"') + '</tr>' +
-    '<tr>' + l('८. आधारकार्ड क्रमांक (Aadhaar No.)') + v(s.aadhaar ? fmtAad(s.aadhaar) : '', ' colspan="2"') + '</tr>' +
-    '<tr>' + l('९. खेळाडूची जन्मखूण (Identification Mark)') + v('', ' colspan="2"') + '</tr>' +
-    '<tr>' + l('१०. सहभागी कला / क्रीडा प्रकार') + v('', ' colspan="2"') + '</tr>' +
+    '<tr>' + l('७. आधारकार्ड क्रमांक (Aadhaar No.)') + v(s.aadhaar ? fmtAad(s.aadhaar) : '', ' colspan="2"') + '</tr>' +
+    '<tr>' + l('८. खेळाडूची जन्मखूण (Identification Mark)') + v('', ' colspan="2"') + '</tr>' +
+    '<tr>' + l('९. सहभागी कला / क्रीडा प्रकार') + v('', ' colspan="2"') + '</tr>' +
     '</table>' +
     '<div class="sg"><div>विद्यार्थ्याची स्वाक्षरी<small>(स्पर्धक / खेळाडू)</small></div>' +
     '<div>मुख्याध्यापकांची स्वाक्षरी व शिक्का<small>(शाळेचा अधिकृत गोल शिक्का आवश्यक)</small></div></div>' +
@@ -3746,7 +3744,9 @@ function reportAdmPdf(s, p, photo) {
 
     '<div class="ap-sec">विद्यार्थ्याची वैयक्तिक माहिती</div>' +
     '<table class="ap-t">' +
-      '<tr><td class="k">विद्यार्थी सरल ID</td><td class="v">' + v(s.saralId) + '</td><td class="k">PEN क्रमांक</td><td class="v">' + v(s.pen) + '</td></tr>' +
+      (s.saralId
+        ? '<tr><td class="k">विद्यार्थी सरल ID</td><td class="v">' + v(s.saralId) + '</td><td class="k">PEN क्रमांक</td><td class="v">' + v(s.pen) + '</td></tr>'
+        : '<tr><td class="k">PEN क्रमांक</td><td class="v" colspan="3">' + v(s.pen) + '</td></tr>') +
       '<tr><td class="k">विद्यार्थ्याचे नाव (मराठी)</td><td class="v">' + v(nm(s)) + '</td>' +
         '<td class="k">IN ENGLISH (CAPITAL LETTER)</td><td class="v">' + v(enFull) + '</td></tr>' +
       '<tr><td class="k">प्रथम नाव</td><td class="v">' + v(s.firstName) + '</td>' +
