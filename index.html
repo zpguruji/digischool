@@ -123,6 +123,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .center{text-align:center}
 .switch{margin:var(--sp-4) 0 0;padding-top:var(--sp-3);border-top:1px solid var(--line);text-align:center;color:var(--muted)}
 .link{background:none;border:0;color:var(--accent);text-decoration:underline;cursor:pointer;padding:0 .35rem;min-height:44px;font-weight:600}
+.tr-re{min-height:auto;padding:2px 0;font-size:12.5px;font-weight:600;text-align:left;display:block;opacity:.92}
 .field{position:relative}
 label{display:block;font-weight:600;font-size:var(--fs-15);margin:var(--sp-3) 0 6px}
 input,select,textarea{width:100%;min-height:44px;padding:8px 12px;border:1.5px solid var(--field);border-radius:var(--r-in);background:var(--white);font-size:var(--fs-16)}
@@ -470,45 +471,54 @@ td b{font-weight:600}
 .lce .top{display:flex;justify-content:space-between;padding:4px 8px 6px;font-size:17px;font-weight:700;border-bottom:2px solid #000}
 .lce td,.lce th{padding:3px 6px;height:25px}.lce td.n{width:4%;text-align:center}
 .lce .cert{margin-top:6px}
-.af .sn{font-size:25px}
-.af .udise{text-align:center;margin:12px 0 6px;font-size:16px}
-.af .band{background:#222;color:#fff;font-weight:700;text-align:center;padding:2px 0;margin-top:10px}
-.af .office{display:flex;gap:14px;align-items:stretch}.af .office .og{flex:1;border:1px solid #666;padding:6px 8px;margin-top:0}
-.af .photo-box{width:34mm;height:42mm;border:1px solid #333;flex:none;margin:0;background:#fff}.af .photo-box img{width:100%;height:100%;object-fit:contain}
-.af .sec{border:1px solid #666;padding:4px 10px 8px}
-.af .r{display:flex;gap:12px;align-items:flex-end;margin:9px 0}.af .r>div{display:flex;gap:6px;align-items:flex-end;white-space:nowrap}
-.af .r .v{flex:1;border-bottom:0;min-height:19px;white-space:normal;padding:0 4px;font-weight:700;color:#000}
-.af .r>div>span:first-child{font-weight:700;color:#000}
-.af .boxes{display:inline-flex}.af .boxes i{display:inline-block;width:19px;height:21px;border:1px solid #333;margin-left:-1px;text-align:center;font-style:normal;line-height:19px;font-size:12px}
-.af .boxes i.wide{width:auto;min-width:84px;padding:0 8px;text-align:left}
-.af .decl{margin-top:12px}.af .sgs{display:flex;justify-content:space-between;margin-top:26px}
-.af2{font-size:12.2px;line-height:1.36;color:#000;position:relative}
-.af2 .top{border-bottom:2.5px solid #111;padding-bottom:6px;text-align:center;min-height:33mm;display:flex;align-items:center;gap:6mm}
-.af2 .lg{width:24mm;height:26mm;flex:none;display:flex;align-items:center;justify-content:center}
-.af2 .lg img{max-width:100%;max-height:100%;object-fit:contain}
-.af2 .top .l{padding:0 27mm}
-.af2 .sn{font-size:21px;font-weight:800;letter-spacing:.2px}
-.af2 .sub{font-size:12px;font-weight:700;margin-top:2px}
-.af2 .meta{font-size:10.5px;margin-top:3px}
-.af2 .ph{position:absolute;top:0;right:0;width:25mm;height:32mm;border:1.2px solid #333;background:#fff;display:flex;align-items:center;justify-content:center;font-size:10px}
-.af2 .ph img{width:100%;height:100%;object-fit:contain}
-.af2 .ttl{display:flex;justify-content:space-between;align-items:baseline;margin:8px 0 6px;padding-right:26mm}
-.af2 .ttl b{font-size:15.5px;letter-spacing:.4px}
-.af2 .ttl span{font-size:12px;font-weight:800}
-.af2 h4{margin:8px 0 0;background:#dde4ec;border-left:5px solid #16324f;padding:5px 9px;font-size:14.2px;font-weight:900;color:#000;letter-spacing:.2px}
-.af2 table{width:100%;border-collapse:collapse;table-layout:fixed}
-.af2 td{border:1px solid #5a5a5a;padding:3px 7px;vertical-align:top;word-break:break-word}
-.af2 td.k{background:#f4f6f9;font-weight:800;width:25%}
-.af2 td.v{font-weight:700}
-.af2 .decl2{margin-top:9px;font-size:12px}
-.af2 .off{margin-top:8px}
-.af2 .offh{background:#16324f;color:#fff;font-weight:900;font-size:13px;text-align:center;padding:4px 8px;letter-spacing:.3px}
-.af2 .off table{border-top:0}
-.af .hd{position:relative;min-height:22mm}
-.af .hlogo{position:absolute;left:0;top:0;width:24mm;height:22mm;display:flex;align-items:center;justify-content:center}
-.af .hlogo img{max-width:100%;max-height:100%;object-fit:contain}
-.af2 .sg2{display:flex;justify-content:space-between;gap:10px;margin-top:26px;font-weight:700}
-.af2 .sg3{display:flex;justify-content:space-between;gap:10px;margin-top:30px;font-weight:700}
+/* ---- नवीन प्रवेश अर्ज (PDF नमुना) ---- */
+.afp{font-size:11.6px;line-height:1.32;color:#000}
+.afp table{width:100%;border-collapse:collapse;table-layout:fixed}
+.afp th,.afp td{border:1px solid #4a4a4a;padding:2.5px 6px;vertical-align:middle;word-break:break-word}
+.afp th{background:#e9edf2;font-weight:800;font-size:10.8px;text-align:left}
+.afp td.k{background:#f4f6f9;font-weight:800;width:24%}
+.afp td.v{font-weight:700}
+.afp .ap-ttl{display:flex;align-items:center;gap:4px;font-weight:900;font-size:14px;margin:0 0 6px;background:#16324f;color:#fff;padding:4px 9px;border-left:6px solid #F5A524;letter-spacing:.3px}
+.afp .ap-ttl .r{color:#fff}
+.afp .ap-ttl .r{margin-left:auto;font-size:11px;font-weight:700}
+.afp .ap-head{display:flex;gap:5mm;align-items:center;border-bottom:2.5px solid #111;padding-bottom:5px}
+.afp .ap-lg{width:24mm;height:22mm;flex:none;display:flex;align-items:center;justify-content:center}
+.afp .ap-lg img{max-width:100%;max-height:100%;object-fit:contain}
+.afp .ap-sch{flex:1;text-align:center;min-width:0}
+.afp .ap-sn{font-size:19px;font-weight:900}
+.afp .ap-sub{font-size:11.6px;font-weight:700;margin-top:1px}
+.afp .ap-meta{font-size:10px;margin-top:2px}
+.afp .ap-ph{width:23mm;height:29mm;border:1.2px solid #333;flex:none;display:flex;align-items:center;justify-content:center;font-size:9.5px;overflow:hidden}
+.afp .ap-ph img{width:100%;height:100%;object-fit:contain}
+.afp .ap-band{background:#16324f;color:#fff;font-weight:900;font-size:12px;text-align:center;padding:3px 8px;margin-top:7px;letter-spacing:.3px}
+.afp .ap-sec{background:#fdf1dc;border-left:5px solid #16324f;padding:4px 8px;margin:8px 0 0;font-size:13px;font-weight:900;color:#16324f}
+.afp .ap-sec+.ap-t,.afp .ap-band+.ap-t{margin-top:0}
+.afp .ap-decl{margin-top:9px;font-size:11.6px;font-weight:700}
+.afp .ap-sg{display:flex;justify-content:space-between;gap:8px;margin-top:20px;font-weight:700;text-align:center;font-size:11px}
+.afp .ap-sg>span{flex:1}
+.afp .ln{display:inline-block;border-bottom:1px dotted #333;min-width:16mm;height:11px;vertical-align:-2px}
+.afp .ln.w{display:block;width:100%;min-width:0;height:14px;margin-top:12px}
+.afp .ln.s{min-width:9mm}
+.afp .cb{display:inline-block;width:9px;height:9px;border:1.2px solid #333;margin:0 4px 0 0;vertical-align:-1px}
+.afp .cb.on{background:#16324f;box-shadow:inset 0 0 0 1.5px #fff}
+.afp .ap-two{display:flex;gap:6px;margin-top:8px}
+.afp .ap-two>div{flex:1;min-width:0}
+.afp .ap-chk td{font-size:11px;height:19px}
+.afp .ap-rem td{height:22px}
+.afp .ap-reg{margin:6px 0;font-size:11.8px;font-weight:700}
+.afp .ap-note td,.afp .ap-note th{height:22px;font-size:11.4px}
+.afp .ap-pb{height:0;margin:0}
+@media screen{.afp .ap-pb{border-top:1px dashed #b9c0c8;margin:16px 0}}
+.afp .ap-p2{padding-top:10mm}
+.afp .ap-sg>span .ln.w{width:74%;margin:12px auto 0}
+.afp .ap-bank td,.afp .ap-bank th{font-size:10.6px;padding:2px 5px}
+.afp .ap-bank td.n{white-space:nowrap;letter-spacing:-.2px}
+.afp .ap-foot{margin-top:10px;text-align:center;font-size:10.5px;font-weight:700;color:#333}
+.sheet.apf{height:auto;min-height:297mm;overflow:visible}
+@media print{
+  .sheet.apf{height:auto;min-height:0;overflow:visible}
+  .afp .ap-pb{break-before:page;page-break-before:always;border:0;margin:0;height:0}
+}
 /* इन्स्टॉल बार */
 .instbar{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:55;
   background:#fff;border:1px solid var(--rule);border-radius:var(--r-card);box-shadow:0 8px 26px rgba(18,28,61,.18);
@@ -1067,7 +1077,6 @@ body.offline #toast{bottom:calc(122px + env(safe-area-inset-bottom))}
               <h3 id="sf-rep-h"></h3>
               <div class="actions">
                 <button class="btn alt" id="sf-rep-adm" type="button"></button>
-                <button class="btn alt" id="sf-rep-admg" type="button"></button>
                 <button class="btn alt" id="sf-rep-lc" type="button"></button>
                 <button class="btn alt" id="sf-rep-ng" type="button"></button>
                 <button class="btn alt" id="sf-rep-id" type="button"></button>
@@ -2529,7 +2538,7 @@ const T = {
     students:'विद्यार्थी', addAdm:'+ प्रवेश फॉर्म', addReg:'+ रजिस्टर एंट्री', newStu:'+ नवीन विद्यार्थी',
     hint:'नवीन विद्यार्थी: प्रवेश फॉर्म. जुना विद्यार्थी (LC साठी): रजिस्टर एंट्री.',
     search:'नाव, PEN किंवा जनरल रजि. नं. शोधा', fAll:'सर्व', fReg:'रजिस्टर नं. बाकी', fLc:'LC अपूर्ण', fAdm:'प्रवेश अपूर्ण', fLeft:'शाळा सोडलेले', fAad:'आधार बाकी', allClass:'सर्व वर्ग',
-    back:'← यादी', save:'जतन करा', next:'जतन + पुढचा', del:'विद्यार्थी हटवा', printH:'कागदपत्रे', repAdm:'प्रवेश अर्ज (नवीन)', repAdmOld:'प्रवेश अर्ज (जुना)', repLc:'LC पहा / प्रिंट करा', repLcView:'LC पहा (Preview)',
+    back:'← यादी', save:'जतन करा', next:'जतन + पुढचा', del:'विद्यार्थी हटवा', printH:'कागदपत्रे', repAdm:'प्रवेश अर्ज पहा / छापा', repLc:'LC पहा / प्रिंट करा', repLcView:'LC पहा (Preview)',
     close:'← परत', tAdm:'नवीन प्रवेश फॉर्म', tReg:'रजिस्टर एंट्री (जुना विद्यार्थी)', tEdit:'विद्यार्थी माहिती',
     secs:{ id:'ओळख', stu:'विद्यार्थ्याची माहिती', sch:'शैक्षणिक माहिती', lc:'शाळा सोडल्याची / LC माहिती', par:'पालकांची माहिती (प्रवेश फॉर्म)' },
     photo:'फोटो निवडा', camPhoto:'कॅमेऱ्याने फोटो', noPhoto:'फोटो<br>नाही', rmPhoto:'फोटो काढून टाका',
@@ -2563,7 +2572,7 @@ const T = {
     nextRegToast:'यादीतील सर्वात मोठा क्रमांक + १ भरला. रजिस्टरशी जुळतो का तपासा.',
     lcMissQ: l => 'LC साठी ही माहिती बाकी आहे:\n' + l + '\n\nतरीही पुढे जायचे?',
     reasons:[['पालकांच्या स्थलांतरामुळे'], ['पुढील शिक्षणासाठी दुसऱ्या शाळेत प्रवेश'], ['पालकांच्या विनंतीवरून'], ['वर्ग पूर्ण केला']],
-    pv:{ adm:'प्रवेश अर्ज', admg:'प्रवेश अर्ज (जुना)', lc:'LC', ng:'निर्गम उतारा', id:'ओळखपत्र', bf:'बोनाफाईड', cv:'ओळखपत्र कार्ड (उभे)', ch:'ओळखपत्र कार्ड (आडवे)' },
+    pv:{ adm:'प्रवेश अर्ज', lc:'LC', ng:'निर्गम उतारा', id:'ओळखपत्र', bf:'बोनाफाईड', cv:'ओळखपत्र कार्ड (उभे)', ch:'ओळखपत्र कार्ड (आडवे)' },
     repNg:'निर्गम उतारा पहा / छापा', repNgView:'निर्गम उतारा पहा',
     repId:'खेळ-उड्डाण ओळखपत्र', repIdView:'खेळ-उड्डाण ओळखपत्र पहा',
     repBf:'बोनाफाईड पहा / छापा', repBfView:'बोनाफाईड पहा',
@@ -2615,7 +2624,7 @@ const T = {
     students:'Students', addAdm:'+ Admission form', addReg:'+ Register entry', newStu:'+ New student',
     hint:'New student: Admission form. Older student (for LC): Register entry.',
     search:'Search by name, PEN or General Register No.', fAll:'All', fReg:'Reg. No. pending', fLc:'LC incomplete', fAdm:'Admission incomplete', fLeft:'Left school', fAad:'Aadhaar pending', allClass:'All classes',
-    back:'← List', save:'Save', next:'Save + next', del:'Delete student', printH:'Documents', repAdm:'Admission form (new)', repAdmOld:'Admission form (old)', repLc:'View / print LC', repLcView:'View LC (Preview)',
+    back:'← List', save:'Save', next:'Save + next', del:'Delete student', printH:'Documents', repAdm:'View / print admission form', repLc:'View / print LC', repLcView:'View LC (Preview)',
     close:'← Back', tAdm:'New admission form', tReg:'Register entry (older student)', tEdit:'Student details',
     secs:{ id:'Identity', stu:"Student's information", sch:'Academic information', lc:'Leaving / LC details', par:"Parent's information (admission form)" },
     photo:'Choose photo', camPhoto:'Take photo', noPhoto:'No<br>photo', rmPhoto:'Remove photo',
@@ -2649,7 +2658,7 @@ const T = {
     nextRegToast:'Filled highest number in the list + 1. Check it against your register.',
     lcMissQ: l => 'These details are pending for the LC:\n' + l + '\n\nContinue anyway?',
     reasons:[["Due to parents' migration"], ['Admitted to another school for further education'], ["On parents' request"], ['Completed the standard']],
-    pv:{ adm:'Admission form', admg:'Admission form (old)', lc:'LC', ng:'Leaving record', id:'Khel-Udaan ID card', bf:'Bonafide', cv:'ID card (portrait)', ch:'ID card (landscape)' },
+    pv:{ adm:'Admission form', lc:'LC', ng:'Leaving record', id:'Khel-Udaan ID card', bf:'Bonafide', cv:'ID card (portrait)', ch:'ID card (landscape)' },
     repNg:'View / print leaving record', repNgView:'View leaving record',
     repId:'View / print Khel-Udaan ID card', repIdView:'View Khel-Udaan ID card',
     repBf:'View / print bonafide', repBfView:'View bonafide',
@@ -2709,9 +2718,13 @@ const FDEF = [
   { s:'id', k:'admClass', l:['प्रवेश दिलेला वर्ग','Class admitted'], t:'select', o:CL },
   { s:'id', k:'academicYear', l:['प्रवेशाचे शैक्षणिक वर्ष (उदा. 2026-27)','Year of admission (e.g. 2026-27)'], x:9 },
   { s:'stu', k:'surname', l:['आडनाव','Surname'], r:1 },
+  { s:'stu', k:'surnameEn', l:['आडनाव (इंग्रजी)','Surname (English)'], ph:'SURNAME IN ENGLISH' },
   { s:'stu', k:'firstName', l:['विद्यार्थ्याचे नाव',"Student's name"], r:1 },
+  { s:'stu', k:'firstNameEn', l:['नाव (इंग्रजी)','Name in English'], ph:'IN ENGLISH CAPITAL LETTER' },
   { s:'stu', k:'fatherName', l:['वडिलांचे नाव',"Father's name"], r:1 },
+  { s:'stu', k:'fatherNameEn', l:['वडिलांचे नाव (इंग्रजी)',"Father's name (English)"], ph:"FATHER'S NAME IN ENGLISH" },
   { s:'stu', k:'motherName', l:['आईचे नाव',"Mother's name"] },
+  { s:'stu', k:'motherNameEn', l:['आईचे नाव (इंग्रजी)',"Mother's name (English)"], ph:"MOTHER'S NAME IN ENGLISH" },
   { s:'stu', k:'gender', l:['लिंग','Gender'], t:'select', o:[['मुलगा','मुलगी'],['Male','Female']] },
   { s:'stu', k:'dob', l:['जन्म तारीख','Date of birth'], t:'date', r:1 },
   { s:'stu', k:'birthPlace', l:['जन्मस्थळ (गाव/शहर)','Place of birth (village/city)'] },
@@ -2773,7 +2786,7 @@ let students = {}, stLoaded = false, stFilter = 'all', editingId = null, sfMode 
 
 function setLang(l) {
   LANG = l === 'en' ? 'en' : 'mr';
-  FIELDS = FDEF.map(d => ({ s:d.s, k:d.k, l:d.l[I()], t:d.t, m:d.m, x:d.x, w:d.w, r:d.r, list:d.list, o:d.o ? d.o[I()] : null }));
+  FIELDS = FDEF.map(d => ({ s:d.s, k:d.k, l:d.l[I()], t:d.t, m:d.m, x:d.x, w:d.w, r:d.r, list:d.list, ph:d.ph, o:d.o ? d.o[I()] : null }));
   FL = Object.fromEntries(FIELDS.map(f => [f.k, f.l]));
   editingId = null; $('st-form').classList.add('hide'); $('st-list').classList.remove('hide');
   buildForm(); applyLang(); showLangMsg('pf-lang-msg', LANG);
@@ -2794,8 +2807,9 @@ function applyLang() {
   document.querySelectorAll('#st-chips button').forEach(b => { b.textContent = t['f' + b.dataset.f[0].toUpperCase() + b.dataset.f.slice(1)]; });
   $('sf-back').textContent = t.back; $('sf-back-top').textContent = t.back;
   $('sf-save').textContent = t.save; $('sf-del').textContent = t.del; $('sf-next').textContent = t.next;
-  $('sf-rep-h').textContent = t.printH; $('sf-rep-adm').textContent = t.repAdm;
-  $('sf-rep-admg').textContent = t.repAdmOld;
+  $('sf-rep-h').textContent = t.printH;
+  /* आता एकच प्रवेश अर्ज - PDF नमुन्याचा */
+  $('sf-rep-adm').textContent = LANG === 'en' ? 'View / print admission form' : 'प्रवेश अर्ज पहा / छापा';
   $('sf-rep-lc').textContent = (me && me.role === 'admin') ? t.repLc : t.repLcView;
   $('sf-rep-ng').textContent = (me && me.role === 'admin') ? t.repNg : t.repNgView;
   $('sf-rep-id').textContent = (me && me.role === 'admin') ? t.repId : t.repIdView;
@@ -2815,13 +2829,181 @@ function renderDash() {
   $('q-adm').textContent = t.addAdm; $('q-reg').textContent = t.addReg;
 }
 
+/* रोमन → देवनागरी (नावांसाठी) — ऑफलाइन, नियम + नावांचा शब्दकोश */
+const TR_DICT = {
+YASH:'यश',DATTATRAY:'दत्तात्रय',SAGAR:'सागर',PRATIK:'प्रतीक',AMIT:'अमित',ANIL:'अनिल',AJAY:'अजय',
+AKSHAY:'अक्षय',ABHIJIT:'अभिजित',ABHAY:'अभय',ASHOK:'अशोक',ARUN:'अरुण',ARJUN:'अर्जुन',AVINASH:'अविनाश',
+BALU:'बाळू',BHARAT:'भरत',CHETAN:'चेतन',DNYANESHWAR:'ज्ञानेश्वर',GANESH:'गणेश',GORAKH:'गोरख',HARISH:'हरीश',
+HEMANT:'हेमंत',JAYESH:'जयेश',JITENDRA:'जितेंद्र',KIRAN:'किरण',KISHOR:'किशोर',LAXMAN:'लक्ष्मण',MAHESH:'महेश',
+MANOJ:'मनोज',MUKESH:'मुकेश',NARENDRA:'नरेंद्र',NILESH:'निलेश',NITIN:'नितीन',PANDURANG:'पांडुरंग',PRAKASH:'प्रकाश',
+PRASHANT:'प्रशांत',PRASAD:'प्रसाद',RAHUL:'राहुल',RAJESH:'राजेश',RAMESH:'रमेश',RAVINDRA:'रवींद्र',ROHIT:'रोहित',
+SACHIN:'सचिन',SAMEER:'समीर',SANDEEP:'संदीप',SANTOSH:'संतोष',SATISH:'सतीश',SHARAD:'शरद',SHAILESH:'शैलेश',
+SUNIL:'सुनील',SURESH:'सुरेश',TUKARAM:'तुकाराम',VIJAY:'विजय',VIKAS:'विकास',VINOD:'विनोद',VISHAL:'विशाल',
+VITTHAL:'विठ्ठल',YOGESH:'योगेश',SIDDHESH:'सिद्धेश',SWAPNIL:'स्वप्निल',PRAVIN:'प्रविण',BHAUSAHEB:'भाऊसाहेब',
+DADASAHEB:'दादासाहेब',RAMDAS:'रामदास',SHIVAJI:'शिवाजी',SAMBHAJI:'संभाजी',MAHADEV:'महादेव',BALASAHEB:'बाळासाहेब',
+NAMDEV:'नामदेव',SOPAN:'सोपान',BHASKAR:'भास्कर',DILIP:'दिलीप',DINESH:'दिनेश',GANPAT:'गणपत',HANUMANT:'हनुमंत',
+JAGANNATH:'जगन्नाथ',KAILAS:'कैलास',KAMLAKAR:'कमलाकर',KESHAV:'केशव',KRISHNA:'कृष्णा',MADHAV:'माधव',MALHARI:'मल्हारी',
+MANGESH:'मंगेश',NAGNATH:'नागनाथ',NANA:'नाना',NANDKUMAR:'नंदकुमार',NAVNATH:'नवनाथ',PANDIT:'पंडित',PARSHURAM:'परशुराम',
+PUNDLIK:'पुंडलिक',RAJARAM:'राजाराम',RAKESH:'राकेश',RAMCHANDRA:'रामचंद्र',RATNAKAR:'रत्नाकर',SADASHIV:'सदाशिव',
+SANJAY:'संजय',SHAHAJI:'शहाजी',SHANKAR:'शंकर',SHRIKANT:'श्रीकांत',SUBHASH:'सुभाष',SUDHIR:'सुधीर',SUMIT:'सुमित',
+SURAJ:'सूरज',UDAY:'उदय',UDDHAV:'उद्धव',VASANT:'वसंत',VILAS:'विलास',YUVRAJ:'युवराज',ADITYA:'आदित्य',ANKIT:'अंकित',
+ANIKET:'अनिकेत',OMKAR:'ओंकार',ONKAR:'ओंकार',SAURABH:'सौरभ',NIKHIL:'निखिल',NIRAJ:'नीरज',PRANAV:'प्रणव',
+RUSHIKESH:'ऋषिकेश',SANKET:'संकेत',SHUBHAM:'शुभम',TEJAS:'तेजस',VAIBHAV:'वैभव',VIVEK:'विवेक',YASHWANT:'यशवंत',
+DNYANESH:'ज्ञानेश',PRANAY:'प्रणय',SAHIL:'साहिल',NAKUL:'नकुल',HRISHIKESH:'हृषीकेश',SHRIRAM:'श्रीराम',RAM:'राम',
+SHYAM:'श्याम',MOHAN:'मोहन',SOHAN:'सोहन',RAVI:'रवी',RATAN:'रतन',ANAND:'आनंद',VISHNU:'विष्णू',
+MADAN:'मदन',BABURAO:'बाबूराव',DNYANDEO:'ज्ञानदेव',BHIMRAO:'भिमराव',MANIK:'माणिक',SHAMRAO:'शामराव',YESHWANT:'यशवंत',
+SUNITA:'सुनिता',SANGITA:'संगीता',KAVITA:'कविता',ANITA:'अनिता',MANGAL:'मंगल',SHOBHA:'शोभा',ASHA:'आशा',USHA:'उषा',
+LATA:'लता',REKHA:'रेखा',MEENA:'मीना',MINA:'मीना',SHARDA:'शारदा',INDU:'इंदू',VAISHALI:'वैशाली',SUREKHA:'सुरेखा',
+MANISHA:'मनिषा',NISHA:'निशा',PRIYA:'प्रिया',PUJA:'पूजा',POOJA:'पूजा',SNEHAL:'स्नेहल',SWATI:'स्वाती',SMITA:'स्मिता',
+SUSHMA:'सुषमा',SUVARNA:'सुवर्णा',VIDYA:'विद्या',VANDANA:'वंदना',ARCHANA:'अर्चना',BHARATI:'भारती',CHHAYA:'छाया',
+DIPALI:'दिपाली',JAYASHRI:'जयश्री',JYOTI:'ज्योती',KALPANA:'कल्पना',LATIKA:'लतिका',MADHURI:'माधुरी',MALA:'माला',
+MANDA:'मंदा',NANDA:'नंदा',NAYANA:'नयना',PRATIBHA:'प्रतिभा',RAJASHRI:'राजश्री',RANJANA:'रंजना',RUPALI:'रुपाली',
+SADHANA:'साधना',SANDHYA:'संध्या',SAVITA:'सविता',SEEMA:'सीमा',SHITAL:'शितल',SHUBHANGI:'शुभांगी',SINDHU:'सिंधू',
+SONALI:'सोनाली',SUJATA:'सुजाता',SUMAN:'सुमन',SUNANDA:'सुनंदा',TANUJA:'तनुजा',VAISHNAVI:'वैष्णवी',VARSHA:'वर्षा',
+YOGITA:'योगिता',ASHWINI:'अश्विनी',PRANJAL:'प्रांजल',SHRADDHA:'श्रद्धा',SHREYA:'श्रेया',RASIKA:'रसिका',ANJALI:'अंजली',
+ANURADHA:'अनुराधा',ARUNA:'अरुणा',CHETANA:'चेतना',GAYATRI:'गायत्री',KOMAL:'कोमल',MRUNAL:'मृणाल',NEHA:'नेहा',
+NILAM:'नीलम',PADMA:'पद्मा',PALLAVI:'पल्लवी',PRADNYA:'प्रज्ञा',RANI:'राणी',RASHMI:'रश्मी',ROHINI:'रोहिणी',SAKSHI:'साक्षी',
+SHALINI:'शालिनी',SHARMILA:'शर्मिला',SHILA:'शीला',SNEHA:'स्नेहा',SUPRIYA:'सुप्रिया',SWARA:'स्वरा',TEJASWINI:'तेजस्विनी',
+TULSI:'तुळस',UJWALA:'उज्वला',URMILA:'उर्मिला',YASHODA:'यशोदा',MRUDULA:'मृदुला',DIPTI:'दीप्ती',DIPIKA:'दीपिका',GAURI:'गौरी',
+JANHAVI:'जान्हवी',KARUNA:'करुणा',MANASI:'मानसी',MAYURI:'मयुरी',MUGDHA:'मुग्धा',NETRA:'नेत्रा',NIKITA:'निकिता',
+POURNIMA:'पौर्णिमा',RUTUJA:'ऋतुजा',SANSKRUTI:'संस्कृती',SHRAVANI:'श्रावणी',SIDDHI:'सिद्धी',SPURTI:'स्फूर्ती',
+BAPU:'बापू',SHRIPAD:'श्रीपद',GORAKHNATH:'गोरखनाथ',BAPURAO:'बापूराव',VASANTRAO:'वसंतराव',SHAMRAO:'शामराव',
+ANNA:'अण्णा',DATTATREYA:'दत्तात्रेय',DATTATRAYA:'दत्तात्रया',MAHARAJ:'महाराज',PANDITRAO:'पंडितराव',SURYAKANT:'सूर्यकांत',
+KAMALBAI:'कमळबाई',PARVATI:'पार्वती',PARVATIBAI:'पार्वतीबाई',BHAGWAN:'भगवान',BHAGWAT:'भागवत',VITHOBA:'विठोबा',
+SIDDHARTH:'सिद्धार्थ',SIDHARTH:'सिद्धार्थ',SHRINIVAS:'श्रीनिवास',MAHENDRA:'महेंद्र',
+NARAYAN:'नारायण',NILKANTH:'निलकंठ',PADMAKAR:'पद्माकर',PRALHAD:'प्रल्हाद',RAMNATH:'रामनाथ',
+SAHEBRAO:'साहेबराव',SHAHURAO:'शाहूराव',TATYARAO:'तात्याराव',TRIMBAK:'त्रिंबक',VISHWAS:'विश्वास',WAMAN:'वामन',
+NANASAHEB:'नानासाहेब',BHIMASHANKAR:'भीमाशंकर',KASHINATH:'काशीनाथ',SHIVNATH:'शिवनाथ',
+PRADIP:'प्रदीप',PRADEEP:'प्रदीप',SANDIP:'संदीप',DIPAK:'दिपक',PANKAJ:'पंकज',RAJENDRA:'राजेंद्र',VIKRAM:'विक्रम',
+SHWETA:'श्वेता',ASHWINI2:'',VISHWAS2:'',PADMAWATI:'पद्मावती',BHAGWAN2:'',MADHUKAR:'मधुकर',SANJIV:'संजीव',
+SANJAY2:'',SUHAS:'सुहास',PRAMOD:'प्रमोद',VINAYAK:'विनायक',YASHWANT:'यशवंत',
+KAMAL:'कमल',SHAKUNTALA:'शकुंतला',SULOCHANA:'सुलोचना',TARABAI:'ताराबाई',JIJABAI:'जिजाबाई',
+KUMBHAR:'कुंभार',PATIL:'पाटील',JADHAV:'जाधव',SHINDE:'शिंदे',DESHMUKH:'देशमुख',PAWAR:'पवार',MORE:'मोरे',JOSHI:'जोशी',
+KAMBLE:'कांबळे',SALUNKHE:'साळुंखे',GAIKWAD:'गायकवाड',CHAVAN:'चव्हाण',THORAT:'थोरात',KALE:'काळे',KATE:'काटे',
+BORADE:'बोराडे',RATHOD:'राठोड',SONAWANE:'सोनवणे',WAGH:'वाघ',SHELAR:'शेलार',BHOSALE:'भोसले',DHAKANE:'ढाकणे',
+GHULE:'घुले',INGALE:'इंगळे',LANDGE:'लांडगे',MANE:'माने',NIMBALKAR:'निंबाळकर',PANDE:'पांडे',RANE:'राणे',SABLE:'साबळे',
+SHITOLE:'शितोळे',TAMBE:'तांबे',TUPE:'तुपे',YADAV:'यादव',ZENDE:'झेंडे',KULKARNI:'कुलकर्णी',JAGTAP:'जगताप',KADAM:'कदम',
+KARANDE:'करंदे',KHAIRNAR:'खैरनार',LOKHANDE:'लोखंडे',MHASKE:'म्हस्के',NAGARE:'नगरे',PAGARE:'पगारे',RANDIVE:'रांदिवे',
+SAWANT:'सावंत',SHIRSATH:'शिरसाठ',SOLANKI:'सोलंकी',SURYAWANSHI:'सूर्यवंशी',TAKALE:'टकाळे',UNDRE:'उंद्रे',VIKHE:'विक्हे',
+WANKHEDE:'वानखेडे',BAGUL:'बागुल',BHAGAT:'भगत',CHAUDHARI:'चौधरी',DONGARE:'डोंगरे',GADE:'गाडे',GORE:'गोरे',KAKADE:'काकडे',
+KHEDKAR:'खेडकर',MHATRE:'म्हात्रे',NAIK:'नाईक',PARDESHI:'परदेशी',PHADKE:'फडके',RAUT:'राउत',SARDAR:'सरदार',SATHE:'साठे',
+SHERKHANE:'शेरखाने',TILEKAR:'टिळेकर',VARTAK:'वर्तक',WABLE:'वाबळे',KORDE:'कोरडे',GUND:'गुंड',BHOIR:'भोईर',DALVI:'दळवी',
+GHARAT:'घरत',HIWALE:'हिवाळे',JAMBHALE:'जांभळे',KHAIRE:'खैरे',MAHALE:'महाले',PINGALE:'पिंगळे',SAINDANE:'सैंदाणे',
+THAKUR:'ठाकुर',VANJARI:'वंजारी',WAGHMARE:'वाघमारे',ZINJURKE:'झिंजुरके',GUJAR:'गुजर',BHANDARI:'भंडारी',
+CHAUGULE:'चौगुले',DANDEKAR:'दांडेकर',DESHPANDE:'देशपांडे',DHUMAL:'धुमाळ',GADKARI:'गडकरी',HIRE:'हिरे',
+KULAL:'कुलाल',MALI:'माळी',PARIT:'परित',SALVI:'साळवी',SONAR:'सोनार',
+TANDEL:'तांडेल',TARAL:'तराळ',WALKE:'वाळके',AHIRE:'अहिरे',AWHAD:'अव्हाड',BADHE:'बाधे',
+BHALERAO:'भालेराव',DHAIGUDE:'धैगुडे',GAVHANE:'गव्हाणे',GHODKE:'घोडके',HOLKAR:'होळकर',
+KALDATE:'कलदाते',KHOT:'खोत',MUTHE:'मुटे',NARWADE:'नरवाडे',PACHARNE:'पाचर्णे',RAJPUT:'राजपूत',
+SHELKE:'शेलके',THORVE:'थोरवे',UDHANE:'उधाणे',WAGHCHAURE:'वाघचौरे',YERUNKAR:'येरुणकर'
+};
+const TR_C=[['KSH','क्ष'],['DNY','ज्ञ'],['JNY','ज्ञ'],['CHH','छ'],
+ ['KH','ख'],['GH','घ'],['CH','च'],['JH','झ'],['ZH','झ'],['TH','थ'],['DH','ध'],['PH','फ'],['BH','भ'],['SH','श'],
+ ['K','क'],['C','क'],['Q','क'],['G','ग'],['J','ज'],['Z','ज'],['T','त'],['D','द'],['N','न'],['P','प'],['B','ब'],['M','म'],
+ ['Y','य'],['R','र'],['L','ल'],['V','व'],['W','व'],['S','स'],['H','ह'],['F','फ'],['X','क्स']];
+const TR_V=[['AA','आ','ा'],['AI','ऐ','ै'],['AU','औ','ौ'],['OU','औ','ौ'],['EE','ई','ी'],['II','ई','ी'],
+ ['OO','ऊ','ू'],['UU','ऊ','ू'],['A','अ',''],['I','इ','ि'],['U','उ','ु'],['E','ए','े'],['O','ओ','ो']];
+
+const TR_SUF=[['SAHEB','साहेब'],['RAO','राव'],['NATH','नाथ'],['BAI','बाई'],['DEVI','देवी'],['RAM','राम'],['KUMAR','कुमार'],['SINGH','सिंग'],['SINH','सिंह']];
+const TR_PRE=[['SHRI','श्री']];
+function trWord(w){
+  const s=String(w||'').toUpperCase().replace(/[^A-Z]/g,'');
+  if(!s) return '';
+  if(TR_DICT[s]) return TR_DICT[s];
+  for(const [k,dev] of TR_SUF){ if(s.length>=k.length+4 && s.endsWith(k)){ const core=s.slice(0,s.length-k.length); return trWord(core)+dev; } }
+  for(const [k,dev] of TR_PRE){ if(s.length>k.length && s.startsWith(k)){ return dev+trWord(s.slice(k.length)); } }
+  let out='',i=0;
+  while(i<s.length){
+    const c=TR_C.find(p=>s.startsWith(p[0],i));
+    if(c){
+      i+=c[0].length;
+      const v=TR_V.find(p=>s.startsWith(p[0],i));
+      if(v){
+        i+=v[0].length;
+        if(v[2]==='') out+=c[1]+(i>=s.length?'ा':'');
+        else out+=c[1]+v[2];
+      } else {
+        const nextC=i<s.length&&TR_C.some(p=>s.startsWith(p[0],i));
+        if(nextC&&s[i]==='W'&&i>1) out+=c[1];
+        else if(nextC&&(c[1]==='म'||c[1]==='न')) out+='ं';
+        else if(nextC) out+=c[1]+'्';
+        else out+=c[1];
+      }
+    } else {
+      const v=TR_V.find(p=>s.startsWith(p[0],i));
+      if(v){i+=v[0].length;out+=v[1];} else i++;
+    }
+  }
+  return out;
+}
+function trName(v){
+  return String(v||'').trim().split(/\s+/).filter(Boolean).map(trWord).join(' ');
+}
+/* ---- नाव: इंग्रजी टाइप करताच मराठी रकाना आपोआप ---- */
+const TR_PAIRS = { surnameEn: 'surname', firstNameEn: 'firstName', fatherNameEn: 'fatherName', motherNameEn: 'motherName' };
+const TR_MR = { surname: 1, firstName: 1, fatherName: 1, motherName: 1 };
+const TR_EN = { surnameEn: 1, firstNameEn: 1, fatherNameEn: 1, motherNameEn: 1 };
+let trAuto = new Set();          /* जे मराठी रकाने आपण भरले (युजरने हात लावलेला नाही) */
+function trInput(key, val) {
+  if (TR_PAIRS[key]) { trAutoFill(key, val); return; }
+  if (TR_MR[key]) trAuto.delete(key);     /* युजरने मराठी रकाना हाताने बदलला */
+}
+function trAutoFill(enKey, val) {
+  const mk = TR_PAIRS[enKey]; if (!mk) return;
+  const mr = $('f-' + mk); if (!mr) return;
+  const cur = String(mr.value || '').trim();
+  if (cur && !trAuto.has(mk)) return;     /* आधीच भरलेला / जुना रेकॉर्ड — हात लावू नका */
+  const out = trName(val);
+  if (mr.value !== out) mr.value = out;
+  if (out) trAuto.add(mk); else trAuto.delete(mk);
+}
+async function trOnline(text) {           /* इंटरनेट असेल तर Google चा अंदाज (पर्यायी) */
+  try {
+    if (navigator.onLine === false) return '';
+    const u = 'https://inputtools.google.com/request?text=' + encodeURIComponent(text) +
+      '&itc=mr-t-i0-und&num=1&cp=0&cs=1&ie=utf-8&oe=utf-8';
+    const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 2500);
+    const r = await fetch(u, { signal: ctl.signal });
+    clearTimeout(to);
+    if (!r.ok) return '';
+    const j = await r.json();
+    if (j && j[0] === 'SUCCESS' && j[1] && j[1][0] && j[1][0][1] && j[1][0][1][0]) return String(j[1][0][1][0]);
+  } catch (e) { }
+  return '';
+}
+function trRedo(enKey) {
+  const mk = TR_PAIRS[enKey]; if (!mk) return;
+  const enEl = $('f-' + enKey), mr = $('f-' + mk);
+  if (!enEl || !mr) return;
+  const en = String(enEl.value || '').trim();
+  if (!en) return toast(LANG === 'en' ? 'Type the English name first.' : 'आधी इंग्रजी नाव भरा.', true);
+  const off = trName(en);
+  mr.value = off; if (off) trAuto.add(mk); formDirty = true;
+  toast(LANG === 'en' ? 'Filled in Marathi — correct it if needed.' : 'मराठीत भरले — चूक असेल तर हाताने दुरुस्त करा.');
+  if (navigator.onLine !== false) trOnline(en).then(on => {
+    if (on && on !== off && trAuto.has(mk) && mr.value === off) {
+      mr.value = on; formDirty = true;
+      toast(LANG === 'en' ? 'Improved from the internet — please check.' : 'इंटरनेटवरून दुरुस्त केले — एकदा तपासा.');
+    }
+  }).catch(() => { });
+}
 function fieldHTML(f) {
   const id = 'f-' + f.k; let inp;
   if (f.t === 'select') inp = '<select id="' + id + '"><option value=""></option>' + f.o.map(o => '<option>' + esc(o) + '</option>').join('') + '</select>';
   else if (f.t === 'textarea') inp = '<textarea id="' + id + '" rows="2"></textarea>';
   else if (f.t === 'date') inp = '<input id="' + id + '" class="date" type="text" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="dd/mm/yyyy" aria-label="' + esc(f.l) + ' (dd/mm/yyyy)">';
-  else inp = '<input id="' + id + '" type="' + (f.t || 'text') + '"' + (f.m ? ' inputmode="' + f.m + '"' : '') + (f.x ? ' maxlength="' + f.x + '"' : '') + (f.list ? ' list="' + f.list + '" autocomplete="off"' : '') + '>';
-  return '<div' + (f.w ? ' class="full"' : '') + '><label for="' + id + '">' + esc(f.l) + (f.r ? ' *' : '') + '</label>' + inp + '</div>';
+  else inp = '<input id="' + id + '" type="' + (f.t || 'text') + '"' + (f.m ? ' inputmode="' + f.m + '"' : '') + (f.x ? ' maxlength="' + f.x + '"' : '') + (f.ph ? ' placeholder="' + esc(f.ph) + '" autocapitalize="characters" style="text-transform:uppercase"' : '') + (f.list ? ' list="' + f.list + '" autocomplete="off"' : '') + '>';
+  const redo = TR_EN[f.k] ? '<button class="link tr-re" type="button" data-k="' + f.k + '">↻ ' + esc(LANG === 'en' ? 'Convert again' : 'पुन्हा रूपांतर करा') + '</button>' : '';
+  return '<div' + (f.w ? ' class="full"' : '') + '><label for="' + id + '">' + esc(f.l) + (f.r ? ' *' : '') + '</label>' + inp + redo + '</div>';
+}
+/* नावांच्या जोड्या: इंग्रजी रकाना आधी, मराठी त्याखाली (फक्त दिसण्याचा क्रम; FDEF व Excel तसेच) */
+const TR_ORD = { surnameEn: 1, surname: 2, firstNameEn: 3, firstName: 4, fatherNameEn: 6, fatherName: 7, motherNameEn: 8, motherName: 9 };
+function fieldList(sec) {
+  const arr = FIELDS.filter(f => f.s === sec);
+  if (sec !== 'stu') return arr;
+  const head = arr.filter(f => TR_ORD[f.k]).sort((a, b) => TR_ORD[a.k] - TR_ORD[b.k]);
+  const rest = arr.filter(f => !TR_ORD[f.k]);
+  return head.concat(rest);
 }
 function buildForm() {
   const t = t_();
@@ -2837,12 +3019,13 @@ function buildForm() {
     t.reasons.map(r => '<option value="' + esc(r[0]) + '"></option>').join('') + '</datalist>' +
     '<div class="grid"><div><label>&nbsp;</label><button class="btn alt sm" id="sf-nextlc" type="button">' + esc(t.nextLc) + '</button></div></div>';
   $('sf-secs').innerHTML = SEC_IDS.map(id => '<div class="panel" data-sec="' + id + '"><h3>' + esc(t.secs[id]) + '</h3>' +
-    (id === 'id' ? idExtra : id === 'lc' ? lcExtra : '') + '<div class="grid">' + FIELDS.filter(f => f.s === id).map(fieldHTML).join('') + '</div></div>').join('');
+    (id === 'id' ? idExtra : id === 'lc' ? lcExtra : '') + '<div class="grid">' + fieldList(id).map(fieldHTML).join('') + '</div></div>').join('');
   $('sf-nextreg').onclick = () => {
     $('f-generalRegNo').value = String(Math.max(0, ...Object.values(students).map(s => parseInt(s.generalRegNo) || 0)) + 1);
     toast(t_().nextRegToast);
   };
   $('sf-nextlc').onclick = e => busy(e.target, async () => { $('f-lcSerial').value = await peekLc(); formDirty = true; });
+  $('sf-secs').querySelectorAll('.tr-re').forEach(b => { b.onclick = e => { e.preventDefault(); trRedo(b.dataset.k); }; });
   $('sf-photo-in').onchange = e => {
     const f = e.target.files[0]; if (!f) return;
     const r = new FileReader();
@@ -2865,6 +3048,7 @@ $('sf-secs').addEventListener('input', e => {
   const el = e.target;
   if (el.classList && el.classList.contains('date')) maskDate(el);
   formDirty = true;
+  if (el.id && el.id.indexOf('f-') === 0) trInput(el.id.slice(2), el.value);
   const wrap = el.closest('div');
   if (wrap) { wrap.classList.remove('bad'); const f = wrap.querySelector('.ferr'); if (f && !f.dataset.stay) f.remove(); }
 });
@@ -2940,6 +3124,7 @@ function openForm(mode, id, prefill) {
   /* जतन + पुढचा: नवीन फॉर्म उघडताना फक्त पुरवलेली मूल्ये (prefill) भरा */
   const seed = id ? s : Object.assign({}, def, prefill || {});
   FIELDS.forEach(f => { const v = seed[f.k] ?? ''; $('f-' + f.k).value = f.t === 'date' ? isoToDmy(v) : v; });
+  trAuto.clear();
   applyDisability();
   sfPhoto = null; sfPhotoDirty = false; formDirty = false; showPhoto(null); $('sf-photo-in').value = '';
   if (id && s.hasPhoto) getDoc(doc(db, 'schools', me.schoolId, 'photos', id)).then(d => {
@@ -3464,138 +3649,107 @@ function reportBonafide(s, p, photo) {
     '<div class="ft"><span>प्राथमिक शिक्षण विभाग, जिल्हा परिषद' + (p.district ? ', ' + esc(p.district) : '') + '</span><span>Digischool</span></div>' +
     '</div>';
 }
-function reportAdm(s, p, photo) {
-  const en = LANG === 'en';
-  const L = en ? {
-    title: 'ADMISSION FORM', ay: 'Academic Year', stu: 'Student Information', id: 'Identity & Bank',
-    prev: 'Previous School & Admission', par: 'Parent / Contact',
-    name: 'Full Name of Student', mom: "Mother's Name", dad: "Father's Name", dob: 'Date of Birth', words: 'In Words',
-    bp: 'Birth Place', nat: 'Nationality', rel: 'Religion', caste: 'Caste', sub: 'Sub-caste', cat: 'Category',
-    mt: 'Mother Tongue', gen: 'Gender', dis: 'Disability', disT: 'Type',
-    pen: 'Student ID (PEN)', aad: 'Aadhaar No.', reg: 'General Register No.', book: 'Book No.',
-    bank: 'Bank A/c No.', ifsc: 'IFSC Code',
-    ps: 'Previous School', pc: 'Previous Class', adate: 'Admission Date', acls: 'Admission Class',
-    ccls: 'Present Class', since: 'In this class since', yr: 'Academic Year',
-    prog: 'Progress', cond: 'Conduct',
-    pname: 'Parent / Guardian Name', addr: 'Full Address', mob: 'Mobile No.', paad: "Parent's Aadhaar",
-    pbank: 'Parent Bank A/c', medu: "Mother's Education", fedu: "Father's Education",
-    decl: 'I declare that the information given above about my son / daughter is true and correct.',
-    date: 'Date', place: 'Place', psig: "Parent's Signature", tsig: 'Class Teacher', hsig: 'Head Master', photo: 'Photo',
-    office: 'FOR OFFICE USE ONLY'
-  } : {
-    title: 'प्रवेश अर्ज', ay: 'शैक्षणिक वर्ष', stu: 'विद्यार्थ्याची वैयक्तिक माहिती', id: 'ओळख व बँक माहिती',
-    prev: 'पूर्वीची शाळा व प्रवेश', par: 'पालक व संपर्क',
-    name: 'विद्यार्थ्याचे पूर्ण नाव', mom: 'आईचे नाव', dad: 'वडिलांचे नाव', dob: 'जन्म दिनांक', words: 'अक्षरी',
-    bp: 'जन्मस्थळ', nat: 'राष्ट्रीयत्व', rel: 'धर्म', caste: 'जात', sub: 'उपजात', cat: 'प्रवर्ग',
-    mt: 'मातृभाषा', gen: 'लिंग', dis: 'दिव्यांगत्व', disT: 'प्रकार',
-    pen: 'स्टुडंट आय.डी (PEN)', aad: 'आधार क्रमांक', reg: 'जनरल रजिस्टर क्र.', book: 'बुक क्र.',
-    bank: 'बँक खाते क्र.', ifsc: 'IFSC कोड',
-    ps: 'पूर्वीची शाळा', pc: 'पूर्वीची इयत्ता', adate: 'प्रवेश दिनांक', acls: 'प्रवेश घेतलेला वर्ग',
-    ccls: 'सध्याचा वर्ग', since: 'या वर्गात कधीपासून', yr: 'शैक्षणिक वर्ष',
-    prog: 'अभ्यासातील प्रगती', cond: 'वर्तणूक',
-    pname: 'पालकाचे नाव', addr: 'संपूर्ण पत्ता', mob: 'मोबाईल क्र.', paad: 'पालकाचे आधार क्र.',
-    pbank: 'पालक बँक खाते क्र.', medu: 'आईचे शिक्षण', fedu: 'वडिलांचे शिक्षण',
-    decl: 'मी असे प्रमाणित करतो / करते की, वरील माहिती माझ्या मुला / मुलीसंबंधी खरी असून ती मी जबाबदारीने दिली आहे.',
-    date: 'दिनांक', place: 'ठिकाण', psig: 'पालकाची सहाक्षरी', tsig: 'वर्गशिक्षक', hsig: 'मुख्याध्यापक', photo: 'फोटो',
-    office: 'कार्यालयीन उपयोगासाठी (OFFICE USE ONLY)'
-  };
-  const v = x => dash(x) || '—';
-  const K = (k, val, span) => '<td class="k">' + esc(k) + '</td><td class="v"' + (span ? ' colspan="3"' : '') + '>' + v(val) + '</td>';
-  const P = (k1, v1, k2, v2) => '<tr>' + K(k1, v1) + K(k2, v2) + '</tr>';
-  const gen = en ? ({ 'मुलगा': 'Male', 'मुलगी': 'Female' }[s.gender] || s.gender) : s.gender;
-  const disYes = s.disability === 'आहे' || s.disability === 'Yes';
-  const dis = en ? ({ 'नाही': 'No', 'आहे': 'Yes' }[s.disability] || s.disability) : s.disability;
-  const meta = [
-    p.udise ? (en ? 'UDISE No. ' : 'UDISE क्र. ') + esc(p.udise) : '',
-    p.phone ? (en ? 'Phone : ' : 'फोन : ') + esc(p.phone) : '',
-    p.email ? (en ? 'Email : ' : 'ई-मेल : ') + esc(p.email) : ''
-  ].filter(Boolean).join(' &nbsp;|&nbsp; ');
-  const photoBox = '<div class="ph">' + (photo ? '<img src="' + photo + '" alt="">' : esc(L.photo)) + '</div>';
+/* नवीन प्रवेश अर्ज — शाळेच्या (PDF) नमुन्याच्या रचनेत, ॲपमधली माहिती थेट छापून.
+   हाताने लिहिण्यासाठी फक्त जे ॲपमध्ये नाही ते रिकामे ठेवले आहे. */
+function reportAdmPdf(s, p, photo) {
+  const v = x => dash(x) || '';
   const lg = safeLogo(p.logo);
-  const logoBox = '<div class="lg">' + (lg ? '<img src="' + lg + '" alt="">' : '') + '</div>';
-  const cls = c => en ? (c || '') : mcls(c);
-  return '<div class="af2">' +
-    '<div class="top">' + logoBox + '<div class="l">' +
-      '<div class="sn">' + dash(p.name) + '</div>' +
-      '<div class="sub">' + plMr(p) + '</div>' +
-      '<div class="meta">' + meta + '</div>' +
-    '</div>' + photoBox + '</div>' +
-
-    '<div class="ttl"><b>' + L.title + '</b></div>' +
-    '<div class="off"><div class="offh">' + L.office + '</div><table>' +
-      P(L.reg, s.generalRegNo, L.adate, fmtD(s.admissionDate)) +
-      P(L.acls, cls(s.admClass), L.yr, s.academicYear) +
-    '</table></div>' +
-
-    '<h4>' + L.stu + '</h4><table>' +
-      '<tr>' + K(L.name, nm(s), true) + '</tr>' +
-      P(L.mom, s.motherName, L.dad, [s.fatherName, s.surname].filter(Boolean).join(' ')) +
-      P(L.dob, fmtD(s.dob), L.words, s.dob ? dobWords(s.dob)[I()] : '') +
-      P(L.bp, s.birthPlace, L.nat, s.nationality || (en ? '' : 'भारतीय')) +
-      P(L.rel, s.religion, L.caste, s.caste) +
-      P(L.sub, s.subCaste, L.cat, s.category) +
-      P(L.mt, s.motherTongue, L.gen, gen) +
-      P(L.dis, dis, L.disT, disYes ? s.disabilityType : '') +
-    '</table>' +
-
-    '<h4>' + L.id + '</h4><table>' +
-      P(L.pen, s.pen, L.aad, fmtAad(s.aadhaar)) +
-      P(L.book, s.bookNo, L.ifsc, s.ifsc) +
-      '<tr>' + K(L.bank, s.bankAcc, true) + '</tr>' +
-    '</table>' +
-
-    '<h4>' + L.prev + '</h4><table>' +
-      '<tr>' + K(L.ps, s.prevSchool, true) + '</tr>' +
-      '<tr>' + K(L.pc, cls(s.prevClass), true) + '</tr>' +
-    '</table>' +
-
-    '<h4>' + L.par + '</h4><table>' +
-      '<tr>' + K(L.addr, s.address, true) + '</tr>' +
-      P(L.mob, s.mobile, L.paad, fmtAad(s.parentAadhaar)) +
-      P(L.pbank, s.parentBankAcc, L.medu, s.motherEdu) +
-      P(L.fedu, s.fatherEdu, L.place, p.village || s.birthPlace) +
-    '</table>' +
-
-    '<div class="decl2">' + L.decl + '</div>' +
-    '<div class="sg2"><span>' + L.date + ' : ' + v(fmtD(s.admissionDate)) + '</span><span>' + L.psig + ' : ______________________</span></div>' +
-    '<div class="sg3"><span>' + L.tsig + ' : ______________________</span><span>' + L.hsig + ' : ______________________</span></div>' +
-    '</div>';
-}
-
-function reportAdmGov(s, p, photo) {
-  const a = A[LANG];
-  const R = items => '<div class="r">' + items.map(([l, v, w]) => '<div style="' + (w ? 'flex:' + w : '') + '"><span>' + l + (l ? ' :' : '') + '</span><span class="v">' + dash(v) + '</span></div>').join('') + '</div>';
-  const ay = (s.academicYear || '').split('-');
-  const gen = LANG === 'mr' ? (s.gender || '') : ({ 'मुलगा': 'Male', 'मुलगी': 'Female' }[s.gender] || s.gender);
+  const cls = c => mcls(c);
   const disYes = s.disability === 'आहे' || s.disability === 'Yes';
-  const dis = LANG === 'mr' ? (s.disability || '') : ({ 'नाही': 'No', 'आहे': 'Yes' }[s.disability] || s.disability);
-  const d8 = s.admissionDate ? s.admissionDate.split('-').reverse().join('') : '';
-  const aclsShort = LANG === 'en' ? (s.admClass || '') : mcls(s.admClass);
-  const lgo = logoImg(p);
-  return '<div class="af"><div class="hd" style="justify-content:center">' + (lgo ? '<div class="hlogo">' + lgo + '</div>' : '') + '<div class="hc"><div class="sn">' + dash(p.name) + '</div></div></div>' +
-    '<div class="udise">UDISE No.' + dash(p.udise) + '</div>' +
-    '<div class="office"><div class="og"><div class="band" style="margin:-6px -8px 8px">' + a.office + '</div>' +
-    '<div class="r"><div>' + a.pen + '</div>' + boxes(s.pen, Math.max(11, (s.pen || '').length)) + '</div>' +
-    '<div class="r"><div>' + a.reg + '</div>' + boxes(s.generalRegNo, 5) + '<div style="margin-left:8px">' + a.adate + '</div>' + boxes(d8, 8) + '</div>' +
-    '<div class="r"><div>' + a.acls + '</div><span class="boxes"><i class="wide">' + esc(aclsShort) + '</i></span><div style="margin-left:8px">' + a.ay + '</div>' +
-    '<span class="boxes">' + [0, 1, 2, 3].map(i => '<i>' + esc((ay[0] || '')[i] || '') + '</i>').join('') + '<i>-</i>' + [0, 1].map(i => '<i>' + esc((ay[1] || '')[i] || '') + '</i>').join('') + '</span></div></div>' +
-    '<div class="photo-box">' + (photo ? '<img src="' + photo + '" alt="">' : '') + '</div></div>' +
-    '<div class="band">' + a.stu + '</div><div class="sec">' +
-    R([[a.name, nm(s), 1]]) +
-    R([[a.dob, fmtD(s.dob), 1], [a.words, s.dob ? dobWords(s.dob)[I()] : '', 2]]) +
-    R([[a.aad, fmtAad(s.aadhaar), 1], [a.bp, s.birthPlace, 1]]) +
-    R([[a.rel, s.religion, 1], [a.caste, s.caste, 1], [a.sub, s.subCaste, 1], [a.cat, s.category, 1]]) +
-    R([[a.mt, s.motherTongue, 1], [a.bank, s.bankAcc, 1], [a.ifsc, s.ifsc, 1]]) +
-    R([[a.dis, dis, 1], [a.dist, disYes ? (s.disabilityType || '') : '—', 1], [a.gen, gen, 1]]) + '</div>' +
-    '<div class="band">' + a.par + '</div><div class="sec">' +
-    R([[a.mom, s.motherName, 2], [a.edu, s.motherEdu, 1]]) +
-    R([[a.dad, [s.fatherName, s.surname].filter(Boolean).join(' '), 2], [a.edu, s.fatherEdu, 1]]) +
-    R([[a.addr, s.address, 1]]) +
-    R([[a.mob, s.mobile, 1], [a.pbank, s.parentBankAcc, 1]]) +
-    R([[a.paad, fmtAad(s.parentAadhaar), 1]]) +
-    '<div class="decl">' + a.decl + '</div>' +
-    '<div class="sgs"><span>' + a.date + ' &nbsp; ' + dash(fmtD(s.admissionDate)) + '</span><span>' + a.psig + '</span></div></div>' +
-    '<div class="sgs" style="margin-top:40px"><span>' + a.tsig + '</span><span>' + a.hsig + '</span></div></div>';
+  const box = on => '<span class="cb' + (on ? ' on' : '') + '"></span>';
+  const yn = (val, yes) => box(yes === true) + 'आहे ' + box(yes === false) + 'नाही';
+  const meta = [
+    p.udise ? 'UDISE क्र. ' + esc(p.udise) : '',
+    p.phone ? 'फोन : ' + esc(p.phone) : '',
+    p.email ? 'ई-मेल : ' + esc(p.email) : ''
+  ].filter(Boolean).join(' &nbsp;|&nbsp; ');
+  /* पूर्ण नाव इंग्रजी: स्वतंत्र रकाना असेल तर तो, नाहीतर तुकड्यांतून जोडलेलं */
+  const enFull = [s.firstNameEn, s.fatherNameEn, s.surnameEn].map(x => String(x || '').trim()).filter(Boolean).join(' ') || String(s.nameEn || '').trim();
+  const place = [s.birthPlace, s.birthTaluka ? 'ता. ' + s.birthTaluka : '',
+    s.birthDistrict ? 'जि. ' + s.birthDistrict : '', s.birthState].filter(Boolean).join(', ');
+  const chk = list => '<table class="ap-t ap-chk">' + list.map(x => '<tr><td>' + (x ? box(false) + esc(x) : '&nbsp;') + '</td></tr>').join('') + '</table>';
+  return '<div class="afp">' +
+    '<div class="ap-ttl"><span>शाळा प्रवेश अर्ज</span><span class="r">अ.नं. <span class="ln" style="min-width:24mm"></span></span></div>' +
+    '<div class="ap-head">' +
+      '<div class="ap-lg">' + (lg ? '<img src="' + lg + '" alt="">' : '') + '</div>' +
+      '<div class="ap-sch"><div class="ap-sn">' + dash(p.name) + '</div>' +
+        '<div class="ap-sub">' + plMr(p) + '</div><div class="ap-meta">' + meta + '</div></div>' +
+      '<div class="ap-ph">' + (photo ? '<img src="' + photo + '" alt="">' : 'फोटो') + '</div>' +
+    '</div>' +
+
+    '<div class="ap-band">कार्यालयीन वापरासाठी (OFFICE USE ONLY)</div>' +
+    '<table class="ap-t"><tr><th>जनरल रजि. नं.</th><th>आधार कार्ड नं.</th><th>प्रवेश इयत्ता</th></tr>' +
+      '<tr><td class="v">' + v(s.generalRegNo) + '</td><td class="v">' + v(fmtAad(s.aadhaar)) + '</td><td class="v">' + v(cls(s.admClass)) + '</td></tr>' +
+      '<tr><th>जन्मतारीख</th><th>शाळेत प्रवेश तारीख</th><th>लिंग</th></tr>' +
+      '<tr><td class="v">' + v(fmtD(s.dob)) + '</td><td class="v">' + v(fmtD(s.admissionDate)) + '</td><td class="v">' + v(s.gender) + '</td></tr>' +
+    '</table>' +
+
+    '<div class="ap-sec">विद्यार्थ्याची वैयक्तिक माहिती</div>' +
+    '<table class="ap-t">' +
+      '<tr><td class="k">विद्यार्थी सरल ID</td><td class="v">' + v(s.saralId) + '</td><td class="k">PEN क्रमांक</td><td class="v">' + v(s.pen) + '</td></tr>' +
+      '<tr><td class="k">विद्यार्थ्याचे नाव (मराठी)</td><td class="v">' + v(nm(s)) + '</td>' +
+        '<td class="k">IN ENGLISH (CAPITAL LETTER)</td><td class="v">' + v(enFull) + '</td></tr>' +
+      '<tr><td class="k">प्रथम नाव</td><td class="v">' + v(s.firstName) + '</td>' +
+        '<td class="k">First name (English)</td><td class="v">' + v(s.firstNameEn) + '</td></tr>' +
+      '<tr><td class="k">वडिलांचे नाव</td><td class="v">' + v(s.fatherName) + '</td>' +
+        '<td class="k">Father\'s name (English)</td><td class="v">' + v(s.fatherNameEn) + '</td></tr>' +
+      '<tr><td class="k">आडनाव</td><td class="v">' + v(s.surname) + '</td>' +
+        '<td class="k">Surname (English)</td><td class="v">' + v(s.surnameEn) + '</td></tr>' +
+      '<tr><td class="k">आईचे नाव</td><td class="v">' + v(s.motherName) + '</td>' +
+        '<td class="k">Mother\'s name (English)</td><td class="v">' + v(s.motherNameEn) + '</td></tr>' +
+      '<tr><td class="k">जन्मतारीख (अंकी)</td><td class="v">' + v(fmtD(s.dob)) + '</td><td class="k">लिंग</td><td class="v">' + v(s.gender) + '</td></tr>' +
+      '<tr><td class="k">जन्मतारीख (अक्षरी)</td><td class="v" colspan="3">' + v(s.dob ? dobWords(s.dob)[I()] : '') + '</td></tr>' +
+      '<tr><td class="k">जन्मस्थळ</td><td class="v" colspan="3">' + v(place) + '</td></tr>' +
+      '<tr><td class="k">आधार कार्ड नंबर</td><td class="v">' + v(fmtAad(s.aadhaar)) + '</td><td class="k">राष्ट्रीयत्व</td><td class="v">' + v(s.nationality || 'भारतीय') + '</td></tr>' +
+      '<tr><td class="k">धर्म</td><td class="v">' + v(s.religion) + '</td><td class="k">जात</td><td class="v">' + v(s.caste) + '</td></tr>' +
+      '<tr><td class="k">पोटजात</td><td class="v">' + v(s.subCaste) + '</td><td class="k">जात संवर्ग</td><td class="v">' + v(s.category) + '</td></tr>' +
+      '<tr><td class="k">मातृभाषा</td><td class="v">' + v(s.motherTongue) + '</td><td class="k">अल्पसंख्यांक</td><td class="v">' + yn(s.minority, s.minority === 'आहे' ? true : (s.minority === 'नाही' ? false : null)) + '</td></tr>' +
+      '<tr><td class="k">BPL</td><td class="v">' + yn(s.bpl, s.bpl === 'आहे' ? true : (s.bpl === 'नाही' ? false : null)) + '</td><td class="k">दिव्यांग</td><td class="v">' + yn(null, disYes ? true : (s.disability === 'नाही' ? false : null)) + '</td></tr>' +
+      '<tr><td class="k">दिव्यांगत्व प्रकार</td><td class="v" colspan="3">' + v(disYes ? s.disabilityType : '') + '</td></tr>' +
+    '</table>' +
+
+    '<div class="ap-sec">पालक व संपर्क</div>' +
+    '<table class="ap-t">' +
+      '<tr><td class="k">पालकाचे पूर्ण नाव</td><td class="v" colspan="3">' + v([s.fatherName, s.surname].filter(Boolean).join(' ')) + '</td></tr>' +
+      '<tr><td class="k">सध्याचा पत्ता</td><td class="v" colspan="3">' + v(s.address) + '</td></tr>' +
+      '<tr><td class="k">कायमचा पत्ता</td><td class="v" colspan="3">&nbsp;</td></tr>' +
+      '<tr><td class="k">मोबाईल नंबर</td><td class="v">' + v(s.mobile) + '</td><td class="k">पालकाचा आधार क्र.</td><td class="v">' + v(fmtAad(s.parentAadhaar)) + '</td></tr>' +
+    '</table>' +
+
+    '<div class="ap-decl">वरील सर्व माहिती बरोबर असून, मी तपासली आहे. प्रवेश नोंद रजिस्टर ला नोंद घेण्यास माझी हरकत नाही.</div>' +
+    '<div class="ap-sg"><span>पालकाची स्वाक्षरी<span class="ln w"></span></span>' +
+      '<span>वर्गशिक्षक स्वाक्षरी<span class="ln w"></span></span>' +
+      '<span>मुख्याध्यापक स्वाक्षरी<span class="ln w"></span></span></div>' +
+
+    '<div class="ap-pb"></div>' +
+    '<div class="ap-p2">' +
+
+    '<div class="ap-sec">इतर अनुषंगिक माहिती — बँक खाते तपशील</div>' +
+    '<table class="ap-t ap-bank">' +
+      '<tr><th style="width:11%">खातेधार</th><th style="width:23%">खातेधाराचे नाव</th><th style="width:22%">ACCOUNT NO.</th><th style="width:14%">BANK</th><th style="width:14%">BRANCH</th><th>IFSC CODE</th></tr>' +
+      '<tr><td>विद्यार्थी</td><td class="v">' + v(nm(s)) + '</td><td class="v n">' + v(s.bankAcc) + '</td><td>&nbsp;</td><td>&nbsp;</td><td class="v n">' + v(s.ifsc) + '</td></tr>' +
+      '<tr><td>वडील</td><td class="v">' + v(s.fatherName) + '</td><td class="v n">' + v(s.parentBankAcc) + '</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>' +
+      '<tr><td>आई</td><td class="v">' + v(s.motherName) + '</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>' +
+      '<tr><td>संयुक्त</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>' +
+    '</table>' +
+
+    '<div class="ap-two">' +
+      '<div><div class="ap-sec">लाभाच्या योजना</div>' + chk(['मोफत गणवेश योजना', 'सुवर्णमहोत्सवी शिष्यवृत्ती', 'सावित्रीबाई फुले फत्तक पालक योजना', 'दिव्यांग प्रोत्साहन भत्ता', '', '', '', '']) + '</div>' +
+      '<div><div class="ap-sec">सोबत जोडलेली कागदपत्रे</div>' + chk(['जन्मदाखला', 'आधारकार्ड', 'BPL कार्ड', 'दिव्यांग प्रमाणपत्र', '', '', '', '']) + '</div>' +
+    '</div>' +
+
+    '<div class="ap-sec">प्रवेश नोंद रजिस्टर नोंद</div>' +
+    '<p class="ap-reg">प्रवेश नोंद रजिस्टर (जनरल रजिस्टर नं. १) ला रजि.नं. <b>' + v(s.generalRegNo) + '</b>, पान नं <span class="ln s"></span> वर नोंद घेण्यात आली आहे.</p>' +
+    '<table class="ap-t ap-note"><tr><th style="width:34%">नाव</th><th>स्वाक्षरी</th><th style="width:22%">दिनांक</th></tr>' +
+      '<tr><td>पालक</td><td>&nbsp;</td><td>&nbsp;</td></tr>' +
+      '<tr><td>वर्गशिक्षक</td><td>&nbsp;</td><td>&nbsp;</td></tr>' +
+      '<tr><td>मुख्याध्यापक</td><td>&nbsp;</td><td>&nbsp;</td></tr>' +
+    '</table>' +
+
+    '<div class="ap-sec">शेरा</div>' +
+    '<table class="ap-t ap-rem"><tr><td>&nbsp;</td></tr><tr><td>&nbsp;</td></tr><tr><td>&nbsp;</td></tr></table>' +
+    '<div class="ap-foot">' + dash(p.name) + (p.phone ? ' · फोन : ' + esc(p.phone) : '') + '</div>' +
+    '</div></div>';
 }
 
 async function openReport(kind) {
@@ -3614,14 +3768,15 @@ async function openReport(kind) {
   }
   curRep = { kind, id };
   const p = (school && school.profile) || {};
-  $('pv-title').textContent = t.pv[kind] + ' - ' + nm(s);
+  $('pv-title').textContent = (t.pv[kind] || (LANG === 'en' ? 'Admission form' : 'प्रवेश अर्ज')) + ' - ' + nm(s);
   const sh = $('pv-sheet');
   sh.classList.toggle('lce', lc && LANG === 'en');
   sh.classList.toggle('ng', kind === 'ng');
   sh.classList.toggle('idc', kind === 'id');
   sh.classList.toggle('bf', kind === 'bf');
   sh.classList.toggle('cards', kind === 'cv' || kind === 'ch');
-  sh.innerHTML = kind === 'adm' ? reportAdm(s, p, sfPhoto) : kind === 'admg' ? reportAdmGov(s, p, sfPhoto) : kind === 'ng' ? reportNirgam(s, p)
+  sh.classList.toggle('apf', kind === 'adm');   /* प्रवेश अर्ज दोन पानांचा */
+  sh.innerHTML = kind === 'adm' ? reportAdmPdf(s, p, sfPhoto) : kind === 'ng' ? reportNirgam(s, p)
     : kind === 'id' ? reportIdCard(s, p, sfPhoto) : kind === 'bf' ? reportBonafide(s, p, sfPhoto)
     : (kind === 'cv' || kind === 'ch') ? cardGrid([s], p, { [s.id]: sfPhoto }, kind === 'cv' ? 'v' : 'h')
     : (LANG === 'en' ? reportLcEn(s, p) : reportLcMr(s, p));
@@ -3640,7 +3795,6 @@ async function openReport(kind) {
   $('v-print').classList.remove('hide'); $('v-print').scrollTop = 0;
 }
 $('sf-rep-adm').onclick = e => busy(e.target, () => openReport('adm'));
-$('sf-rep-admg').onclick = e => busy(e.target, () => openReport('admg'));
 $('sf-rep-lc').onclick = e => busy(e.target, () => openReport('lc'));
 $('sf-rep-ng').onclick = e => busy(e.target, () => openReport('ng'));
 $('sf-rep-id').onclick = e => busy(e.target, () => openReport('id'));
