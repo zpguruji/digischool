@@ -2732,10 +2732,10 @@ const T = {
 const t_ = () => T[LANG];
 
 const FDEF = [
-  { s:'id', k:'pen', l:['PEN क्रमांक','PEN No.'], x:20 },
+  { s:'id', k:'pen', l:['PEN क्रमांक','PEN No.'], m:'numeric', x:11 },
   { s:'id', k:'generalRegNo', l:['जनरल रजि. क्रमांक','General Register No.'], m:'numeric', x:8 },
-  { s:'id', k:'aadhaar', l:['विद्यार्थी आधार क्रमांक','Student Aadhaar No.'], m:'numeric', x:14 },
-  { s:'id', k:'saralId', l:['SARAL वरील Student ID','SARAL Student ID'], x:14 },
+  { s:'id', k:'aadhaar', l:['विद्यार्थी आधार क्रमांक','Student Aadhaar No.'], m:'numeric', x:12 },
+  { s:'id', k:'saralId', l:['SARAL वरील Student ID','SARAL Student ID'], m:'numeric', x:19 },
   { s:'id', k:'admissionDate', l:['दाखल तारीख','Date of admission'], t:'date' },
   { s:'id', k:'admClass', l:['प्रवेश दिलेला वर्ग','Class admitted'], t:'select', o:CL },
   { s:'id', k:'academicYear', l:['प्रवेशाचे शैक्षणिक वर्ष (उदा. 2026-27)','Year of admission (e.g. 2026-27)'], x:9 },
@@ -2771,7 +2771,7 @@ const FDEF = [
   { s:'par', k:'motherEdu', l:['आईचे शिक्षण',"Mother's education"] },
   { s:'par', k:'address', l:['संपूर्ण पत्ता','Full address'], t:'textarea', w:1 },
   { s:'par', k:'mobile', l:['मोबाईल नंबर','Mobile No.'], m:'tel', x:10 },
-  { s:'par', k:'parentAadhaar', l:['पालकाचा आधार क्रमांक',"Parent's Aadhaar No."], m:'numeric', x:14 },
+  { s:'par', k:'parentAadhaar', l:['पालकाचा आधार क्रमांक',"Parent's Aadhaar No."], m:'numeric', x:12 },
   { s:'par', k:'bankAcc', l:['विद्यार्थी बँक खाते क्रमांक',"Student's bank A/C No."] },
   { s:'par', k:'parentBankAcc', l:['पालकाचा बँक खाते क्रमांक',"Parent's bank A/C No."] },
   { s:'par', k:'ifsc', l:['IFSC Code','IFSC Code'], x:11 },
