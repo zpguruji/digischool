@@ -4572,7 +4572,7 @@ function xlLib() {
   return load(XL_SRC[0]).catch(() => load(XL_SRC[1]));
 }
 const xlNorm = v => String(v ?? '').toLowerCase().replace(/[\s\u200b\u00a0.,:;()\[\]{}\-_\/\\'"’‘“”|]+/g, '');
-const xlCols = () => FDEF.map(d => ({ k:d.k, s:d.s, t:d.t, mr:d.l[0], en:d.l[1], o:d.o || null }));
+const xlCols = () => FDEF.map(d => ({ k:d.k, s:d.s, t:d.t, mr:(d.ui ? d.ui[0] : d.l[0]), en:(d.ui ? d.ui[1] : d.l[1]), alt:(d.ui ? [d.l[0], d.l[1]] : null), o:d.o || null }));
 const xlLab = () => { const m = {}; xlCols().forEach(c => { m[c.k] = LANG === 'en' ? c.en : c.mr; }); return m; };
 const xlPad = n => String(n).padStart(2, '0');
 function xlSerialIso(n) {
@@ -4895,7 +4895,8 @@ function xlPlan(aoa) {
   const t = t_().xl, lab = xlLab(), cols = xlCols(), byKey = {};
   cols.forEach(c => { byKey[c.k] = c; });
   const hmap = {};
-  cols.forEach(c => [c.mr, c.en, c.k].forEach(x => { const n = xlNorm(x); if (n) hmap[n] = c.k; }));
+  /* जुनी शीर्षकेही स्वीकारा — जुन्या आवृत्तीने निर्यात केलेली फाईलही तशीच आयात व्हावी */
+  cols.forEach(c => [c.mr, c.en, c.k].concat(c.alt || []).forEach(x => { const n = xlNorm(x); if (n) hmap[n] = c.k; }));
   let hr = -1, hrow = {}, hits = 0;
   for (let r = 0; r < Math.min(8, aoa.length); r++) {
     const row = aoa[r] || [], map = {}; let n = 0;
