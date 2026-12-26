@@ -1057,6 +1057,10 @@ body.offline #toast{bottom:calc(122px + env(safe-area-inset-bottom))}
               </div>
               <label class="chk"><input type="checkbox" id="xl-aad"><span id="xl-aad-l">आधार क्रमांक समाविष्ट करा</span></label>
               <div class="xlrow one">
+                <button class="btn alt" id="cce-exp" type="button">⬇︎ CCE साठी निर्यात</button>
+              </div>
+              <p class="hint" id="cce-hint"></p>
+              <div class="xlrow one">
                 <button class="btn primary" id="xl-imp" type="button">⬆︎ Excel आयात करा</button>
               </div>
               <div class="xlrow bkrow">
@@ -2610,6 +2614,11 @@ const T = {
       title:'Excel — माहिती आयात / एक्सपोर्ट',
       hint:'सर्व विद्यार्थ्यांची माहिती Excel मध्ये घ्या, त्यात भरा आणि परत आयात करा. पहिल्या दोन ओळी (शीर्षके) बदलू नका.',
       exp:'⬇︎ Excel एक्सपोर्ट', tpl:'⬇︎ रिकामा नमुना', imp:'⬆︎ Excel आयात करा',
+      cce:'⬇︎ CCE साठी निर्यात',
+      cceHint:c=>'विद्यार्थी यादीत निवडलेल्या \'' + c + '\' वर्गाची CCE फाईल तयार होईल.',
+      ccePick:'आधी विद्यार्थी यादीत वर्ग निवडा, मग CCE साठी निर्यात करा.',
+      cceEmpty:c=>'\'' + c + '\' वर्गात विद्यार्थी नाहीत.',
+      cceDone:n=>n+' विद्यार्थ्यांची CCE फाईल डाउनलोड झाली.',
       help:'कसे भरायचे?',
     expDone:'Excel फाईल डाउनलोड झाली.',
       csvDone:'Excel लायब्ररी लोड झाली नाही, म्हणून CSV फाईल दिली. ती Excel मध्ये उघडून वापरा.',
@@ -2696,6 +2705,11 @@ const T = {
       title:'Excel — import / export',
       hint:'Take all student details into Excel, fill them in and import them back. Do not change the first two rows (headings).',
       exp:'⬇︎ Excel export', tpl:'⬇︎ Blank template', imp:'⬆︎ Import Excel',
+      cce:'⬇︎ Export for CCE',
+      cceHint:c=>'Creates the CCE file for class \'' + c + '\'.',
+      ccePick:'Choose a class in the student list first, then export for CCE.',
+      cceEmpty:c=>'No students in class \'' + c + '\'.',
+      cceDone:n=>'CCE file with '+n+' students downloaded.',
       help:'How to fill?',
       expDone:'Excel file downloaded.',
       csvDone:'The Excel library did not load, so a CSV file was downloaded. Open it in Excel.',
@@ -3386,6 +3400,7 @@ function renderStudents() {
       '<span class="c-go" aria-hidden="true">›</span></button>';
   }).join('') : '<p class="hint">' + esc(all.length ? t.noMatch : t.none) + '</p>';
   renderRecent(); binCount();
+  try { cceLabel(); } catch (e) {}
 }
 function collect() {
   const v = {}; FIELDS.forEach(f => {
@@ -4765,6 +4780,64 @@ async function xlExport(blank) {
     console.error(e); xlCsv(d.rows); toast(t.csvDone, true);
   }
 }
+/* ---- CCE साठी निर्यात (वर्गानुसार) ----
+   CCE ॲप (zpguruji.github.io/cce) च्या "विद्यार्थी › आयात" ला हव्या तशाच रकान्यांत फाईल तयार होते.
+   CCE फक्त पहिली शीट वाचते, म्हणून पहिली शीट = विद्यार्थी आणि दुसरी = सूचना. */
+const CCE_CAT = { 'OPEN':'खुला', 'SC':'अनुसूचित जाती (SC)', 'ST':'अनुसूचित जमाती (ST)', 'VJ':'विमुक्त जाती (VJ-A)', 'NT-B':'भटक्या जमाती (NT-B)', 'NT-C':'भटक्या जमाती (NT-C)', 'NT-D':'भटक्या जमाती (NT-D)', 'OBC':'इतर मागास वर्ग (OBC)', 'SBC':'विशेष मागास प्रवर्ग (SBC)', 'EWS':'आर्थिक दुर्बल घटक (EWS)' };
+const CCE_HEAD = ['रोल नंबर','रजिस्टर नंबर','विद्यार्थी PEN नंबर','विद्यार्थ्याचे पूर्ण नाव','लिंग','जन्मतारीख','जात संवर्ग','जात','आईचे नाव','आईचे शिक्षण','आईचा व्यवसाय','वडिलांचे नाव','वडिलांचे शिक्षण','वडिलांचा व्यवसाय','मोबाईल नंबर','पत्ता','दाखल सत्र','स्थिती','LC दिनांक','वर्ग'];
+const cceClass = () => ($('st-class') && $('st-class').value) || '';
+function cceLabel() {
+  const b = $('cce-exp'); if (!b) return;
+  const c = cceClass(), t = t_().xl;
+  b.textContent = t.cce + (c ? ' — ' + c : '');
+  if ($('cce-hint')) $('cce-hint').textContent = c ? t.cceHint(c) : t.ccePick;
+}
+function cceRows(cls) {
+  const n = classIdx(cls) || '';
+  const list = liveStudents().filter(s => s.currentClass === cls)
+    .sort((a, b) => (parseInt(a.generalRegNo) || 1e9) - (parseInt(b.generalRegNo) || 1e9));
+  return [CCE_HEAD.slice()].concat(list.map(s => [
+    '', s.generalRegNo || '', s.pen || '', nm(s), s.gender || '', s.dob || '',
+    CCE_CAT[s.category] || s.category || '', s.caste || '',
+    s.motherName || '', s.motherEdu || '', '',
+    s.fatherName || '', s.fatherEdu || '', '',
+    s.mobile || '', s.address || '',
+    /* "दाखल सत्र" Digischool मध्ये नाही — रिकामेच ठेवा, म्हणजे CCE मधली जुनी नोंद बदलत नाही.
+       "स्थिती" फक्त शाळा सोडलेल्या विद्यार्थ्यासाठी लिहा; बाकी रिकामे = CCE मधली स्थिती जशी आहे तशी. */
+    '',
+    String(s.leaveDate || '').trim() ? 'LC (प्रथम सत्रानंतर)' : '',
+    s.lcDate || '', n
+  ]));
+}
+function cceExport() {
+  const t = t_().xl, cls = cceClass();
+  if (!cls) { toast(t.ccePick, true); if ($('st-class')) $('st-class').focus(); return; }
+  const rows = cceRows(cls);
+  if (rows.length < 2) { toast(t.cceEmpty(cls), true); return; }
+  const ins = [
+    ['CCE ॲपसाठी विद्यार्थी माहिती — ' + cls],
+    ['ही फाईल CCE निकाल प्रणाली (zpguruji.github.io/cce) मधील "विद्यार्थी › आयात" मध्ये घ्यायची आहे.'],
+    ['CCE मध्ये आधी तोच वर्ग उघडा, मग ही फाईल आयात करा.'],
+    ['रजिस्टर नंबर किंवा PEN जुळल्यास तोच विद्यार्थी अद्ययावत होतो; नवीन नोंद होत नाही व जुने गुण, हजेरी, नोंदी बदलत नाहीत.'],
+    ['रिकामा रकाना जुनी माहिती पुसत नाही. रोल नंबर CCE स्वतः देतो.'],
+    ['PEN ११ अंकी नसेल तर CCE तो घेत नाही — तो CCE मध्ये भरून घ्यावा.'],
+    ['या फाईलमध्ये फोटो येत नाहीत.']
+  ];
+  try {
+    const buf = xlBuildXlsx({ sheets: [
+      { name: LANG === 'en' ? 'Students' : 'विद्यार्थी', rows, boldRows: [1], freeze: 1,
+        widths: [9, 12, 14, 30, 8, 12, 22, 14, 18, 14, 14, 18, 14, 14, 14, 34, 16, 22, 12, 8] },
+      { name: LANG === 'en' ? 'Note' : 'सूचना', rows: ins, widths: [100], boldRows: [1] }
+    ]});
+    const blob = new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'cce-vidyarthi-' + (classIdx(cls) || '') + '-' + new Date().toLocaleDateString('en-CA') + '.xlsx';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+    toast(t.cceDone(rows.length - 1));
+  } catch (e) { console.error(e); toast(t.badFile, true); }
+}
 /* ---- आयात ---- */
 function xlCsvRows(txt) {
   const out = []; let row = [], cell = '', q = false;
@@ -4919,6 +4992,7 @@ function xlLabels() {
   if ($('xl-aad-l')) $('xl-aad-l').textContent = g.aadChk;
   if ($('bk-exp')) $('bk-exp').textContent = g.bkExp;
   if ($('bk-imp')) $('bk-imp').textContent = g.bkImp;
+  try { cceLabel(); } catch (e) {}
   if ($('lr-h')) $('lr-h').textContent = g.lrTitle;
   if ($('lr-hint')) $('lr-hint').textContent = g.lrHint;
 }
@@ -4934,6 +5008,7 @@ $('bk-file').onchange = async e => {
   if (f) await bkRestore(f);
 };
 $('xl-exp').onclick = e => busy(e.target, async () => { await loadStudents(); await xlExport(false); });
+$('cce-exp').onclick = e => busy(e.target, async () => { await loadStudents(); cceExport(); });
 $('xl-tpl').onclick = e => busy(e.target, () => xlExport(true));
 $('xl-imp').onclick = () => {
   if (!me || me.role !== 'admin') return toast(t_().xl.adminOnly, true);
