@@ -2752,14 +2752,14 @@ const FDEF = [
   { s:'id', k:'admissionDate', l:['दाखल तारीख','Date of admission'], t:'date' },
   { s:'id', k:'admClass', l:['प्रवेश दिलेला वर्ग','Class admitted'], t:'select', o:CL },
   { s:'id', k:'academicYear', l:['प्रवेशाचे शैक्षणिक वर्ष (उदा. 2026-27)','Year of admission (e.g. 2026-27)'], x:9 },
-  { s:'stu', k:'surname', l:['आडनाव','Surname'], r:1 },
-  { s:'stu', k:'surnameEn', l:['आडनाव (इंग्रजी)','Surname (English)'], ph:'SURNAME IN ENGLISH' },
-  { s:'stu', k:'firstName', l:['विद्यार्थ्याचे नाव',"Student's name"], r:1 },
-  { s:'stu', k:'firstNameEn', l:['नाव (इंग्रजी)','Name in English'], ph:'IN ENGLISH CAPITAL LETTER' },
-  { s:'stu', k:'fatherName', l:['वडिलांचे नाव',"Father's name"], r:1, phr:['फक्त नाव','Given name only'] },
-  { s:'stu', k:'fatherNameEn', l:['वडिलांचे नाव (इंग्रजी)',"Father's name (English)"], ph:"FATHER'S NAME IN ENGLISH" },
-  { s:'stu', k:'motherName', l:['आईचे नाव',"Mother's name"] },
-  { s:'stu', k:'motherNameEn', l:['आईचे नाव (इंग्रजी)',"Mother's name (English)"], ph:"MOTHER'S NAME IN ENGLISH" },
+  { s:'stu', k:'surname', l:['आडनाव','Surname'], r:1, ui:['विद्यार्थ्याचे आडनाव (मराठीत)','Student surname (Marathi)'] },
+  { s:'stu', k:'surnameEn', l:['आडनाव (इंग्रजी)','Surname (English)'], ph:'SURNAME IN ENGLISH', ui:['विद्यार्थ्याचे आडनाव (इंग्रजीत)','Student surname (English)'] },
+  { s:'stu', k:'firstName', l:['विद्यार्थ्याचे नाव',"Student's name"], r:1, ui:['विद्यार्थ्याचे नाव (मराठीत)',"Student's name (Marathi)"] },
+  { s:'stu', k:'firstNameEn', l:['नाव (इंग्रजी)','Name in English'], ph:'IN ENGLISH CAPITAL LETTER', ui:['विद्यार्थ्याचे नाव (इंग्रजीत)',"Student's name (English)"] },
+  { s:'stu', k:'fatherName', l:['वडिलांचे नाव',"Father's name"], r:1, phr:['फक्त नाव','Given name only'], ui:['वडिलांचे नाव (मराठीत)',"Father's name (Marathi)"] },
+  { s:'stu', k:'fatherNameEn', l:['वडिलांचे नाव (इंग्रजी)',"Father's name (English)"], ph:"FATHER'S NAME IN ENGLISH", ui:['वडिलांचे नाव (इंग्रजीत)',"Father's name (English)"] },
+  { s:'stu', k:'motherName', l:['आईचे नाव',"Mother's name"], ui:['आईचे नाव (मराठीत)',"Mother's name (Marathi)"] },
+  { s:'stu', k:'motherNameEn', l:['आईचे नाव (इंग्रजी)',"Mother's name (English)"], ph:"MOTHER'S NAME IN ENGLISH", ui:['आईचे नाव (इंग्रजीत)',"Mother's name (English)"] },
   { s:'stu', k:'gender', l:['लिंग','Gender'], t:'select', o:[['मुलगा','मुलगी'],['Male','Female']] },
   { s:'stu', k:'dob', l:['जन्म तारीख','Date of birth'], t:'date', r:1 },
   { s:'stu', k:'birthPlace', l:['जन्मस्थळ (गाव/शहर)','Place of birth (village/city)'] },
@@ -2841,7 +2841,7 @@ let students = {}, stLoaded = false, stFilter = 'all', editingId = null, sfMode 
 
 function setLang(l) {
   LANG = l === 'en' ? 'en' : 'mr';
-  FIELDS = FDEF.map(d => ({ s:d.s, k:d.k, l:d.l[I()], t:d.t, m:d.m, x:d.x, w:d.w, r:d.r, list:d.list, ph:d.ph, phr:d.phr ? d.phr[I()] : null, o:d.o ? d.o[I()] : null }));
+  FIELDS = FDEF.map(d => ({ s:d.s, k:d.k, l:(d.ui ? d.ui[I()] : d.l[I()]), t:d.t, m:d.m, x:d.x, w:d.w, r:d.r, list:d.list, ph:d.ph, phr:d.phr ? d.phr[I()] : null, o:d.o ? d.o[I()] : null }));
   FL = Object.fromEntries(FIELDS.map(f => [f.k, f.l]));
   editingId = null; $('st-form').classList.add('hide'); $('st-list').classList.remove('hide');
   buildForm(); applyLang(); showLangMsg('pf-lang-msg', LANG);
