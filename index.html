@@ -2756,7 +2756,7 @@ const FDEF = [
   { s:'stu', k:'surnameEn', l:['आडनाव (इंग्रजी)','Surname (English)'], ph:'SURNAME IN ENGLISH' },
   { s:'stu', k:'firstName', l:['विद्यार्थ्याचे नाव',"Student's name"], r:1 },
   { s:'stu', k:'firstNameEn', l:['नाव (इंग्रजी)','Name in English'], ph:'IN ENGLISH CAPITAL LETTER' },
-  { s:'stu', k:'fatherName', l:['वडिलांचे नाव',"Father's name"], r:1 },
+  { s:'stu', k:'fatherName', l:['वडिलांचे नाव',"Father's name"], r:1, phr:['फक्त नाव','Given name only'] },
   { s:'stu', k:'fatherNameEn', l:['वडिलांचे नाव (इंग्रजी)',"Father's name (English)"], ph:"FATHER'S NAME IN ENGLISH" },
   { s:'stu', k:'motherName', l:['आईचे नाव',"Mother's name"] },
   { s:'stu', k:'motherNameEn', l:['आईचे नाव (इंग्रजी)',"Mother's name (English)"], ph:"MOTHER'S NAME IN ENGLISH" },
@@ -2814,14 +2814,34 @@ const LCL = ['bookNo', 'lcSerial', 'leaveDate', 'lcDate', 'leaveReason'];
 const LCF = [...new Set([...ADMF, ...LCSCH, ...LCL])];
 const lcDone = s => !miss(s, LCF).length;
 const miss = (s, keys) => keys.filter(k => !String(s[k] ?? '').trim());
-const nm = s => [s.firstName, s.fatherName, s.surname].filter(Boolean).join(' ');
+/* नाव जोडण्याचा एकच नियम: वडिलांच्या नावाच्या शेवटी आडनाव आधीच असेल तर ते दुसऱ्यांदा छापू नये.
+   (काही शाळा "वडिलांचे नाव" मध्ये आडनावासह संपूर्ण नाव लिहितात. साठवलेली माहिती बदलत नाही,
+   फक्त दाखवताना/छापताना आडनाव एकदाच येते.) */
+function nameParts(s) {
+  const raw = s && s.fatherName != null ? String(s.fatherName) : '';
+  const f = raw.replace(/\s+/g, ' ').trim();
+  const sn = String((s && s.surname) || '').replace(/\s+/g, ' ').trim();
+  const dup = !!f && !!sn && f.split(' ').pop().toLowerCase() === sn.toLowerCase();
+  const w = dup ? f.split(' ') : [];
+  return {
+    dup: dup,
+    first: s ? s.firstName : '',
+    father: dup ? f : raw,
+    fatherShort: (dup && w.length > 1) ? w.slice(0, -1).join(' ') : (dup ? f : raw),
+    surname: dup ? '' : (s ? s.surname : ''),
+    surnameFull: s ? s.surname : ''
+  };
+}
+const nm = s => { const p = nameParts(s); return [p.first, p.father, p.surname].filter(Boolean).join(' '); };
+/* पालकाचे पूर्ण नाव (वडिलांचे नाव + आडनाव) */
+const pnm = s => { const p = nameParts(s); return [p.father, p.surname].filter(Boolean).join(' '); };
 const fmtD = iso => iso ? iso.split('-').reverse().join('-') : '';
 
 let students = {}, stLoaded = false, stFilter = 'all', editingId = null, sfMode = 'adm', sfPhoto = null, sfPhotoDirty = false, formDirty = false;
 
 function setLang(l) {
   LANG = l === 'en' ? 'en' : 'mr';
-  FIELDS = FDEF.map(d => ({ s:d.s, k:d.k, l:d.l[I()], t:d.t, m:d.m, x:d.x, w:d.w, r:d.r, list:d.list, ph:d.ph, o:d.o ? d.o[I()] : null }));
+  FIELDS = FDEF.map(d => ({ s:d.s, k:d.k, l:d.l[I()], t:d.t, m:d.m, x:d.x, w:d.w, r:d.r, list:d.list, ph:d.ph, phr:d.phr ? d.phr[I()] : null, o:d.o ? d.o[I()] : null }));
   FL = Object.fromEntries(FIELDS.map(f => [f.k, f.l]));
   editingId = null; $('st-form').classList.add('hide'); $('st-list').classList.remove('hide');
   buildForm(); applyLang(); showLangMsg('pf-lang-msg', LANG);
@@ -3028,7 +3048,7 @@ function fieldHTML(f) {
   if (f.t === 'select') inp = '<select id="' + id + '"><option value=""></option>' + f.o.map(o => '<option>' + esc(o) + '</option>').join('') + '</select>';
   else if (f.t === 'textarea') inp = '<textarea id="' + id + '" rows="2"></textarea>';
   else if (f.t === 'date') inp = '<input id="' + id + '" class="date" type="text" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="dd/mm/yyyy" aria-label="' + esc(f.l) + ' (dd/mm/yyyy)">';
-  else inp = '<input id="' + id + '" type="' + (f.t || 'text') + '"' + (f.m ? ' inputmode="' + f.m + '"' : '') + (f.x ? ' maxlength="' + f.x + '"' : '') + (f.ph ? ' placeholder="' + esc(f.ph) + '" autocapitalize="characters" style="text-transform:uppercase"' : '') + (f.list ? ' list="' + f.list + '" autocomplete="off"' : '') + '>';
+  else inp = '<input id="' + id + '" type="' + (f.t || 'text') + '"' + (f.m ? ' inputmode="' + f.m + '"' : '') + (f.x ? ' maxlength="' + f.x + '"' : '') + (f.ph ? ' placeholder="' + esc(f.ph) + '" autocapitalize="characters" style="text-transform:uppercase"' : '') + (f.phr ? ' placeholder="' + esc(f.phr) + '"' : '') + (f.list ? ' list="' + f.list + '" autocomplete="off"' : '') + '>';
   const redo = TR_EN[f.k] ? '<button class="link tr-re" type="button" data-k="' + f.k + '">↻ ' + esc(LANG === 'en' ? 'Convert again' : 'पुन्हा रूपांतर करा') + '</button>' : '';
   const perm = f.k === 'address' ? '<label class="chk-perm"><input type="checkbox" id="f-permSame"> <span>' + esc(LANG === 'en' ? 'Permanent address (same as above)' : 'कायमचा पत्ता (वरील पत्ताच)') + '</span></label>' : '';
   return '<div' + (f.w ? ' class="full"' : '') + '><label for="' + id + '">' + esc(f.l) + (f.r ? ' *' : '') + '</label>' + inp + redo + perm + '</div>';
@@ -3555,7 +3575,8 @@ function reportLcEn(s, p) {
   const R = (n, l, v) => '<tr><td class="n">' + n + '</td><th>' + l + '</th><td colspan="4">' + dash(v) + '</td></tr>';
   const R2 = (n, l, v, l2, v2) => '<tr><td class="n">' + n + '</td><th>' + l + '</th><td colspan="2">' + dash(v) + '</td><td>' + l2 + '</td><td>' + dash(v2) + '</td></tr>';
   const cls = s.currentClass || '';
-  const name = [s.surname, s.firstName, s.fatherName].filter(Boolean).join(' ');
+  const NP = nameParts(s);
+  const name = [NP.dup ? NP.surnameFull : NP.surname, NP.first, NP.dup ? NP.fatherShort : NP.father].filter(Boolean).join(' ');
   const place = [s.birthPlace, s.birthTaluka, s.birthDistrict, s.birthState, 'India'].filter(Boolean).join(', ');
   return '<div class="hdr"><div class="lg">' + logoImg(p) + '</div><div class="hc"><div class="sn">' + dash(p.name) + '</div><div class="ss" style="font-weight:400">' + dash(p.village) + (p.taluka ? ' Ta. ' + dash(p.taluka) : '') + '</div>' +
     '<div style="margin-top:4px;font-size:12px">Tel./Mobile No-' + dash(p.phone) + ',' + dash(p.email) + '</div></div></div>' +
@@ -3709,7 +3730,7 @@ function reportBonafide(s, p, photo) {
    हाताने लिहिण्यासाठी फक्त जे ॲपमध्ये नाही ते रिकामे ठेवले आहे. */
 function reportAffidavit(s, p) {
   const F = (v, c) => v ? '<span class="fv">' + esc(v) + '</span>' : '<span class="fl ' + (c || '') + '"></span>';
-  const parentName = [s.fatherName, s.surname].filter(Boolean).join(' ');
+  const parentName = pnm(s);
   return '<div class="affd">' +
     '<div class="aff-t">विद्यार्थ्याचे आधार कार्ड नसल्यास द्यावयाचे प्रतिज्ञापत्र</div>' +
     '<div class="aff-ref">(संदर्भ: शासन निर्णय महाराष्ट्र शासन, शालेय शिक्षण व क्रीडा विभाग शासन परिपत्रक क्र.प्रवेश-०१२३/प्र.क्र.०३/एसडी-२<br>मंत्रालय मुंबई-३२ दि.२७ जानेवारी, २०२३)</div>' +
@@ -3785,7 +3806,7 @@ function reportAdmPdf(s, p, photo) {
 
     '<div class="ap-sec">पालक व संपर्क</div>' +
     '<table class="ap-t">' +
-      '<tr><td class="k">पालकाचे पूर्ण नाव</td><td class="v" colspan="3">' + v([s.fatherName, s.surname].filter(Boolean).join(' ')) + '</td></tr>' +
+      '<tr><td class="k">पालकाचे पूर्ण नाव</td><td class="v" colspan="3">' + v(pnm(s)) + '</td></tr>' +
       '<tr><td class="k">सध्याचा पत्ता</td><td class="v" colspan="3">' + v(s.address) + '</td></tr>' +
       '<tr><td class="k">कायमचा पत्ता</td><td class="v" colspan="3">' + v(s.permAddress) + '</td></tr>' +
       '<tr><td class="k">मोबाईल नंबर</td><td class="v">' + v(s.mobile) + '</td><td class="k">पालकाचा आधार क्र.</td><td class="v">' + v(fmtAad(s.parentAadhaar)) + '</td></tr>' +
@@ -4792,6 +4813,15 @@ function cceLabel() {
   b.textContent = t.cce + (c ? ' — ' + c : '');
   if ($('cce-hint')) $('cce-hint').textContent = c ? t.cceHint(c) : t.ccePick;
 }
+/* CCE मध्ये "वडिलांचे नाव" हे नाव + आडनाव असे असते (CCE स्वतः नावावरून fatherOf() ने तसेच भरते).
+   Digischool मध्ये वडिलांचे नाव व आडनाव वेगळे असतात, म्हणून येथे ते जोडून द्यावे लागते. */
+function cceFatherName(s) {
+  const f = String(s.fatherName || '').replace(/\s+/g, ' ').trim();
+  const sn = String(s.surname || '').replace(/\s+/g, ' ').trim();
+  if (!f || !sn) return f;
+  const w = f.split(' ');
+  return w[w.length - 1].toLowerCase() === sn.toLowerCase() ? f : f + ' ' + sn;
+}
 function cceRows(cls) {
   const n = classIdx(cls) || '';
   const list = liveStudents().filter(s => s.currentClass === cls)
@@ -4800,7 +4830,7 @@ function cceRows(cls) {
     '', s.generalRegNo || '', s.pen || '', nm(s), s.gender || '', s.dob || '',
     CCE_CAT[s.category] || s.category || '', s.caste || '',
     s.motherName || '', s.motherEdu || '', '',
-    s.fatherName || '', s.fatherEdu || '', '',
+    cceFatherName(s), s.fatherEdu || '', '',
     s.mobile || '', s.address || '',
     /* "दाखल सत्र" Digischool मध्ये नाही — रिकामेच ठेवा, म्हणजे CCE मधली जुनी नोंद बदलत नाही.
        "स्थिती" फक्त शाळा सोडलेल्या विद्यार्थ्यासाठी लिहा; बाकी रिकामे = CCE मधली स्थिती जशी आहे तशी. */
